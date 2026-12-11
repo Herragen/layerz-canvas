@@ -1,6 +1,6 @@
 /* DM Sans and Manrope are loaded by the host page (see src/app/layout.tsx). A remote @import
    here would make bundled CSS chunks fail to load whenever Google Fonts is unreachable. */
-@import './theme.css';
+@import './layerz-theme.css';
 :is(.dxp-builder, .dxp-app) {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--dxp-text);

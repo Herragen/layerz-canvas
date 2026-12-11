@@ -241,9 +241,9 @@ export function ExperienceEditor() {
 
 | CSS custom property | Default | Applies to |
 | --- | --- | --- |
-| `--dxp-primary` | `#247252` | Editor actions, focus, and surface tints |
-| `--dxp-secondary` | `#648bc4` | Supporting activity avatar accents |
-| `--dxp-tertiary` | `#9d80c5` | Additional activity avatar accents |
+| `--dxp-primary` | `#712CF6` (light), `#80ABFF` (dark) | Editor actions and surface tints. If overridden, also sets focus. |
+| `--dxp-secondary` | `#F3389E` | Supporting activity avatar accents and tints |
+| `--dxp-tertiary` | `#5B95FF` | Additional activity avatar accents |
 
 Values can be any valid CSS color, including references to your existing design tokens such as `var(--brand-primary)`. Omit a property to use its inherited value or the default above. The package already includes its derived theme styles; only your application's `theme.css` needs customization.
 

@@ -6,7 +6,7 @@ body,
   height: 100%;
 }
 body {
-  background: #f8faf9;
+  background: #fbf9ff;
 }
 button,
 input,
@@ -27,7 +27,7 @@ select {
   justify-content: center;
   gap: 32px;
   padding: 24px;
-  background: var(--dxp-primary, #247252);
+  background: var(--dxp-primary, #712cf6);
   color: white;
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
