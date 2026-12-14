@@ -9,17 +9,29 @@ import {
   blankPreset,
   commonDXPPresets,
   englishPresetMessages,
+  frenchPresetMessages,
+  germanPresetMessages,
   getCommonDXPPresets,
+  italianPresetMessages,
   localizeCommonDXPPreset,
   spanishPresetMessages,
 } from '../src/presets';
 
-it('provides complete Spanish copy and falls back to the original English presets', () => {
-  expect(Object.keys(spanishPresetMessages)).toEqual(Object.keys(englishPresetMessages));
-  expect(getCommonDXPPresets('es-MX')).toBe(getCommonDXPPresets('es'));
-  expect(getCommonDXPPresets('ES-es')).toBe(getCommonDXPPresets('es'));
-  expect(getCommonDXPPresets('fr')).toBe(commonDXPPresets);
+it.each([
+  ['es-MX', spanishPresetMessages],
+  ['fr-CA', frenchPresetMessages],
+  ['it-CH', italianPresetMessages],
+  ['de-AT', germanPresetMessages],
+])('provides complete preset copy for %s and falls back to English', (locale, messages) => {
+  expect(Object.keys(messages)).toEqual(Object.keys(englishPresetMessages));
+  expect(getCommonDXPPresets(locale)).toBe(getCommonDXPPresets(locale.split('-')[0]));
+  expect(getCommonDXPPresets(locale.toUpperCase())).toBe(getCommonDXPPresets(locale));
+  expect(getCommonDXPPresets('ja')).toBe(commonDXPPresets);
   expect(getCommonDXPPresets()).toBe(commonDXPPresets);
+  for (const [index, preset] of getCommonDXPPresets(locale).entries()) {
+    expect(preset.id).toBe(commonDXPPresets[index].id);
+    expect(localizeCommonDXPPreset(preset, 'en')).toBe(commonDXPPresets[index]);
+  }
 });
 
 it.each(commonDXPPresets)('localizes $id while preserving executable configuration', (english) => {
@@ -83,30 +95,33 @@ it.each(commonDXPPresets)('localizes $id while preserving executable configurati
   expect(localizeCommonDXPPreset(customized, 'es')).toBe(customized);
 });
 
-it('keeps form field names and values identical in translated popover forms', () => {
-  // Downstream conditions and requests read these, so only visible wording may change.
-  const fields = (content = '') =>
-    [...new DOMParser().parseFromString(content, 'text/html').querySelectorAll('form [name]')].map(
-      (field) => [
+it.each(['es', 'fr', 'it', 'de'])(
+  'keeps form field names and values in %s popover forms',
+  (locale) => {
+    // Downstream conditions and requests read these, so only visible wording may change.
+    const fields = (content = '') =>
+      [
+        ...new DOMParser().parseFromString(content, 'text/html').querySelectorAll('form [name]'),
+      ].map((field) => [
         field.localName,
         field.getAttribute('type'),
         field.getAttribute('name'),
         field.getAttribute('value'),
         field.hasAttribute('required'),
-      ],
-    );
-  let forms = 0;
-  for (const english of commonDXPPresets) {
-    const spanish = getCommonDXPPresets('es').find((preset) => preset.id === english.id);
-    for (const [index, node] of english.workflow.nodes.entries()) {
-      const original = fields(node.data.config.content);
-      if (!original.length) continue;
-      forms += 1;
-      expect(fields(spanish?.workflow.nodes[index].data.config.content)).toEqual(original);
+      ]);
+    let forms = 0;
+    for (const english of commonDXPPresets) {
+      const localized = getCommonDXPPresets(locale).find((preset) => preset.id === english.id);
+      for (const [index, node] of english.workflow.nodes.entries()) {
+        const original = fields(node.data.config.content);
+        if (!original.length) continue;
+        forms += 1;
+        expect(fields(localized?.workflow.nodes[index].data.config.content)).toEqual(original);
+      }
     }
-  }
-  expect(forms).toBeGreaterThan(0);
-});
+    expect(forms).toBeGreaterThan(0);
+  },
+);
 
 it('updates bundled cards with the editor locale and applies the displayed translation', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);

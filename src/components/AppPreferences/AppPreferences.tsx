@@ -2,7 +2,8 @@ import '../../styles/base.css';
 import '../../styles/shared.css';
 import { Moon, Settings2, Sun } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import type { appMessages } from '../../app/locales/appMessages';
+import type { AppMessages } from '../../app/locales/appMessages';
+import { languageOptions, resolveAppLanguage } from '../../app/locales/browserLanguage';
 import { Select } from '../Select/Select';
 import './AppPreferences.css';
 
@@ -11,8 +12,8 @@ interface AppPreferencesProps {
   hostLanguage: string;
   theme: 'light' | 'dark';
   copy: Pick<
-    typeof appMessages.en,
-    'preferences' | 'darkMode' | 'lightMode' | 'switchToLight' | 'switchToDark'
+    AppMessages,
+    'preferences' | 'language' | 'darkMode' | 'lightMode' | 'switchToLight' | 'switchToDark'
   >;
   onLanguageChange: (language: string) => void;
   onThemeChange: (theme: 'light' | 'dark') => void;
@@ -30,6 +31,7 @@ export function AppPreferences({
   const preferencesRef = useRef<HTMLDivElement>(null);
   const preferencesButtonRef = useRef<HTMLButtonElement>(null);
   const preferencesId = useId();
+  const hostAppLanguage = resolveAppLanguage(hostLanguage);
   useEffect(() => {
     if (!preferencesOpen) return;
     const dismissOutside = (event: Event) => {
@@ -73,16 +75,16 @@ export function AppPreferences({
           <Select
             id={`${preferencesId}-language`}
             className="dxp-button"
+            aria-label={copy.language}
             value={selectedLanguage}
             onChange={(event) => onLanguageChange(event.target.value)}
           >
-            <option value="en" lang="en">
-              English
-            </option>
-            <option value="es" lang="es">
-              Español
-            </option>
-            {hostLanguage !== 'en' && hostLanguage.split('-')[0].toLowerCase() !== 'es' && (
+            {Object.entries(languageOptions).map(([code, { label }]) => (
+              <option key={code} value={code} lang={code}>
+                {label}
+              </option>
+            ))}
+            {hostLanguage !== 'en' && (!hostAppLanguage || hostAppLanguage === 'en') && (
               <option value={hostLanguage}>{hostLanguage}</option>
             )}
           </Select>
