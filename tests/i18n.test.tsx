@@ -13,8 +13,11 @@ import {
   type VisualDXPBuilderApi,
   type Workflow,
 } from '../src';
-import { detectBrowserLanguage } from '../src/app/locales/browserLanguage';
+import { detectBrowserLanguage, languageOptions } from '../src/app/locales/browserLanguage';
+import { germanMessages } from '../src/app/locales/de';
 import { spanishMessages } from '../src/app/locales/es';
+import { frenchMessages } from '../src/app/locales/fr';
+import { italianMessages } from '../src/app/locales/it';
 import { ActivityPanel } from '../src/components/ActivityPanel/ActivityPanel';
 import { App } from '../src/components/App/App';
 import { activityAction } from '../src/lib/activity';
@@ -247,24 +250,26 @@ describe('demo language selector', () => {
   }
 
   it.each([
-    [['es-MX', 'en-US'], 'es'],
-    [['fr-FR', 'ES-es'], 'es'],
-    [['en-GB', 'es-ES'], 'en'],
-    [['fr-FR', 'de-DE'], 'en'],
-  ])('selects the first supported browser language from %j', async (languages, expected) => {
-    vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
-    await act(async () => root.render(<App initialWorkflow={workflow} />));
-    expect(host.querySelector<HTMLSelectElement>('.dxp-language-selector select')?.value).toBe(
-      expected,
-    );
-    expect(host.querySelector('.dxp-builder')?.getAttribute('lang')).toBe(
-      expected === 'es' ? 'es-ES' : 'en',
-    );
-    expect(
-      host.querySelector(`[title="${expected === 'es' ? 'Acercar' : 'Zoom in'}"]`),
-    ).not.toBeNull();
-    expect(localStorage.getItem('visual-dxp-language')).toBeNull();
-  });
+    [['es-MX', 'en-US'], 'es', 'es-ES', 'Acercar'],
+    [['pt-BR', 'ES-es'], 'es', 'es-ES', 'Acercar'],
+    [['en-GB', 'es-ES'], 'en', 'en', 'Zoom in'],
+    [['pt-BR', 'ja-JP'], 'en', 'en', 'Zoom in'],
+    [['fr-CA', 'de-DE'], 'fr', 'fr-FR', 'Agrandir'],
+    [['it-CH', 'en'], 'it', 'it-IT', 'Ingrandisci'],
+    [['de-AT', 'it'], 'de', 'de-DE', 'Vergrößern'],
+  ])(
+    'selects the first supported browser language from %j',
+    async (languages, expected, locale, zoomLabel) => {
+      vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
+      await act(async () => root.render(<App initialWorkflow={workflow} />));
+      expect(host.querySelector<HTMLSelectElement>('.dxp-language-selector select')?.value).toBe(
+        expected,
+      );
+      expect(host.querySelector('.dxp-builder')?.getAttribute('lang')).toBe(locale);
+      expect(host.querySelector(`[title="${zoomLabel}"]`)).not.toBeNull();
+      expect(localStorage.getItem('visual-dxp-language')).toBeNull();
+    },
+  );
 
   it('uses the primary browser language when the preferred list is empty and handles no browser', () => {
     vi.spyOn(navigator, 'languages', 'get').mockReturnValue([]);
@@ -356,9 +361,24 @@ describe('demo language selector', () => {
     expect(t('summary.delay', { seconds: 2 })).toBe('Esperar 2 segundos');
   });
 
-  it('persists and restores both language choices across app mounts', async () => {
+  it.each([
+    [frenchMessages, '1 connexion', '2 connexions', 'Ajout de « Custom content »'],
+    [italianMessages, '1 connessione', '2 connessioni', 'Aggiunto «Custom content»'],
+    [germanMessages, '1 Verbindung', '2 Verbindungen', '„Custom content“ hinzugefügt'],
+  ])(
+    'covers the complete builder contract and formats localized values',
+    (messages, singular, plural, added) => {
+      expect(Object.keys(messages).sort()).toEqual(Object.keys(englishMessages).sort());
+      const t = createBuilderTranslator(messages);
+      expect(t('canvas.connectionCount', { count: 1 })).toBe(singular);
+      expect(t('canvas.connectionCount', { count: 2 })).toBe(plural);
+      expect(t('activity.nodeAdded', { label: 'Custom content' })).toBe(added);
+    },
+  );
+
+  it('persists and restores each language choice across app mounts', async () => {
     await act(async () => root.render(<App initialWorkflow={workflow} />));
-    for (const language of ['es', 'en']) {
+    for (const [language, { locale }] of Object.entries(languageOptions)) {
       await selectLanguage(language);
       expect(localStorage.getItem('visual-dxp-language')).toBe(language);
       await act(async () => root.render(null));
@@ -366,9 +386,7 @@ describe('demo language selector', () => {
       expect(host.querySelector<HTMLSelectElement>('.dxp-language-selector select')?.value).toBe(
         language,
       );
-      expect(host.querySelector('.dxp-builder')?.getAttribute('lang')).toBe(
-        language === 'es' ? 'es-ES' : 'en',
-      );
+      expect(host.querySelector('.dxp-builder')?.getAttribute('lang')).toBe(locale);
     }
   });
 

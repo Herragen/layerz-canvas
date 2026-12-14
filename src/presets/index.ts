@@ -27,8 +27,11 @@ import {
   createInactivityAssistancePreset,
   inactivityAssistancePreset,
 } from './inactivity-assistance';
+import { germanPresetMessages } from './locale/de';
 import { englishPresetMessages, type PresetMessages } from './locale/en';
 import { spanishPresetMessages } from './locale/es';
+import { frenchPresetMessages } from './locale/fr';
+import { italianPresetMessages } from './locale/it';
 import {
   createMobileSpecificMessagingPreset,
   mobileSpecificMessagingPreset,
@@ -78,44 +81,60 @@ export const commonDXPPresets: readonly WorkflowPreset[] = [
   segmentedOnboardingPreset,
 ];
 
+export { germanPresetMessages } from './locale/de';
 export { englishPresetMessages, type PresetMessages } from './locale/en';
 export { spanishPresetMessages } from './locale/es';
+export { frenchPresetMessages } from './locale/fr';
+export { italianPresetMessages } from './locale/it';
 
-const spanishPresets: readonly WorkflowPreset[] = [
-  createWelcomeJourneyPreset(spanishPresetMessages),
-  createBlankPreset(spanishPresetMessages),
-  createBoundedCtaAttentionPreset(spanishPresetMessages),
-  createCampaignHeadlinePreset(spanishPresetMessages),
-  createCampaignUrlPersonalizationPreset(spanishPresetMessages),
-  createDrawAttentionToNewsletterPreset(spanishPresetMessages),
-  createContextualSupportPreset(spanishPresetMessages),
-  createDelayedWelcomePreset(spanishPresetMessages),
-  createEngagedReaderInvitationPreset(spanishPresetMessages),
-  createExitIntentOfferPreset(spanishPresetMessages),
-  createGuidedWebsiteTourPreset(spanishPresetMessages),
-  createHeadlineExperimentPreset(spanishPresetMessages),
-  createFrustrationRecoveryPreset(spanishPresetMessages),
-  createInactivityAssistancePreset(spanishPresetMessages),
-  createMobileSpecificMessagingPreset(spanishPresetMessages),
-  createSegmentedOnboardingPreset(spanishPresetMessages),
-  createSatisfactionSurveyPreset(spanishPresetMessages),
-].sort((a, b) => a.order - b.order);
+const presetFactories = [
+  createBlankPreset,
+  createDrawAttentionToNewsletterPreset,
+  createDelayedWelcomePreset,
+  createCampaignHeadlinePreset,
+  createEngagedReaderInvitationPreset,
+  createMobileSpecificMessagingPreset,
+  createCampaignUrlPersonalizationPreset,
+  createWelcomeJourneyPreset,
+  createExitIntentOfferPreset,
+  createGuidedWebsiteTourPreset,
+  createHeadlineExperimentPreset,
+  createInactivityAssistancePreset,
+  createContextualSupportPreset,
+  createFrustrationRecoveryPreset,
+  createSatisfactionSurveyPreset,
+  createBoundedCtaAttentionPreset,
+  createSegmentedOnboardingPreset,
+];
+const presetCatalogs = new Map<string, PresetMessages>([
+  ['es', spanishPresetMessages],
+  ['fr', frenchPresetMessages],
+  ['it', italianPresetMessages],
+  ['de', germanPresetMessages],
+]);
+const localizedPresets = new Map<PresetMessages, readonly WorkflowPreset[]>(
+  [...presetCatalogs.values()].map((messages) => [
+    messages,
+    presetFactories.map((createPreset) => createPreset(messages)),
+  ]),
+);
 
 /** Select bundled preset content by BCP 47 locale; unsupported languages use English. */
 export function getCommonDXPPresets(locale = 'en'): readonly WorkflowPreset[] {
-  return getPresetMessages(locale) === spanishPresetMessages ? spanishPresets : commonDXPPresets;
+  return localizedPresets.get(getPresetMessages(locale)) ?? commonDXPPresets;
 }
 
 /** Only translate bundled objects, preserving host-authored or customized presets. */
 export function localizeCommonDXPPreset(preset: WorkflowPreset, locale: string): WorkflowPreset {
-  const index = commonDXPPresets.indexOf(preset);
-  const bundledIndex = index === -1 ? spanishPresets.indexOf(preset) : index;
-  return bundledIndex === -1 ? preset : getCommonDXPPresets(locale)[bundledIndex];
+  const targetPresets = getCommonDXPPresets(locale);
+  for (const presets of [commonDXPPresets, ...localizedPresets.values()]) {
+    const index = presets.indexOf(preset);
+    if (index !== -1) return targetPresets[index];
+  }
+  return preset;
 }
 
 /** Resolve bundled preset copy independently of editor chrome translations. */
 export function getPresetMessages(locale = 'en'): PresetMessages {
-  return locale.toLowerCase().split('-')[0] === 'es'
-    ? spanishPresetMessages
-    : englishPresetMessages;
+  return presetCatalogs.get(locale.toLowerCase().split('-')[0]) ?? englishPresetMessages;
 }

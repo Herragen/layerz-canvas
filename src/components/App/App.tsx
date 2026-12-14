@@ -3,8 +3,17 @@ import '../../styles/shared.css';
 import { ArrowDownToLine, ArrowUpRight, Check, Code2, Copy, FileJson, Play, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { appMessages } from '../../app/locales/appMessages';
-import { detectBrowserLanguage } from '../../app/locales/browserLanguage';
+import {
+  type AppLanguage,
+  detectBrowserLanguage,
+  isAppLanguage,
+  languageOptions,
+  resolveAppLanguage,
+} from '../../app/locales/browserLanguage';
+import { germanMessages } from '../../app/locales/de';
 import { spanishMessages } from '../../app/locales/es';
+import { frenchMessages } from '../../app/locales/fr';
+import { italianMessages } from '../../app/locales/it';
 import { createActivityStore } from '../../lib/activity';
 import { download } from '../../lib/download';
 import { exportWorkflow, validateWorkflow } from '../../lib/export';
@@ -27,6 +36,13 @@ const languageStorageKey = 'visual-dxp-language';
 const defaultPreviewTransport = createProxyPreviewTransport('/api/preview/sessions', {
   directFirst: true,
 });
+const builderMessages = {
+  en: undefined,
+  es: spanishMessages,
+  fr: frenchMessages,
+  it: italianMessages,
+  de: germanMessages,
+};
 
 export interface AppProps extends Omit<VisualDXPBuilderProps, 'onReady'> {
   onExport?: (script: string, workflow: Workflow) => void;
@@ -48,16 +64,16 @@ export function App({
 }: AppProps) {
   const [browserLanguage] = useState(detectBrowserLanguage);
   // Saved choices override host localization, then browser preferences.
-  const [language, setLanguage] = useState<'en' | 'es' | null>(() => {
+  const [language, setLanguage] = useState<AppLanguage | null>(() => {
     try {
       const saved = localStorage.getItem(languageStorageKey);
-      return saved === 'en' || saved === 'es' ? saved : null;
+      return isAppLanguage(saved) ? saved : null;
     } catch {
       return null;
     }
   });
   function selectLanguage(value: string) {
-    const next = value === 'en' || value === 'es' ? value : null;
+    const next = isAppLanguage(value) ? value : null;
     setLanguage(next);
     try {
       if (next) localStorage.setItem(languageStorageKey, next);
@@ -66,19 +82,21 @@ export function App({
       // Keep language switching usable when browser storage is unavailable.
     }
   }
-  const hostLanguage = i18n?.locale ?? (browserLanguage === 'es' ? 'es-ES' : 'en');
+  const hostLanguage = i18n?.locale ?? languageOptions[browserLanguage].locale;
+  const supportedLanguage = resolveAppLanguage(hostLanguage);
   const selectedLanguage =
-    language ?? (hostLanguage.split('-')[0].toLowerCase() === 'es' ? 'es' : hostLanguage);
+    language ??
+    (supportedLanguage && supportedLanguage !== 'en' ? supportedLanguage : hostLanguage);
   const builderI18n = useMemo(() => {
-    if (language === 'es') return { locale: 'es-ES', messages: spanishMessages };
-    if (language === 'en') return { locale: 'en' };
-    if (hostLanguage.split('-')[0].toLowerCase() === 'es') {
-      return { ...i18n, locale: hostLanguage, messages: { ...spanishMessages, ...i18n?.messages } };
-    }
+    if (language)
+      return { locale: languageOptions[language].locale, messages: builderMessages[language] };
+    const messages = supportedLanguage ? builderMessages[supportedLanguage] : undefined;
+    if (messages)
+      return { ...i18n, locale: hostLanguage, messages: { ...messages, ...i18n?.messages } };
     return i18n;
-  }, [language, hostLanguage, i18n]);
+  }, [language, hostLanguage, supportedLanguage, i18n]);
   const t = useMemo(() => createBuilderTranslator(builderI18n?.messages), [builderI18n]);
-  const copy = appMessages[selectedLanguage === 'es' ? 'es' : 'en'];
+  const copy = appMessages[language ?? supportedLanguage ?? 'en'];
   const [localActivityStore] = useState(() => createActivityStore());
   const store = activityStore ?? localActivityStore;
   const [workflow, setWorkflow] = useState(() =>
