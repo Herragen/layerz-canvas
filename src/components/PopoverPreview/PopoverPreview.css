@@ -56,6 +56,9 @@
 .dxp-popover-preview-loading {
   z-index: 1;
 }
+.dxp-popover-preview-website:has(> .dxp-hosted-preview-offer) > .dxp-popover-preview-loading {
+  display: none;
+}
 .dxp-popover-editor-panel h3 {
   margin: 0 0 22px;
   font-size: 15px;

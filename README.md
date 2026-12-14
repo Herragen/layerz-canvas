@@ -513,7 +513,11 @@ Trigger events and anchored Popover nodes expose **Select on website**. Enter a 
 
 The Next.js application routes public external websites through a signed preview proxy for picking, workflow and popover previews, and website connection/branding checks. The proxy replaces upstream framing restrictions, rewrites HTML/CSS resource URLs and redirects, and injects the bridge automatically. Configure `PREVIEW_EDITOR_ORIGIN` (default `http://localhost:3000`) and a separate `PREVIEW_PROXY_ORIGIN` (default `http://127.0.0.1:3000`). Every environment requires an explicit `PREVIEW_PROXY_SECRET` of at least 32 random characters, shared across app instances. See [public preview proxy setup, deployment, and manual testing](docs/preview-proxy.md).
 
-The builder uses opaque sandbox origins for all untrusted previews, including same-origin URLs. It never accesses their DOM directly. The reusable React library defaults to direct connections; supply `previewTransport={createProxyPreviewTransport('/api/preview/sessions')}` to use your host's proxy. For a direct external connection, include the bridge hosted by your editor:
+The builder uses opaque sandbox origins for all untrusted previews, including same-origin URLs. It never accesses their DOM directly. The reusable React library defaults to direct connections; supply `previewTransport={createProxyPreviewTransport('/api/preview/sessions')}` to use your host's proxy.
+
+Pass `{ directFirst: true, bridgeSetupHref: '/preview-setup' }` as the second argument to `createProxyPreviewTransport` to try the installed bridge first. After a failed or timed-out handshake, the preview and element picker offer a hosted preview and open it when the user confirms. The setup link is optional.
+
+For a direct external connection, include the bridge hosted by your editor:
 
 ```html
 <script src="https://your-editor.example/bridge.js" data-parent-origin="https://your-editor.example"></script>

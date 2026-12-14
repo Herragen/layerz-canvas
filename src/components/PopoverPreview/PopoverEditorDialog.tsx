@@ -9,6 +9,7 @@ import { useDialogFocus } from '../../lib/useDialogFocus';
 import { IsolatedPreview } from '../IsolatedPreview/IsolatedPreview';
 import {
   EditorDiscardDialog,
+  HostedPreviewWarning,
   WebsitePreviewHeader,
   WebsitePreviewToolbar,
 } from '../WebsiteEditor/WebsiteEditor';
@@ -88,6 +89,7 @@ export function PopoverEditorDialog({
   const [discard, setDiscard] = useState(false);
   const dialogRef = useDialogFocus(!discard);
   const [ready, setReady] = useState(false);
+  const [hostedConnected, setHostedConnected] = useState(false);
   const [reload, setReload] = useState(0);
   const [websiteError, setWebsiteError] = useState('');
   const [runtimeError, setRuntimeError] = useState('');
@@ -222,6 +224,7 @@ export function PopoverEditorDialog({
         </p>
       )}
       {guidance}
+      {ready && hostedConnected && <HostedPreviewWarning />}
       <div className="dxp-website-editor-layout">
         <div
           className={`dxp-editor-viewport dxp-popover-preview-website${device === 'mobile' ? ' dxp-popover-preview-mobile' : ''}`}
@@ -240,6 +243,7 @@ export function PopoverEditorDialog({
             revision={0}
             title={text.previewTitle}
             onReady={setReady}
+            onHostedConnected={setHostedConnected}
             picking={picking}
             onPickingReady={setCanPick}
             onPickElement={(selector) => {

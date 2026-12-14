@@ -1,6 +1,18 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import {
+  createContext,
+  type ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 export interface PreviewTransport {
+  /** Attempt the installed bridge before requesting an isolated proxy session. */
+  directFirst?: boolean;
+  /** Link supplied by the host to its preview bridge installation instructions. */
+  bridgeSetupHref?: string;
   /** Resolve an absolute target URL to an isolated preview URL. Never change the saved workflow. */
   resolve: (url: string, options: { signal: AbortSignal }) => Promise<string>;
 }
@@ -31,9 +43,18 @@ export function usePreviewTransport() {
  * The backend proxies the content; saved and exported website URLs stay unchanged.
  * Handles cancellation, a 15-second timeout, server errors, and proxy URL validation.
  * @param endpoint Host's session endpoint; defaults to `/api/preview/sessions`.
+ * @param options Connection order and an optional link to bridge setup instructions.
  */
-export function createProxyPreviewTransport(endpoint = '/api/preview/sessions'): PreviewTransport {
+export function createProxyPreviewTransport(
+  endpoint = '/api/preview/sessions',
+  {
+    directFirst = false,
+    bridgeSetupHref,
+  }: Pick<PreviewTransport, 'directFirst' | 'bridgeSetupHref'> = {},
+): PreviewTransport {
   return {
+    directFirst,
+    bridgeSetupHref,
     async resolve(url, { signal }) {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -83,8 +104,18 @@ export function createProxyPreviewTransport(endpoint = '/api/preview/sessions'):
   };
 }
 
-/** Same-origin local fixtures retain their existing sandboxed bridge setup. */
-export function usePreviewUrl(target: string, override?: PreviewTransport, revision = 0) {
+/**
+ * Resolve a preview target. Visible previews can require confirmation before a failed
+ * bridge handshake replaces the direct document. Revision identifies a reload.
+ */
+export function usePreviewUrl(
+  target: string,
+  {
+    transport: override,
+    revision = 0,
+    confirmHosted = false,
+  }: { transport?: PreviewTransport; revision?: number; confirmHosted?: boolean } = {},
+) {
   const inherited = usePreviewTransport();
   const transport = override ?? inherited;
   let absolute = '';
@@ -93,7 +124,52 @@ export function usePreviewUrl(target: string, override?: PreviewTransport, revis
   } catch {
     /* Report below. */
   }
-  const proxied = !!transport && !!absolute && new URL(absolute).origin !== window.location.origin;
+  const external = !!absolute && new URL(absolute).origin !== window.location.origin;
+  const [fallback, setFallback] = useState<{
+    target: string;
+    revision: number;
+    transport?: PreviewTransport;
+    mode: 'offered' | 'hosted';
+  }>();
+  const fallbackMode =
+    fallback?.target === absolute &&
+    fallback.revision === revision &&
+    fallback.transport === transport
+      ? fallback.mode
+      : undefined;
+  const direct = external && transport?.directFirst === true && fallbackMode !== 'hosted';
+  const proxied = !!transport && external && !direct;
+  const deadline = useRef<number | undefined>(undefined);
+  const clearDeadline = useCallback(() => window.clearTimeout(deadline.current), []);
+  const connected = useCallback(() => {
+    clearDeadline();
+    setFallback((current) => (current?.mode === 'offered' ? undefined : current));
+  }, [clearDeadline]);
+  const chooseFallback = useCallback(
+    (mode: 'offered' | 'hosted') => {
+      if (!direct) return false;
+      setFallback((current) =>
+        current?.target === absolute &&
+        current.revision === revision &&
+        current.transport === transport &&
+        (current.mode === 'hosted' || current.mode === mode)
+          ? current
+          : { target: absolute, revision, transport, mode },
+      );
+      return true;
+    },
+    [absolute, revision, transport, direct],
+  );
+  const tryFallback = useCallback(
+    () => chooseFallback(confirmHosted ? 'offered' : 'hosted'),
+    [chooseFallback, confirmHosted],
+  );
+  const openHosted = useCallback(() => chooseFallback('hosted'), [chooseFallback]);
+  useEffect(() => {
+    if (!direct) return;
+    deadline.current = window.setTimeout(tryFallback, 2000);
+    return clearDeadline;
+  }, [direct, tryFallback, clearDeadline]);
   const [result, setResult] = useState<{
     target: string;
     transport: PreviewTransport;
@@ -120,11 +196,17 @@ export function usePreviewUrl(target: string, override?: PreviewTransport, revis
     );
     return () => controller.abort();
   }, [absolute, transport, proxied, revision]);
-  if (!absolute) return { url: undefined, error: 'Enter a valid website URL.', proxied };
-  if (!proxied) return { url: target, error: undefined, proxied };
+  const connection = {
+    proxied,
+    connected,
+    tryFallback,
+    offerHosted: direct && fallbackMode === 'offered' ? openHosted : undefined,
+  };
+  if (!absolute) return { url: undefined, error: 'Enter a valid website URL.', ...connection };
+  if (!proxied) return { url: target, error: undefined, ...connection };
   const current =
     result?.target === absolute && result.transport === transport && result.revision === revision
       ? result
       : undefined;
-  return { url: current?.url, error: current?.error, proxied };
+  return { url: current?.url, error: current?.error, ...connection };
 }

@@ -1,7 +1,62 @@
-import { Monitor, RefreshCw, Smartphone, X } from 'lucide-react';
+import { Monitor, RefreshCw, Smartphone, TriangleAlert, X } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useRef } from 'react';
 import { useBuilderI18n } from '../../lib/i18nContext';
+import { type PreviewTransport, usePreviewTransport } from '../../lib/previewTransport';
 import './WebsiteEditor.css';
+
+/** Announce the pending preview connection using the supplied status label. */
+export function PreviewConnecting({ label }: { label: string }) {
+  return (
+    <div className="dxp-preview-connecting" role="status">
+      <span className="dxp-spin" aria-hidden="true" />
+      {label}
+    </div>
+  );
+}
+
+/** Offer a hosted preview without replacing the direct iframe. */
+export function HostedPreviewOffer({ onOpen }: { onOpen: () => void }) {
+  const { t } = useBuilderI18n();
+  return (
+    <div className="dxp-hosted-preview-offer">
+      <span role="status">{t('preview.directBridgePending')}</span>
+      <button type="button" className="dxp-button" onClick={onOpen}>
+        {t('preview.useHostedPreview')}
+      </button>
+    </div>
+  );
+}
+
+/** Explain the hosted connection and link to setup when the active transport supplies a URL. */
+export function HostedPreviewWarning({ transport }: { transport?: PreviewTransport }) {
+  const { t } = useBuilderI18n();
+  const inheritedTransport = usePreviewTransport();
+  const activeTransport = transport ?? inheritedTransport;
+  if (!activeTransport?.directFirst) return null;
+  const href = activeTransport.bridgeSetupHref;
+  const [before, after] = t('preview.hostedConnectionAdvice').split('{bridgeScript}');
+  const label = t('preview.bridgeScript');
+  return (
+    <div className="dxp-hosted-preview-warning" role="status">
+      <TriangleAlert size={16} aria-hidden="true" />
+      <span>
+        <strong>{t('preview.hostedConnectionTitle')}</strong> {before}
+        {after !== undefined && (
+          <>
+            {href ? (
+              <a href={href} target="_blank" rel="noopener">
+                {label}
+              </a>
+            ) : (
+              label
+            )}
+            {after}
+          </>
+        )}
+      </span>
+    </div>
+  );
+}
 
 export function WebsitePreviewHeader({
   icon,

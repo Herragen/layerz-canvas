@@ -6,6 +6,7 @@ import { useBuilderI18n } from '../../lib/i18nContext';
 import { PREVIEW_PROTOCOL } from '../../lib/previewBridge';
 import { usePreviewUrl } from '../../lib/previewTransport';
 import type { PreviewExecutionEvent, RunLog, Workflow } from '../../lib/types';
+import { HostedPreviewOffer, PreviewConnecting } from '../WebsiteEditor/WebsiteEditor';
 import { createPreviewConnection, type PreviewConnection } from './previewConnection';
 import { readPreviewMessage } from './previewMessages';
 import { initialPreviewState, previewReducer } from './previewState';
@@ -21,7 +22,9 @@ interface IsolatedPreviewProps {
   running: boolean;
   revision: number;
   title: string;
+  showConnectingStatus?: boolean;
   onReady: (ready: boolean) => void;
+  onHostedConnected?: (connected: boolean) => void;
   onLog?: (log: RunLog) => void;
   onConnectionPreview?: (edgeId: string, preview: ConnectionPreview) => void;
   onError: (error: string) => void;
@@ -43,6 +46,7 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
     running,
     revision,
     title,
+    showConnectingStatus,
     picking = false,
   } = props;
   const { t } = useBuilderI18n();
@@ -56,9 +60,17 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
     latest.current = { props, t };
   });
   const demo = url.split(/[?#]/, 1)[0] === '/demo-site.html';
-  const preview = usePreviewUrl(url);
+  const preview = usePreviewUrl(url, { confirmHosted: true });
   const { html, failed: demoFailed } = useDemoPreviewDocument(demo ? url : undefined);
   const ready = state.status === 'ready' && state.target === url;
+  const hostedConnected = ready && preview.proxied && !!preview.url;
+  const connecting =
+    showConnectingStatus &&
+    state.status === 'connecting' &&
+    !state.error &&
+    !preview.error &&
+    !demoFailed &&
+    !preview.offerHosted;
 
   const receive = useCallback((data: Record<string, unknown>) => {
     const { props: current, t: translate } = latest.current;
@@ -107,7 +119,11 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
     const instance = createPreviewConnection({
       getWindow: () => frame.current?.contentWindow,
       proxied: preview.proxied,
-      dispatch,
+      dispatch: (action) => {
+        if (action.type === 'ready') preview.connected();
+        if (['timeout', 'unavailable'].includes(action.type) && preview.tryFallback()) return;
+        dispatch(action);
+      },
       onMessage: receive,
     });
     connection.current = instance;
@@ -116,11 +132,22 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
       instance.dispose();
       connection.current = undefined;
     };
-  }, [url, demo, demoFailed, preview.url, preview.error, preview.proxied, receive]);
+  }, [
+    url,
+    demo,
+    demoFailed,
+    preview.url,
+    preview.error,
+    preview.proxied,
+    preview.connected,
+    preview.tryFallback,
+    receive,
+  ]);
 
   useEffect(() => {
     const current = latest.current.props;
     current.onReady(ready);
+    current.onHostedConnected?.(hostedConnected);
     current.onPickingReady?.(ready && state.elementPicking);
     current.onError(
       state.error ? ('key' in state.error ? t(state.error.key) : state.error.message) : '',
@@ -131,7 +158,7 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
       (ready && !state.elementPicking && current.picking)
     )
       current.onPickCancel?.();
-  }, [state, ready, t]);
+  }, [state, ready, hostedConnected, t]);
 
   useEffect(() => {
     if (!ready) return;
@@ -164,18 +191,27 @@ export function IsolatedPreview(props: IsolatedPreviewProps) {
       );
   }, [ready, state.channel, picking]);
 
-  return state.status === 'blocked' || (!demo && !preview.url) ? null : (
-    <iframe
-      ref={frame}
-      src={demo ? undefined : preview.url}
-      srcDoc={demo ? html : undefined}
-      // allow-forms lets submit events reach workflow triggers and form popovers. The preview
-      // bridge still cancels every native submission, so the tested website never submits.
-      sandbox="allow-scripts allow-forms"
-      referrerPolicy="no-referrer"
-      title={title}
-      onLoad={() => connection.current?.onLoad()}
-      onError={() => dispatch({ type: 'error', key: 'isolatedPreview.theWebsiteCouldNotLoad' })}
-    />
+  return state.status === 'blocked' ? null : (
+    <>
+      {(demo || preview.url) && (
+        <iframe
+          ref={frame}
+          src={demo ? undefined : preview.url}
+          srcDoc={demo ? html : undefined}
+          // allow-forms lets submit events reach workflow triggers and form popovers. The preview
+          // bridge still cancels every native submission, so the tested website never submits.
+          sandbox="allow-scripts allow-forms"
+          referrerPolicy="no-referrer"
+          title={title}
+          onLoad={() => connection.current?.onLoad()}
+          onError={() => {
+            if (!preview.tryFallback())
+              dispatch({ type: 'error', key: 'isolatedPreview.theWebsiteCouldNotLoad' });
+          }}
+        />
+      )}
+      {connecting && <PreviewConnecting label={t('preview.connectingToBridge')} />}
+      {preview.offerHosted && !ready && <HostedPreviewOffer onOpen={preview.offerHosted} />}
+    </>
   );
 }
