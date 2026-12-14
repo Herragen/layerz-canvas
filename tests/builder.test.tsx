@@ -856,6 +856,36 @@ describe('builder and host boundary', () => {
     expect(onReady.mock.lastCall?.[0]).toBeNull();
   });
 
+  it('keeps the builder API stable when a host recreates its website path options', async () => {
+    const onReady = vi.fn<(api: VisualDXPBuilderApi | null) => void>();
+    const render = (readOnly = false) =>
+      root.render(
+        <VisualDXPBuilder
+          onReady={onReady}
+          websitePath={{
+            origin: window.location.origin,
+            readOnly,
+            label: 'Page path',
+            description: 'Set the page path',
+            saveLabel: 'Save path',
+            normalize: (path) => path,
+          }}
+        />,
+      );
+
+    await act(async () => render());
+    expect(onReady.mock.lastCall?.[0]).toBeTruthy();
+    onReady.mockClear();
+    await act(async () => render());
+    expect(onReady).not.toHaveBeenCalled();
+
+    await act(async () => render(true));
+    const api = onReady.mock.lastCall?.[0];
+    if (!api) throw new Error('Builder API should reflect the read-only target');
+    await act(async () => api.configureWebsite());
+    expect(host.querySelector('[role="dialog"][aria-label="Page path"]')).toBeNull();
+  });
+
   it('exposes restored workflow JSON to the host on mount', async () => {
     const restored = { ...initialWorkflow(), name: 'Saved journey' };
     localStorage.setItem(persistenceKey, JSON.stringify(restored));

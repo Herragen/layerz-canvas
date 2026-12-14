@@ -419,20 +419,22 @@ function Builder({
   );
   const [websiteError, setWebsiteError] = useState('');
   const websiteOptions = useRef<WebsiteConfigurationOptions>({});
+  const websiteOrigin = websitePath?.origin;
+  const websiteReadOnly = websitePath?.readOnly ?? false;
   const configureWebsite = useCallback(
     (options: WebsiteConfigurationOptions = {}) => {
-      if (websitePath?.readOnly) return;
+      if (websiteReadOnly) return;
       websiteOptions.current = options;
       setWebsiteDraft(
-        websitePath
-          ? new URL(current.current.websiteUrl || '/', websitePath.origin).pathname
+        websiteOrigin !== undefined
+          ? new URL(current.current.websiteUrl || '/', websiteOrigin).pathname
           : websiteUrlInputValue(options.suggestedUrl ?? current.current.websiteUrl ?? ''),
       );
       setIncludeSubpagesDraft(current.current.includeSubpages ?? false);
       setWebsiteError('');
       setModal('website');
     },
-    [websitePath],
+    [websiteOrigin, websiteReadOnly],
   );
   const closeWebsite = useCallback(() => {
     websiteOptions.current = {};
@@ -1294,7 +1296,10 @@ function Builder({
           tutorial.host?.closeExport();
           const next = createEmptyWorkflow(t);
           commit(
-            () => next,
+            (current) =>
+              websitePath
+                ? { ...next, websiteUrl: current.websiteUrl, includeSubpages: false }
+                : next,
             activityAction('activity.presetApplied', { name: t('tutorial.entry') }),
           );
           setSelectedId(null);
