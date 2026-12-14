@@ -6,6 +6,7 @@ import { type BrandingProfile, parseBrandingProfile } from '../../../lib/brandin
 import { type DataTransformation, dataTransformTools } from '../../../lib/dataTransform';
 import { isPageChange } from '../../../lib/pageChanges';
 import { isTourSteps } from '../../../lib/tour';
+import { assertGraph, workflowLimits } from './graph';
 import { parseNoteMarks } from './notes';
 import type { NodeKind, StepConfig, Workflow, WorkflowEdge, WorkflowNode } from './types';
 import { validateWorkflow } from './validation';
@@ -53,11 +54,9 @@ export interface AIChatResponse {
 
 export const AI_LIMITS = {
   operations: 100,
-  nodes: 500,
-  edges: 1000,
+  ...workflowLimits,
   messages: 40,
   messageCharacters: 12000,
-  payloadBytes: 1024 * 1024,
   timeoutMs: 480000,
 } as const;
 
@@ -393,68 +392,6 @@ function workflowShape(value: unknown): Workflow {
     nodes: input.nodes.map(node),
     edges: input.edges.map((entry) => edge(entry, true)),
   };
-}
-
-function assertGraph(workflow: Workflow): void {
-  const nodes = new Map(workflow.nodes.map((entry) => [entry.id, entry]));
-  if (nodes.size !== workflow.nodes.length) throw new Error('Every step must have a unique ID.');
-  for (const entry of workflow.nodes) {
-    if (
-      entry.parentId !== undefined &&
-      (entry.data.kind === 'frame' || nodes.get(entry.parentId)?.data.kind !== 'frame')
-    )
-      throw new Error('Nodes must belong to an existing top-level frame.');
-  }
-  const edgeIds = new Set<string>();
-  const connections = new Set<string>();
-  const incoming = new Map(workflow.nodes.map((entry) => [entry.id, 0]));
-  const outgoing = new Map<string, string[]>();
-  for (const entry of workflow.edges) {
-    if (edgeIds.has(entry.id)) throw new Error('Every connection must have a unique ID.');
-    edgeIds.add(entry.id);
-    const source = nodes.get(entry.source);
-    const target = nodes.get(entry.target);
-    if (!source || !target) throw new Error('A connection refers to a missing step.');
-    if (source.data.kind === 'note' || target.data.kind === 'note')
-      throw new Error('Notes cannot have workflow connections.');
-    if (source.data.kind === 'frame' || target.data.kind === 'frame')
-      throw new Error('Frames cannot have workflow connections.');
-    if (target.data.kind === 'trigger')
-      throw new Error('Triggers cannot receive incoming connections.');
-    const allowed =
-      source.data.kind === 'experiment'
-        ? ['a', 'b']
-        : source.data.kind === 'fork'
-          ? ['true', 'false']
-          : source.data.kind === 'loop'
-            ? ['body', 'done']
-            : [];
-    if (allowed.length ? !allowed.includes(entry.sourceHandle ?? '') : entry.sourceHandle != null)
-      throw new RecoverableToolError(
-        'invalid_source_handle',
-        allowed.length
-          ? `Set sourceHandle to one of: ${allowed.join(', ')} for this source node.`
-          : `${source.data.kind === 'trigger' ? 'Trigger nodes' : 'These source nodes'} have no named output. Omit sourceHandle or set it to null.`,
-      );
-    if (entry.targetHandle != null) throw new Error('Connections cannot specify target handles.');
-    const key = JSON.stringify([entry.source, entry.target, entry.sourceHandle ?? null]);
-    if (connections.has(key)) throw new Error('Duplicate connections are not allowed.');
-    connections.add(key);
-    incoming.set(entry.target, incoming.get(entry.target)! + 1);
-    const targets = outgoing.get(entry.source) ?? [];
-    targets.push(entry.target);
-    outgoing.set(entry.source, targets);
-  }
-  const ready = [...incoming.keys()].filter((key) => incoming.get(key) === 0);
-  for (let index = 0; index < ready.length; index += 1) {
-    for (const target of outgoing.get(ready[index]) ?? []) {
-      const count = incoming.get(target)! - 1;
-      incoming.set(target, count);
-      if (count === 0) ready.push(target);
-    }
-  }
-  if (ready.length !== nodes.size)
-    throw new Error('Circular connections are not supported. Use a Repeat step instead.');
 }
 
 /** Apply all changes together, or throw without changing the caller's workflow. */
