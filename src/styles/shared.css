@@ -43,8 +43,12 @@
 :is(.dxp-node-icon, .dxp-node-library-button):not(:where(.dxp-node-library-more)) {
   background-color: var(--dxp-node-icon-background);
   color: var(--dxp-node-icon-foreground);
-  background-color: light-dark(var(--dxp-node-icon-background), var(--dxp-node-icon-foreground));
-  color: light-dark(var(--dxp-node-icon-foreground), var(--dxp-node-icon-background));
+}
+@supports (color: light-dark(black, white)) {
+  :is(.dxp-node-icon, .dxp-node-library-button):not(:where(.dxp-node-library-more)) {
+    background-color: light-dark(var(--dxp-node-icon-background), var(--dxp-node-icon-foreground));
+    color: light-dark(var(--dxp-node-icon-foreground), var(--dxp-node-icon-background));
+  }
 }
 .dxp-button {
   border: 1px solid var(--dxp-line);
