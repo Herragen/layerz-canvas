@@ -2,6 +2,8 @@
 
 A Next.js App Router application and embeddable React 19 workflow editor powered by React Flow. Build website experiences visually, pick elements inside an iframe, test the journey, and export a standalone JavaScript file.
 
+External AI assistants can use the [workflow MCP server](docs/workflow-mcp.md) to read the node catalog, inspect a supplied workflow, and validate JSON for manual import.
+
 ## First workflow and interactive tutorial
 
 Fresh sessions start with an empty canvas named **Untitled workflow** (localized in the demo), with no website target. Valid saved workflows still take precedence over an explicit `initialWorkflow`; missing or invalid saved data falls back to that input, then to the blank default. Existing Welcome Journey workflows are never migrated or cleared. Welcome Journey remains in Presets.
