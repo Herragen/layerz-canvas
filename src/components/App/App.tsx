@@ -10,6 +10,7 @@ import { download } from '../../lib/download';
 import { exportWorkflow, validateWorkflow } from '../../lib/export';
 import { createBuilderTranslator, formatBuilderError } from '../../lib/i18n';
 import { restoreWorkflow } from '../../lib/initialWorkflow';
+import { createProxyPreviewTransport } from '../../lib/previewTransport';
 import { validateExportTarget } from '../../lib/targeting';
 import type { Workflow } from '../../lib/types';
 import { useDialogFocus } from '../../lib/useDialogFocus';
@@ -23,6 +24,9 @@ import './App.css';
 
 const themeStorageKey = 'visual-dxp-theme';
 const languageStorageKey = 'visual-dxp-language';
+const defaultPreviewTransport = createProxyPreviewTransport('/api/preview/sessions', {
+  directFirst: true,
+});
 
 export interface AppProps extends Omit<VisualDXPBuilderProps, 'onReady'> {
   onExport?: (script: string, workflow: Workflow) => void;
@@ -39,6 +43,7 @@ export function App({
   activityUser = 'You',
   presets,
   i18n,
+  previewTransport = defaultPreviewTransport,
   ...builderProps
 }: AppProps) {
   const [browserLanguage] = useState(detectBrowserLanguage);
@@ -303,6 +308,7 @@ export function App({
         </section>
         <VisualDXPBuilder
           {...builderProps}
+          previewTransport={previewTransport}
           tutorial={
             tutorial
               ? {
