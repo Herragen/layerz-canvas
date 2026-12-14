@@ -44,7 +44,8 @@
     "build:lib": "vite build --config vite.lib.config.ts",
     "typecheck": "tsc --noEmit",
     "smoke": "node tests/smoke.mjs",
-    "pretest": "pnpm run build:bridge"
+    "pretest": "pnpm run build:bridge",
+    "mcp": "node --import tsx src/server/mcp/stdio.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.65",
@@ -85,11 +86,13 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@types/node": "^26.6.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "jsdom": "^26.0.0",
+    "tsx": "4.23.16",
     "typescript": "~5.7.2",
     "vite": "^6.1.0",
     "vite-plugin-dts": "^4.5.0",

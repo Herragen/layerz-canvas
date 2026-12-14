@@ -1,5 +1,5 @@
 import { RecoverableToolError } from '../../../lib/aiToolErrors';
-import type { NodeKind, Workflow } from './types';
+import type { NodeKind, WorkflowEdge, WorkflowNode } from './types';
 
 export const workflowLimits = {
   nodes: 500,
@@ -24,7 +24,10 @@ export const workflowOutputHandles: Record<NodeKind, readonly string[]> = {
   frame: [],
 };
 
-export function assertGraph(workflow: Workflow): void {
+export function assertGraph(workflow: {
+  nodes: Pick<WorkflowNode, 'id' | 'data' | 'parentId'>[];
+  edges: Pick<WorkflowEdge, 'id' | 'source' | 'target' | 'sourceHandle' | 'targetHandle'>[];
+}): void {
   const nodes = new Map(workflow.nodes.map((entry) => [entry.id, entry]));
   if (nodes.size !== workflow.nodes.length) throw new Error('Every step must have a unique ID.');
   for (const entry of workflow.nodes) {
