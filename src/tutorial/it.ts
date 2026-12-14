@@ -2,7 +2,7 @@ export const tutorialItalian = {
   'tutorial.website.custom': ({ url }: { url: string }) =>
     `I flussi di lavoro aggiungono esperienze a un sito web di destinazione. Aprire il controllo del sito web e salvare il target di pratica: ${url}. Il tuo host fornisce questo sito di pratica e il suo ponte di anteprima.`,
   'tutorial.restoreContent':
-    "L'impostazione predefinita HTML Utilizzare Undo per ripristinarlo, o eliminare questo Popover e aggiungere una nuova dalla libreria.",
+    'Il contenuto HTML predefinito è cambiato. Usa «Annulla» per ripristinarlo oppure elimina questa finestra popover e aggiungine una nuova dalla libreria.',
   'tutorial.untitled': 'Flusso di lavoro senza titolo',
   'tutorial.entry': 'Avvia il tutorial interattivo',
   'tutorial.progress': ({ current, total }: { current: number; total: number }) =>

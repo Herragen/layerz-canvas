@@ -2,7 +2,7 @@ export const tutorialFrench = {
   'tutorial.website.custom': ({ url }: { url: string }) =>
     `Les flux de travail ajoutent des expériences à un site cible. Ouvrez le contrôle du site et enregistrez la cible de pratique: ${url}. Votre hôte fournit ce site pratique et son pont de prévisualisation.`,
   'tutorial.restoreContent':
-    'Le HTML par défaut a changé. Utilisez Undo pour le restaurer, ou supprimez ce Popover et ajoutez-en un nouveau de la bibliothèque.',
+    'Le HTML par défaut a changé. Utilisez « Annuler » pour le rétablir, ou supprimez cette fenêtre contextuelle et ajoutez-en une nouvelle depuis la bibliothèque.',
   'tutorial.untitled': 'Flux de travail sans titre',
   'tutorial.entry': 'Démarrer le tutoriel interactif',
   'tutorial.progress': ({ current, total }: { current: number; total: number }) =>

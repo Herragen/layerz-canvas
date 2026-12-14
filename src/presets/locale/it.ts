@@ -76,7 +76,8 @@ export const italianPresetMessages = {
   'bounded-cta-attention.description':
     'Dopo che qualcuno fa clic sul pulsante principale del negozio, evidenziare la raccolta intestata tre volte e mostrare una punta finale.',
   'bounded-cta-attention.workflow.name': 'Sequenza di attenzione CTA Bounded',
-  'bounded-cta-attention.workflow.nodes.attention-click.data.label': 'Click collection CTA',
+  'bounded-cta-attention.workflow.nodes.attention-click.data.label':
+    'Clic sull’invito a esplorare la collezione',
   'bounded-cta-attention.workflow.nodes.attention-loop.data.label': 'Ripeti tre volte',
   'bounded-cta-attention.workflow.nodes.attention-add.data.label': 'Destinazione luminosa',
   'bounded-cta-attention.workflow.nodes.attention-on.data.label': 'Tenere per 600 ms',

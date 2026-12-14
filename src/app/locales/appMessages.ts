@@ -1,6 +1,7 @@
 /** Copy owned by the demo shell; builder translations are supplied separately. */
 export const appMessages = {
   en: {
+    language: 'Language',
     preferences: 'Preferences',
     description:
       'Build website workflows visually, test them live, and export standalone JavaScript.',
@@ -31,6 +32,7 @@ export const appMessages = {
     download: 'Download',
   },
   es: {
+    language: 'Idioma',
     preferences: 'Preferencias',
     description:
       'Crea flujos de trabajo visualmente, pruébalos en directo y expórtalos como JavaScript.',
@@ -61,6 +63,7 @@ export const appMessages = {
     download: 'Descargar',
   },
   fr: {
+    language: 'Langue',
     preferences: 'Préférences',
     description:
       'Créez des flux de travail visuels pour votre site, testez-les en direct et exportez-les sous forme de scripts JavaScript autonomes.',
@@ -91,6 +94,7 @@ export const appMessages = {
     download: 'Télécharger',
   },
   it: {
+    language: 'Lingua',
     preferences: 'Preferenze',
     description:
       'Crea flussi di lavoro visivi per il tuo sito, provali dal vivo ed esportali come script JavaScript autonomi.',
@@ -121,6 +125,7 @@ export const appMessages = {
     download: 'Scarica',
   },
   de: {
+    language: 'Sprache',
     preferences: 'Einstellungen',
     description:
       'Erstelle visuelle Workflows für deine Website, teste sie live und exportiere sie als eigenständige JavaScript-Skripte.',

@@ -119,7 +119,7 @@ export const germanMessages = {
     'Dieser Knoten erfordert eine Analyseintegration zum Senden von Ereignissen. Konfigurieren Sie eine Integration in den Analytics-Tab.',
   'analytics.customDisabledHint':
     'Aktivieren Sie Google Analytics im Analytics-Tab, um benutzerdefinierte Ereignisse zu senden.',
-  'analytics.workflowId': 'Workflow ID',
+  'analytics.workflowId': 'Workflow-ID',
   'analytics.workflowIdHint':
     'Stabiles Reporting ID wird als workflow_id gesendet. Wenn nicht konfiguriert, wird der Workflowname verwendet. Behalten Sie diesen ID unverändert, wenn Sie den Workflow umbenennen.',
   'analytics.workflowVersion': 'Berichterstattungsversion',
@@ -135,7 +135,7 @@ export const germanMessages = {
   'builder.analytics': 'Analytik',
   'analytics.description':
     'Konfigurieren Sie den Workflowfortschritt, Experimentalzuweisungen und benutzerdefinierte Meilensteinereignisse hier.',
-  'analytics.openSettings': 'Open Analytics Einstellungen',
+  'analytics.openSettings': 'Analytics-Einstellungen öffnen',
   'activity.analyticsUpdated': 'Aktualisierte Analytics-Einstellungen',
   'errors.ai.semantic_review_failed':
     'Der Workflow stimmt nach der Überprüfung immer noch nicht mit der Anforderung überein. Es wurden keine Workflowänderungen vorgenommen. Versuchen Sie, das beabsichtigte Verhalten zu klären.',
@@ -321,11 +321,11 @@ export const germanMessages = {
   'canvasChat.explainThisWorkflow': 'Erklären Sie, was dieser Workflow tut',
   'canvasChat.changeTheSelectedStep': 'Ändern Sie die ausgewählten Knoten für',
   'canvasChat.explanationInterrupted':
-    'Die Erklärung wurde gestoppt. Workflow-Änderungen wurden angewendet. Verwenden Sie Undo, um sie rückgängig zu machen.',
+    'Die Erklärung wurde gestoppt. Workflow-Änderungen wurden angewendet. Verwenden Sie „Rückgängig“, um sie rückgängig zu machen.',
   'canvasChat.stoppedNoChangesWereMade': 'Aufgehört. Es wurden keine Änderungen vorgenommen.',
   'canvasChat.valueNoChangesWereMade': ({ value }: { value: string }) =>
     `${value} Es wurden keine Änderungen vorgenommen.`,
-  'canvasChat.aiChat': 'AI Chat',
+  'canvasChat.aiChat': 'KI-Chat',
   'canvasChat.yourWorkflowAssistant': 'Ihr Workflow-Assistent',
   'canvasChat.startANewConversation': 'Starten Sie ein neues Gespräch',
   'canvasChat.newConversation': 'Neues Gespräch',
@@ -349,7 +349,7 @@ export const germanMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     'Der AI-Chat ist bereit für die Einrichtung. Bitten Sie Ihren Workspace-Administrator, den Assistentendienst zu verbinden, um ihn zu aktivieren.',
   'canvasChat.you': 'Sie',
-  'canvasChat.visualDxpAi': 'Visual DXP AI',
+  'canvasChat.visualDxpAi': 'Visual DXP KI',
   'canvasChat.workingOnYourWorkflow': 'Arbeiten an Ihrem Workflow...',
   'canvasChat.reasoningSummary': 'Zusammenfassung der Gründe',
   'canvasChat.messageTheWorkflowAssistant': 'Nachricht an den Workflow-Assistenten',
@@ -383,7 +383,7 @@ export const germanMessages = {
     'Halten Sie ⌘ / Strg und bewegen Sie die Maus zum Schwenken, ohne zu klicken, oder ziehen Sie wie gewohnt leeren Raum. Scrollen, kneifen oder verwenden Sie die Zoom-Tasten, um zu zoomen. Fit all nodes bringt die gesamte Reise in Sicht; die Minimap gibt Ihnen einen Überblick.',
   'canvasHelp.canvasHelp': 'Canvas Hilfe',
   'canvasHelp.howToUseTheCanvas': 'Wie man die Canvas benutzt',
-  'canvasHelp.closeCanvasHelp': 'Close Canvas Hilfe',
+  'canvasHelp.closeCanvasHelp': 'Hilfe zur Arbeitsfläche schließen',
   'canvasHelp.canvasInstructions': 'Canvas Anweisungen',
   'common.undo': 'Rückgängig',
   'canvasHelp.ctrlZ': '⌘ / Strg + Z',
@@ -520,7 +520,7 @@ export const germanMessages = {
   'nodeInspector.cookieValue': 'Cookie-Wert',
   'nodeInspector.anEmptyValueIsAllowed': 'Ein leerer Wert ist erlaubt.',
   'nodeInspector.eGReturning': 'z. B. Rückkehr',
-  'nodeInspector.expiration': 'Expiration',
+  'nodeInspector.expiration': 'Ablaufdatum',
   'nodeInspector.browserSession': 'Browsersitzung',
   'nodeInspector.afterANumberOfDays': 'Nach einigen Tagen',
   'nodeInspector.expiresAfter': 'Läuft ab, nachdem',
@@ -604,17 +604,17 @@ export const germanMessages = {
   'nodeInspector.numberOfRepetitions': 'Anzahl Wiederholungen',
   'nodeInspector.times': 'Zeiten',
   'nodeInspector.contentType': 'Inhaltsart',
-  'nodeInspector.customHtml': 'Custom HTML',
+  'nodeInspector.customHtml': 'Benutzerdefiniertes HTML',
   'nodeInspector.embeddedWebsite': 'eingebettete Website',
-  'nodeInspector.websiteUrl': 'Website URL',
+  'nodeInspector.websiteUrl': 'Website-URL',
   'nodeInspector.theWebsiteMustAllowEmbeddingInAnIframe':
     'Die Website muss die Einbettung in ein iframe ermöglichen.',
   'nodeInspector.popoverAnimation': 'Animation',
   'nodeInspector.animationNone': 'Keine',
-  'nodeInspector.animationFade': 'Fade',
+  'nodeInspector.animationFade': 'Überblenden',
   'nodeInspector.animationSlide': 'Rutsche',
   'nodeInspector.animationZoom': 'Zoom',
-  'nodeInspector.animationBounce': 'Hüllenhügel',
+  'nodeInspector.animationBounce': 'Federn',
   'nodeInspector.animationHint':
     'In der Vorschau werden Animationen abgespielt. Die Richtung folgt der Popover-Position.',
   'nodeInspector.position': 'Position',
@@ -630,7 +630,7 @@ export const germanMessages = {
     'Wählen Sie eine Breite zwischen 240 und 960 Pixeln.',
   'nodeInspector.px': 'px',
   'nodeInspector.contentPreview': 'VORBEREITUNG DES INHALTS',
-  'nodeInspector.openFullscreenContentPreview': 'Open Fullscreen Content Preview',
+  'nodeInspector.openFullscreenContentPreview': 'Inhaltsvorschau im Vollbild öffnen',
   'nodeInspector.previewOnTheDemoWebsite': 'Vorschau auf der Demo-Website',
   'nodeInspector.fullscreen': 'Vollbild',
   'nodeInspector.popoverHtmlPreview': 'Popover HTML Vorschau',
@@ -655,7 +655,7 @@ export const germanMessages = {
   'nodeInspector.duplicateItemname': ({ itemName }: { itemName: string }) =>
     `Doppeltes ${itemName}`,
   'nodeInspector.actions': 'Node-Aktionen',
-  'nodeInspector.edit': 'Edit',
+  'nodeInspector.edit': 'Bearbeiten',
   'nodeInspector.duplicate': 'Duplikat',
   'nodeInspector.deleteItemname': ({ itemName }: { itemName: string }) => `${itemName} löschen`,
   'nodeInspector.delete': 'Löschen',
@@ -706,16 +706,16 @@ export const germanMessages = {
   'popoverPreview.bottomRight': 'Rechts unten rechts',
   'popoverPreview.nextToAnElement': 'Neben einem Element',
   'popoverPreview.fullscreenPopoverPreview': 'Vollbild-Popover-Vorschau',
-  'popoverPreview.contentPreview': 'VORBEREITUNG DES INHALTS',
+  'popoverPreview.contentPreview': 'INHALTSVORSCHAU',
   'popoverPreview.popover': 'Popover',
-  'popoverPreview.restartPreview': 'Preview neu starten',
-  'popoverPreview.closePopoverPreview': 'Close Popover Vorschau',
-  'popoverPreview.closePreviewEsc': 'Close Preview (Esc)',
+  'popoverPreview.restartPreview': 'Vorschau neu starten',
+  'popoverPreview.closePopoverPreview': 'Popover-Vorschau schließen',
+  'popoverPreview.closePreviewEsc': 'Vorschau schließen (Esc)',
   'popoverPreview.demoWebsite': 'Demo-Website',
   'popoverPreview.px': 'px',
   'popoverPreview.loadingWebsite': 'Website laden...',
-  'popoverPreview.popoverPreviewWebsite': 'Popover Preview Website',
-  'tourEditor.editTour': 'Edit Tour',
+  'popoverPreview.popoverPreviewWebsite': 'Website in der Popover-Vorschau',
+  'tourEditor.editTour': 'Tour bearbeiten',
   'tourEditor.description':
     'Erstellen Sie Ihre Tour Schritt für Schritt und sehen Sie sich jeden Schritt auf Ihrer Website an.',
   'tourEditor.settings': 'Toureneinstellungen',
@@ -740,7 +740,7 @@ export const germanMessages = {
   'tourEditor.previewHint':
     'Die Vorschau wird beim ausgewählten Schritt geöffnet. Benutzen Sie die Buttons, um sich durch die Tour zu bewegen.',
   'tourEditor.cancelTitle': 'Ungerettete Tour-Änderungen verwerfen?',
-  'tourEditor.previewWebsite': 'Tour Preview Website',
+  'tourEditor.previewWebsite': 'Website in der Tourvorschau',
   'presetsPanel.workflowPresets': 'Workflow Presets',
   'presetsPanel.applyingAPresetReplacesAllCurrentNodesAndConnectionsYourWorkflowName':
     'Das Anwenden eines Presets ersetzt alle aktuellen Knoten und Verbindungen und aktualisiert den Workflownamen. Ihre Ziel-Website und Unterseiteneinstellungen bleiben gleich. Sie können diese Änderung rückgängig machen.',
@@ -751,7 +751,7 @@ export const germanMessages = {
   'preview.previewWorkflow': 'Vorschau-Workflow',
   'preview.testYourExperience': 'PRÜFEN SIE IHRE ERFAHRUNG',
   'preview.seeYourJourneyInAction': 'Sehen Sie Ihre Reise in Aktion',
-  'preview.closePreview': 'Close Preview',
+  'preview.closePreview': 'Vorschau schließen',
   'preview.searchParams': 'Suchparameter',
   'preview.reloadWebsite': 'Website Reloaden',
   'preview.connectingToBridge': 'Verbindung mit der Vorschau-Bridge wird hergestellt…',
@@ -766,7 +766,7 @@ export const germanMessages = {
   'preview.stopWorkflow': 'Workflow beenden',
   'preview.restartWorkflow': 'Workflow neu starten',
   'preview.runWorkflow': 'Workflow ausführen',
-  'preview.workflowPreviewWebsite': 'Workflow Preview Website',
+  'preview.workflowPreviewWebsite': 'Website in der Workflow-Vorschau',
   'preview.executionLog': 'Ausführungsprotokoll',
   'preview.listeningForYourTriggers': 'Hören Sie auf Ihre Trigger.',
   'preview.yourJourneyStepByStep': 'Deine Reise, Schritt für Schritt.',
@@ -795,7 +795,7 @@ export const germanMessages = {
   'builder.couldNotApplyNameValue': ({ name, value }: { name: string; value: string }) =>
     `Konnte nicht gelten${name}”. ${value}`,
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
-    `Angewandte "${name}". Verwenden Sie Undo, um Ihren vorherigen Workflow wiederherzustellen.`,
+    `Angewandte "${name}". Verwenden Sie „Rückgängig“, um Ihren vorherigen Workflow wiederherzustellen.`,
   'builder.chooseAValidVisualDxpWorkflowJsonFile':
     'Wählen Sie eine gültige Visual DXP-Workflow-JSON-Datei.',
   'builder.workflowImported': 'Importierter Workflow',
@@ -806,7 +806,7 @@ export const germanMessages = {
   'builder.theCanvasChangedWhileIWasWorkingSendYourMessageAgainTo':
     'Die Leinwand änderte sich, während ich arbeitete. Senden Sie Ihre Nachricht erneut, um die neueste Version zu verwenden.',
   'builder.aiUpdatedYourWorkflowUseUndoToRevertThisChange':
-    'AI hat Ihren Workflow aktualisiert. Verwenden Sie Undo, um diese Änderung rückgängig zu machen.',
+    'Die KI hat Ihren Workflow aktualisiert. Verwenden Sie „Rückgängig“, um diese Änderung rückgängig zu machen.',
   'builder.builderViews': 'Builderansichten',
   'builder.canvas': 'Arbeitsfläche',
   'builder.presets': 'Vorlagen',
@@ -817,8 +817,8 @@ export const germanMessages = {
   'builder.readyToBuild': 'Bereit zum Bauen',
   'builder.changeTargetWebsite': 'Ziel-Website ändern',
   'builder.demoWebsite': 'Demo-Website',
-  'builder.undoZ': 'Undo (⌘Z)',
-  'builder.redoZ': 'Redo (⌘⇧Z)',
+  'builder.undoZ': 'Rückgängig (⌘Z)',
+  'builder.redoZ': 'Wiederholen (⌘⇧Z)',
   'builder.importAWorkflowJsonFile': 'Importieren einer Workflow-JSON-Datei',
   'builder.import': 'Einfuhr',
   'canvas.zoomOut': 'Verkleinern',
@@ -841,7 +841,7 @@ export const germanMessages = {
   'builder.closeDialog': 'Schließdialog',
   'builder.thisExperienceWillRunOnlyOnThePageAtThisUrl':
     'Diese Erfahrung wird nur auf der Seite in diesem URL laufen.',
-  'builder.websiteUrl': 'Website URL',
+  'builder.websiteUrl': 'Website-URL',
   'builder.leaveEmptyToUseTheDemoWebsite': 'Lassen Sie leer, um die Demo-Website zu nutzen',
   'builder.effectiveScope': 'Wirksamer Anwendungsbereich:',
   'builder.trailingSlashesQueryParametersAndFragmentsDoNotChangeTheScope':
@@ -1257,10 +1257,10 @@ export const germanMessages = {
   'pageEditor.destination': 'Bestimmungsort',
   'pageEditor.newTab': 'Öffnen in einem neuen Tab',
   'pageEditor.advanced': 'Fortgeschritten',
-  'pageEditor.undo': 'Undo letzte Änderung',
+  'pageEditor.undo': 'Letzte Änderung rückgängig machen',
   'pageEditor.remove': 'Änderung entfernen',
   'pageEditor.cancelTitle': 'Ungespeicherte Seitenänderungen verwerfen?',
-  'pageEditor.discard': 'Discard-Änderungen',
+  'pageEditor.discard': 'Änderungen verwerfen',
   'pageEditor.keepEditing': 'Weiter bearbeiten',
   'pageEditor.invalidChange': 'Ein Seitenwechsel ist ungültig.',
   'pageEditor.previewError':
@@ -1436,7 +1436,7 @@ export const germanMessages = {
   'data.operator.less-than-or-equal': 'kleiner oder gleich',
   'data.operator.contains': 'Enthält',
   'data.operator.not-contains': 'enthält nicht',
-  'data.operator.matches': 'Matches',
+  'data.operator.matches': 'Stimmt überein',
   'data.operator.not-matches': 'Nicht übereinstimmend',
   'data.operator.starts-with': 'Beginnt mit',
   'data.operator.ends-with': 'Enden mit',
@@ -1462,7 +1462,7 @@ export const germanMessages = {
   'flow.minimap.ariaLabel': 'Mini-Karte',
   'flow.handle.ariaLabel': 'Griff',
   'flow.nodeMoved': ({ direction, x, y }: { direction: string; x: number; y: number }) =>
-    `Bewegter ausgewählter Knoten ${direction}Neue Position, x: ${x}, y: ${y}`,
+    `Ausgewählter Knoten ${directionLabels[direction] ?? direction} verschoben. Neue Position: x ${x}, y ${y}`,
   'summary.chooseElement': 'Wählen Sie ein Element',
   'summary.pageLoad': 'Wenn ein Besucher auf Ihrer Website landet',
   'summary.exitIntent': 'Wenn ein Besucher die Absicht hat zu gehen',
@@ -1473,10 +1473,10 @@ export const germanMessages = {
     `${count} Scroll Umkehrungen innerhalb von ${seconds}s`,
   'summary.scrollDepth': ({ percent }: { percent: number }) =>
     `Scrollen Sie nach unten auf ${percent}%`,
-  'summary.customEvent': ({ name }: { name: string }) => `Custom Event · ${name}`,
+  'summary.customEvent': ({ name }: { name: string }) => `Benutzerdefiniertes Ereignis · ${name}`,
   'summary.chooseCustomEvent': 'Geben Sie einen Ereignisnamen ein',
   'summary.elementEvent': ({ event, element }: { event: string; element: string }) =>
-    `${event === 'zoom-in' ? 'Vergrößern' : event === 'swipe' ? 'Swipe' : event} · ${element}`,
+    `${eventLabels[event] ?? event} · ${element}`,
   'summary.http': ({ method, url }: { method: string; url: string }) => `${method}  ${url}`,
   'summary.configureUrl': 'Konfigurieren Sie ein URL',
   'summary.dom': ({
@@ -1490,7 +1490,7 @@ export const germanMessages = {
     incoming: boolean;
     path: string;
   }) =>
-    `${action === 'text' ? 'Änderungstext' : action === 'replace-image' ? 'Bild ersetzen' : action} · ${element}${incoming ? ` · eingehende Daten${path ? `: ${path}` : ''}` : ''}`,
+    `${actionLabels[action] ?? action} · ${element}${incoming ? ` · eingehende Daten${path ? `: ${path}` : ''}` : ''}`,
   'summary.cookie': ({ name, value, days }: { name: string; value: string; days: number }) =>
     `${name} = ${value} · ${days ? `${days} Tage` : 'Sitzung'}`,
   'summary.chooseCookie': 'Wählen Sie einen Cookie Namen',
@@ -1512,7 +1512,7 @@ export const germanMessages = {
   'summary.chooseCondition': 'Wählen Sie einen Bedingungstyp',
   'summary.loop': ({ count }) => `${count}-mal wiederholen`,
   'summary.popover': ({ contentType, position }: { contentType: string; position: string }) =>
-    `${contentType === 'iframe' ? 'Eingebettete Seite' : 'Custom HTML'} · ${position.replaceAll('-', ' ')}`,
+    `${contentType === 'iframe' ? 'Eingebettete Seite' : 'Benutzerdefiniertes HTML'} · ${positionLabels[position] ?? position}`,
   'summary.tour': ({ count }) => `${count} ${count === 1 ? 'Schritt' : 'Schritte'}`,
   'summary.writeNote': 'Schreibe eine Notiz...',
   'summary.frame': 'Gruppierte Knoten gemeinsam verschieben',
@@ -1548,3 +1548,36 @@ export const germanMessages = {
   'website.exportTargetFailure': ({ reason }: { reason: string }) =>
     `Konfigurieren Sie Ihre Website URL Die Demo-Website dient nur zur Vorschau. ${reason}`,
 } satisfies BuilderMessages;
+
+const directionLabels: Record<string, string> = {
+  left: 'nach links',
+  right: 'nach rechts',
+  up: 'nach oben',
+  down: 'nach unten',
+};
+const eventLabels: Record<string, string> = {
+  'zoom-in': 'Vergrößern',
+  swipe: 'Wischen',
+  click: 'Klicken',
+  hover: 'Mit der Maus darüberfahren',
+  submit: 'Absenden',
+  change: 'Ändern',
+};
+const actionLabels: Record<string, string> = {
+  'replace-image': 'Bild ersetzen',
+  text: 'Text ändern',
+  html: 'HTML ersetzen',
+  'add-class': 'CSS-Klasse hinzufügen',
+  'remove-class': 'CSS-Klasse entfernen',
+  hide: 'Ausblenden',
+  show: 'Einblenden',
+  attribute: 'Attribut setzen',
+};
+const positionLabels: Record<string, string> = {
+  center: 'Mittig',
+  'top-left': 'Oben links',
+  'top-right': 'Oben rechts',
+  'bottom-left': 'Unten links',
+  'bottom-right': 'Unten rechts',
+  anchor: 'Neben einem Element',
+};

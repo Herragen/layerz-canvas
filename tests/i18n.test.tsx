@@ -250,16 +250,16 @@ describe('demo language selector', () => {
   }
 
   it.each([
-    [['es-MX', 'en-US'], 'es', 'es-ES', 'Acercar'],
-    [['pt-BR', 'ES-es'], 'es', 'es-ES', 'Acercar'],
-    [['en-GB', 'es-ES'], 'en', 'en', 'Zoom in'],
-    [['pt-BR', 'ja-JP'], 'en', 'en', 'Zoom in'],
-    [['fr-CA', 'de-DE'], 'fr', 'fr-FR', 'Agrandir'],
-    [['it-CH', 'en'], 'it', 'it-IT', 'Ingrandisci'],
-    [['de-AT', 'it'], 'de', 'de-DE', 'Vergrößern'],
+    [['es-MX', 'en-US'], 'es', 'es-ES', 'Acercar', 'Idioma'],
+    [['pt-BR', 'ES-es'], 'es', 'es-ES', 'Acercar', 'Idioma'],
+    [['en-GB', 'es-ES'], 'en', 'en', 'Zoom in', 'Language'],
+    [['pt-BR', 'ja-JP'], 'en', 'en', 'Zoom in', 'Language'],
+    [['fr-CA', 'de-DE'], 'fr', 'fr-FR', 'Agrandir', 'Langue'],
+    [['it-CH', 'en'], 'it', 'it-IT', 'Ingrandisci', 'Lingua'],
+    [['de-AT', 'it'], 'de', 'de-DE', 'Vergrößern', 'Sprache'],
   ])(
     'selects the first supported browser language from %j',
-    async (languages, expected, locale, zoomLabel) => {
+    async (languages, expected, locale, zoomLabel, languageLabel) => {
       vi.spyOn(navigator, 'languages', 'get').mockReturnValue(languages);
       await act(async () => root.render(<App initialWorkflow={workflow} />));
       expect(host.querySelector<HTMLSelectElement>('.dxp-language-selector select')?.value).toBe(
@@ -267,6 +267,7 @@ describe('demo language selector', () => {
       );
       expect(host.querySelector('.dxp-builder')?.getAttribute('lang')).toBe(locale);
       expect(host.querySelector(`[title="${zoomLabel}"]`)).not.toBeNull();
+      expect(host.querySelector(`select[aria-label="${languageLabel}"]`)).not.toBeNull();
       expect(localStorage.getItem('visual-dxp-language')).toBeNull();
     },
   );
@@ -373,6 +374,26 @@ describe('demo language selector', () => {
       expect(t('canvas.connectionCount', { count: 1 })).toBe(singular);
       expect(t('canvas.connectionCount', { count: 2 })).toBe(plural);
       expect(t('activity.nodeAdded', { label: 'Custom content' })).toBe(added);
+    },
+  );
+
+  it.each([
+    [frenchMessages, 'Survoler', 'Masquer', 'En haut à gauche'],
+    [italianMessages, 'Passaggio del mouse', 'Nascondi', 'In alto a sinistra'],
+    [germanMessages, 'Mit der Maus darüberfahren', 'Ausblenden', 'Oben links'],
+  ])(
+    'labels configured events, actions, and positions in summaries',
+    (messages, hover, hide, topLeft) => {
+      const t = createBuilderTranslator(messages);
+      expect(t('summary.elementEvent', { event: 'hover', element: '#target' })).toBe(
+        `${hover} · #target`,
+      );
+      expect(
+        t('summary.dom', { action: 'hide', element: '#target', incoming: false, path: '' }),
+      ).toBe(`${hide} · #target`);
+      expect(t('summary.popover', { contentType: 'html', position: 'top-left' })).toContain(
+        topLeft,
+      );
     },
   );
 

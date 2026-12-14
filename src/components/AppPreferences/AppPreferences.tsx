@@ -13,7 +13,7 @@ interface AppPreferencesProps {
   theme: 'light' | 'dark';
   copy: Pick<
     AppMessages,
-    'preferences' | 'darkMode' | 'lightMode' | 'switchToLight' | 'switchToDark'
+    'preferences' | 'language' | 'darkMode' | 'lightMode' | 'switchToLight' | 'switchToDark'
   >;
   onLanguageChange: (language: string) => void;
   onThemeChange: (theme: 'light' | 'dark') => void;
@@ -75,6 +75,7 @@ export function AppPreferences({
           <Select
             id={`${preferencesId}-language`}
             className="dxp-button"
+            aria-label={copy.language}
             value={selectedLanguage}
             onChange={(event) => onLanguageChange(event.target.value)}
           >

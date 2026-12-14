@@ -26,7 +26,7 @@ export const germanPresetMessages = {
   'contextual-support.description':
     'Helfen sie, den demo-support-chat während der öffnungszeiten von montag bis freitag zu enthüllen oder eine offline-nachricht außerhalb von ihnen, einschließlich wochenenden, anzuzeigen.',
   'contextual-support.workflow.name': 'Kontextbezogene Unterstützung durch Öffnungszeiten',
-  'contextual-support.workflow.nodes.support-hover.data.label': 'Hover over Help',
+  'contextual-support.workflow.nodes.support-hover.data.label': 'Mauszeiger über „Hilfe“ bewegen',
   'contextual-support.workflow.nodes.support-weekdays.data.label': 'Support an Wochentagen (UTC)',
   'contextual-support.workflow.edges.support-weekdays-to-support-hours.label': 'Wochentag',
   'contextual-support.workflow.edges.support-weekdays-to-support-offline.label': 'Wochenende',

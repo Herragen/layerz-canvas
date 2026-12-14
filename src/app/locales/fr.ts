@@ -326,7 +326,7 @@ export const frenchMessages = {
   'canvasChat.stoppedNoChangesWereMade': "Aucun changement n'a été apporté.",
   'canvasChat.valueNoChangesWereMade': ({ value }: { value: string }) =>
     `${value} Aucun changement n'a été apporté.`,
-  'canvasChat.aiChat': 'Chat AI',
+  'canvasChat.aiChat': 'Chat IA',
   'canvasChat.yourWorkflowAssistant': 'Votre assistante de flux de travail',
   'canvasChat.startANewConversation': 'Démarrer une nouvelle conversation',
   'canvasChat.newConversation': 'Nouvelle conversation',
@@ -350,7 +350,7 @@ export const frenchMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     "Le chat AI est prêt pour la configuration. Demandez à votre administrateur d'espace de travail de connecter le service assistant pour l'activer.",
   'canvasChat.you': 'Toi',
-  'canvasChat.visualDxpAi': 'Visual DXP AI',
+  'canvasChat.visualDxpAi': 'IA de Visual DXP',
   'canvasChat.workingOnYourWorkflow': 'Travailler sur votre workflow...',
   'canvasChat.reasoningSummary': 'Résumé des motifs',
   'canvasChat.messageTheWorkflowAssistant': "Messager l'assistant de flux de travail",
@@ -495,7 +495,7 @@ export const frenchMessages = {
     "Le API doit autoriser les demandes provenant de votre site Web par l'intermédiaire de CORS.",
   'nodeInspector.action': 'Action',
   'nodeInspector.replaceImage': "Remplacer l'image",
-  'nodeInspector.imageUrl': 'Image URL',
+  'nodeInspector.imageUrl': 'URL de l’image',
   'nodeInspector.imageAlt': 'Texte Alt (facultatif)',
   'nodeInspector.imageAltHint':
     'Laisser en blanc pour préserver la description actuelle. Supporte {{variables}}.',
@@ -615,10 +615,10 @@ export const frenchMessages = {
     "Le site Web doit permettre l'intégration dans un iframe.",
   'nodeInspector.popoverAnimation': 'Animation',
   'nodeInspector.animationNone': 'Aucune',
-  'nodeInspector.animationFade': 'Fâde',
+  'nodeInspector.animationFade': 'Fondu',
   'nodeInspector.animationSlide': 'Diapositive',
   'nodeInspector.animationZoom': 'Zoom',
-  'nodeInspector.animationBounce': 'Bounce',
+  'nodeInspector.animationBounce': 'Rebond',
   'nodeInspector.animationHint':
     "Les animations jouent dans l'aperçu. La direction suit la position popover.",
   'nodeInspector.position': 'Fonction',
@@ -798,7 +798,7 @@ export const frenchMessages = {
   'builder.couldNotApplyNameValue': ({ name, value }: { name: string; value: string }) =>
     `Impossible de l'appliquer${name}”. ${value}`,
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
-    `Appliquée -${name}. Utilisez Undo pour restaurer votre flux de travail précédent.`,
+    `Appliquée -${name}. Utilisez « Annuler » pour restaurer votre flux de travail précédent.`,
   'builder.chooseAValidVisualDxpWorkflowJsonFile':
     'Choisissez un fichier Visual DXP valide de flux de travail JSON.',
   'builder.workflowImported': 'Flux de travail importé',
@@ -820,8 +820,8 @@ export const frenchMessages = {
   'builder.readyToBuild': 'Prêt à construire',
   'builder.changeTargetWebsite': 'Modifier le site Web cible',
   'builder.demoWebsite': 'Site Web de démonstration',
-  'builder.undoZ': 'Annuler (---)',
-  'builder.redoZ': 'Redécoupage (--)',
+  'builder.undoZ': 'Annuler (⌘Z)',
+  'builder.redoZ': 'Rétablir (⌘⇧Z)',
   'builder.importAWorkflowJsonFile': 'Importer un fichier de flux de travail JSON',
   'builder.import': 'Importation',
   'canvas.zoomOut': 'Réduire',
@@ -1462,7 +1462,7 @@ export const frenchMessages = {
   'flow.minimap.ariaLabel': 'Mini-carte',
   'flow.handle.ariaLabel': 'Poignée',
   'flow.nodeMoved': ({ direction, x, y }: { direction: string; x: number; y: number }) =>
-    `Déplacement du nœud sélectionné ${direction}. Nouvelle position, x: ${x}, y: ${y}`,
+    `Déplacement du nœud sélectionné ${directionLabels[direction] ?? direction}. Nouvelle position, x: ${x}, y: ${y}`,
   'summary.chooseElement': 'Choisir un élément',
   'summary.pageLoad': 'Quand un visiteur atterrit sur votre site',
   'summary.exitIntent': "Quand un visiteur a l'intention de partir",
@@ -1476,7 +1476,7 @@ export const frenchMessages = {
   'summary.customEvent': ({ name }: { name: string }) => `Événement personnalisé · ${name}`,
   'summary.chooseCustomEvent': "Saisissez un nom d'événement",
   'summary.elementEvent': ({ event, element }: { event: string; element: string }) =>
-    `${event === 'zoom-in' ? 'Agrandir' : event === 'swipe' ? 'Tourner' : event} · ${element}`,
+    `${eventLabels[event] ?? event} · ${element}`,
   'summary.http': ({ method, url }: { method: string; url: string }) => `${method}  ${url}`,
   'summary.configureUrl': 'Configurer un URL',
   'summary.dom': ({
@@ -1490,7 +1490,7 @@ export const frenchMessages = {
     incoming: boolean;
     path: string;
   }) =>
-    `${action === 'text' ? 'Modifier le texte' : action === 'replace-image' ? "Remplacer l'image" : action} · ${element}${incoming ? ` · Données entrantes${path ? `: ${path}` : ''}` : ''}`,
+    `${actionLabels[action] ?? action} · ${element}${incoming ? ` · Données entrantes${path ? `: ${path}` : ''}` : ''}`,
   'summary.cookie': ({ name, value, days }: { name: string; value: string; days: number }) =>
     `${name} = ${value} · ${days ? `Jours ${days}` : 'Séance'}`,
   'summary.chooseCookie': 'Choisissez un nom de cookie',
@@ -1512,7 +1512,7 @@ export const frenchMessages = {
   'summary.chooseCondition': 'Choisir un type de condition',
   'summary.loop': ({ count }) => `Répéter ${count} fois`,
   'summary.popover': ({ contentType, position }: { contentType: string; position: string }) =>
-    `${contentType === 'iframe' ? 'Page intégrée' : 'Personnalisé HTML'} · ${position.replaceAll('-', ' ')}`,
+    `${contentType === 'iframe' ? 'Page intégrée' : 'Personnalisé HTML'} · ${positionLabels[position] ?? position}`,
   'summary.tour': ({ count }) => `${count} ${count <= 1 ? 'étape' : 'étapes'}`,
   'summary.writeNote': 'Écris une note...',
   'summary.frame': 'Déplacer les nœuds groupés ensemble',
@@ -1549,3 +1549,36 @@ export const frenchMessages = {
   'website.exportTargetFailure': ({ reason }: { reason: string }) =>
     `Configurez votre site Web URL avant d'exporter. Le site de démonstration est pour prévisualiser seulement. ${reason}`,
 } satisfies BuilderMessages;
+
+const directionLabels: Record<string, string> = {
+  left: 'vers la gauche',
+  right: 'vers la droite',
+  up: 'vers le haut',
+  down: 'vers le bas',
+};
+const eventLabels: Record<string, string> = {
+  'zoom-in': 'Agrandir',
+  swipe: 'Balayer',
+  click: 'Cliquer',
+  hover: 'Survoler',
+  submit: 'Envoyer',
+  change: 'Modifier',
+};
+const actionLabels: Record<string, string> = {
+  'replace-image': 'Remplacer l’image',
+  text: 'Modifier le texte',
+  html: 'Remplacer le HTML',
+  'add-class': 'Ajouter une classe CSS',
+  'remove-class': 'Supprimer une classe CSS',
+  hide: 'Masquer',
+  show: 'Afficher',
+  attribute: 'Définir un attribut',
+};
+const positionLabels: Record<string, string> = {
+  center: 'Au centre',
+  'top-left': 'En haut à gauche',
+  'top-right': 'En haut à droite',
+  'bottom-left': 'En bas à gauche',
+  'bottom-right': 'En bas à droite',
+  anchor: 'Près d’un élément',
+};

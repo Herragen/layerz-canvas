@@ -2,7 +2,7 @@ export const tutorialGerman = {
   'tutorial.website.custom': ({ url }: { url: string }) =>
     `Workflows fügen Erfahrungen zu einer Ziel-Website hinzu. Öffnen Sie die Website-Steuerung und speichern Sie das Übungsziel: ${url}. Ihr Host stellt diese Übungs-Website und ihre Vorschau-Brücke zur Verfügung.`,
   'tutorial.restoreContent':
-    'Der Standard HTML wurde geändert. Verwenden Sie Undo, um ihn wiederherzustellen, oder löschen Sie diesen Popover und fügen Sie einen neuen aus der Bibliothek hinzu.',
+    'Der Standard-HTML-Inhalt wurde geändert. Wähle „Rückgängig“, um ihn wiederherzustellen, oder lösche dieses Popover und füge ein neues aus der Bibliothek hinzu.',
   'tutorial.untitled': 'Unbenannter Workflow',
   'tutorial.entry': 'Interaktives Tutorial starten',
   'tutorial.progress': ({ current, total }: { current: number; total: number }) =>

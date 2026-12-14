@@ -154,7 +154,7 @@ export const italianMessages = {
   'experiment.premium': 'Premium',
   'experiment.id': 'Sperimentazione ID',
   'experiment.delivery': 'Consegna degli eventi',
-  'experiment.gtag': 'Google tag',
+  'experiment.gtag': 'Tag Google',
   'experiment.gtm': 'Google Tag Manager',
   'experiment.gtagHint':
     'Chiama la window.gtag. esistente del sito Lascia la misura ID vuota per utilizzare le sue destinazioni esistenti.',
@@ -198,7 +198,7 @@ export const italianMessages = {
   'transform.lowercase': 'Valigia inferiore',
   'transform.uppercase': 'Valigia superiore',
   'transform.title-case': 'Titolo',
-  'transform.trim': 'Trim whitespace',
+  'transform.trim': 'Rimuovi gli spazi iniziali e finali',
   'transform.prefix': 'Aggiungi il prefisso',
   'transform.suffix': 'Aggiungi suffisso',
   'transform.replace': 'Trovare e sostituire',
@@ -254,7 +254,7 @@ export const italianMessages = {
   'aiSettings.browserSettingsReady': 'Impostazioni del browser pronte',
   'aiSettings.aiProviders': 'Fornitori di AI',
   'aiSettings.active': 'Attivo',
-  'aiSettings.invalidEndpoint': 'Invalid endpoint',
+  'aiSettings.invalidEndpoint': 'Endpoint non valido',
   'aiSettings.settingsUnavailable': 'Impostazioni non disponibili.',
   'aiSettings.browserCredentialsRequireAnHttpsAiServer':
     'Le credenziali del browser richiedono un server AI HTTPS.',
@@ -325,7 +325,7 @@ export const italianMessages = {
   'canvasChat.stoppedNoChangesWereMade': 'Non sono state apportate modifiche.',
   'canvasChat.valueNoChangesWereMade': ({ value }: { value: string }) =>
     `${value} Non sono state apportate modifiche.`,
-  'canvasChat.aiChat': 'AI chat',
+  'canvasChat.aiChat': 'Chat IA',
   'canvasChat.yourWorkflowAssistant': 'Il tuo assistente al flusso di lavoro',
   'canvasChat.startANewConversation': 'Inizia una nuova conversazione',
   'canvasChat.newConversation': 'Nuova conversazione',
@@ -350,7 +350,7 @@ export const italianMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     "La chat AI è pronta per la configurazione. Chiedi all'amministratore dello spazio di lavoro di collegare il servizio di assistente per abilitarlo.",
   'canvasChat.you': 'Tu sei',
-  'canvasChat.visualDxpAi': 'Visual DXP AI',
+  'canvasChat.visualDxpAi': 'IA di Visual DXP',
   'canvasChat.workingOnYourWorkflow': 'Lavorare sul flusso di lavoro...',
   'canvasChat.reasoningSummary': 'Riepilogo ragionamento',
   'canvasChat.messageTheWorkflowAssistant': "Messaggio l'assistente del flusso di lavoro",
@@ -540,7 +540,7 @@ export const italianMessages = {
   'nodeInspector.incomingData': 'Dati in arrivo',
   'nodeInspector.userDevice': 'Dispositivo utente',
   'nodeInspector.userLanguage': 'Lingua utente',
-  'nodeInspector.referrerDomain': 'Referrer domain',
+  'nodeInspector.referrerDomain': 'Dominio di provenienza',
   'nodeInspector.withinDateRange': "Entro l'intervallo di date",
   'nodeInspector.weekdays': 'Giorni della settimana',
   'nodeInspector.weekdaysHelp':
@@ -605,17 +605,17 @@ export const italianMessages = {
   'nodeInspector.numberOfRepetitions': 'Numero di ripetizioni',
   'nodeInspector.times': 'volte',
   'nodeInspector.contentType': 'Tipo di contenuto',
-  'nodeInspector.customHtml': 'Personalizzato HTML',
+  'nodeInspector.customHtml': 'HTML personalizzato',
   'nodeInspector.embeddedWebsite': 'Sito web incorporato',
   'nodeInspector.websiteUrl': 'Sito web URL',
   'nodeInspector.theWebsiteMustAllowEmbeddingInAnIframe':
     "Il sito web deve consentire l'integrazione in una iframe.",
   'nodeInspector.popoverAnimation': 'Animazione',
   'nodeInspector.animationNone': 'Nessuno',
-  'nodeInspector.animationFade': 'Fase',
+  'nodeInspector.animationFade': 'Dissolvenza',
   'nodeInspector.animationSlide': 'Scivolo',
   'nodeInspector.animationZoom': 'Zoom Zoom',
-  'nodeInspector.animationBounce': 'Bounce',
+  'nodeInspector.animationBounce': 'Rimbalzo',
   'nodeInspector.animationHint':
     'Le animazioni giocano in anteprima. La direzione segue la posizione di popover.',
   'nodeInspector.position': 'Posizione',
@@ -792,7 +792,7 @@ export const italianMessages = {
   'builder.couldNotApplyNameValue': ({ name, value }: { name: string; value: string }) =>
     `Non poteva applicare “${name}”. ${value}`,
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
-    `Applicato “${name}”. Usare Undo per ripristinare il flusso di lavoro precedente.`,
+    `Applicato “${name}”. Usare «Annulla» per ripristinare il flusso di lavoro precedente.`,
   'builder.chooseAValidVisualDxpWorkflowJsonFile':
     'Scegli una valida Visual DXP flusso di lavoro JSON file.',
   'builder.workflowImported': 'Flusso di lavoro importato',
@@ -803,7 +803,7 @@ export const italianMessages = {
   'builder.theCanvasChangedWhileIWasWorkingSendYourMessageAgainTo':
     "La tela è cambiata mentre stavo lavorando. Invia il tuo messaggio di nuovo per usare l'ultima versione.",
   'builder.aiUpdatedYourWorkflowUseUndoToRevertThisChange':
-    'AI ha aggiornato il flusso di lavoro. Usa Undo per ripristinare questo cambiamento.',
+    'AI ha aggiornato il flusso di lavoro. Usa «Annulla» per ripristinare questo cambiamento.',
   'builder.builderViews': 'Vista sul costruttore',
   'builder.canvas': 'Area di lavoro',
   'builder.presets': 'Modelli',
@@ -814,14 +814,14 @@ export const italianMessages = {
   'builder.readyToBuild': 'Pronti a costruire',
   'builder.changeTargetWebsite': 'Cambia il sito web target',
   'builder.demoWebsite': 'Sito web della demo',
-  'builder.undoZ': 'Undo (⌘Z)',
-  'builder.redoZ': 'Redo (⌘ ⁇ Z)',
+  'builder.undoZ': 'Annulla (⌘Z)',
+  'builder.redoZ': 'Ripristina (⌘⇧Z)',
   'builder.importAWorkflowJsonFile': 'Importare un file workflow JSON',
   'builder.import': 'Importazioni',
   'canvas.zoomOut': 'Riduci',
   'canvas.zoomIn': 'Ingrandisci',
   'builder.fitAllNodes': 'Adatta tutti i nodi',
-  'builder.toggleMinimap': 'Toggle minimap',
+  'builder.toggleMinimap': 'Mostra o nascondi la minimappa',
   'builder.everyExperienceStartsSomewhere': 'Ogni esperienza inizia da qualche parte.',
   'builder.addATriggerFromTheLibraryToBeginYourJourney':
     'Aggiungi un trigger dalla libreria per iniziare il tuo viaggio.',
@@ -1204,7 +1204,7 @@ export const italianMessages = {
   'nodes.http.label': 'Richiesta HTTP',
   'nodes.dom.label': 'Personalizza la pagina',
   'pageEditor.apply': 'Applica modifica',
-  'pageEditor.value': 'Valor',
+  'pageEditor.value': 'Valore',
   'pageEditor.editPage': 'Modifica della pagina',
   'pageEditor.connectionError': 'Non poteva connettersi al sito web. Ricaricare per riprovare.',
   'pageEditor.selectElementButton': "Seleziona l'elemento",
@@ -1245,7 +1245,7 @@ export const italianMessages = {
   'pageEditor.selectedElement': 'Elemento selezionato',
   'pageEditor.selectElement': 'Selezionare un elemento nella pagina per modificarlo.',
   'pageEditor.editMode': 'Modifica della modalità',
-  'pageEditor.previewDevice': 'Preview device',
+  'pageEditor.previewDevice': 'Dispositivo di anteprima',
   'pageEditor.inlineHint':
     'Modificare il testo direttamente sulla pagina, o utilizzare il campo sottostante.',
   'pageEditor.linkText': 'Testo del link',
@@ -1255,7 +1255,7 @@ export const italianMessages = {
   'pageEditor.undo': 'Annulla ultima modifica',
   'pageEditor.remove': 'Rimuovere il cambiamento',
   'pageEditor.cancelTitle': 'Eliminare i cambiamenti di pagina non salvati?',
-  'pageEditor.discard': 'Disattivare le modifiche',
+  'pageEditor.discard': 'Scarta modifiche',
   'pageEditor.keepEditing': 'Continua a modificare',
   'pageEditor.invalidChange': 'Un cambiamento di pagina non è valido.',
   'pageEditor.previewError':
@@ -1265,10 +1265,10 @@ export const italianMessages = {
   'pageEditor.invalidLink': 'Inserire un relativo URL o un HTTP, HTTPS, mailto, o tel link.',
   'nodes.delay.label': 'Attesa',
   'nodes.fork.label': 'Condizione',
-  'nodes.loop.label': 'Loop',
+  'nodes.loop.label': 'Ciclo',
   'nodes.popover.label': 'Finestra popover',
   'nodes.tour.label': 'Tour guidato',
-  'nodes.cookie.label': 'Set cookie',
+  'nodes.cookie.label': 'Imposta cookie',
   'nodes.note.label': 'Nota',
   'nodes.frame.label': 'Cornice',
   'triggers.thePageLoads': 'La pagina viene caricata',
@@ -1309,7 +1309,7 @@ export const italianMessages = {
   'triggers.detectsRapidUpDownDirectionChangesWhileScrollingThePage':
     'Rileva i rapidi cambiamenti di direzione in su/down mentre scorre la pagina. I piccoli movimenti vengono ignorati. Ogni gruppo corrispondente inizia il flusso di lavoro.',
   'triggers.directionChanges': 'Cambiamenti di direzione',
-  'triggers.scrollTimeWindowMs': 'Scroll time window (ms)',
+  'triggers.scrollTimeWindowMs': 'Intervallo di scorrimento (ms)',
   'triggers.minimumScrollTravelPx': 'Viaggio minimo di scorrimento (px)',
   'triggers.scrollDownThreshold': 'Scorrere la soglia',
   'triggers.startsOnceWhenTheVisitorScrollsDownToThisPercentage':
@@ -1456,7 +1456,7 @@ export const italianMessages = {
   'flow.minimap.ariaLabel': 'Mini mappa',
   'flow.handle.ariaLabel': 'Maniglia',
   'flow.nodeMoved': ({ direction, x, y }: { direction: string; x: number; y: number }) =>
-    `Spostato nodo selezionato ${direction}. Nuova posizione, x: ${x}, y: ${y}`,
+    `Spostato nodo selezionato ${directionLabels[direction] ?? direction}. Nuova posizione, x: ${x}, y: ${y}`,
   'summary.chooseElement': 'Scegli un elemento',
   'summary.pageLoad': 'Quando un visitatore atterra sul tuo sito',
   'summary.exitIntent': 'Quando un visitatore intende partire',
@@ -1470,7 +1470,7 @@ export const italianMessages = {
   'summary.customEvent': ({ name }: { name: string }) => `Evento personalizzato · ${name}`,
   'summary.chooseCustomEvent': 'Inserisci un nome di evento',
   'summary.elementEvent': ({ event, element }: { event: string; element: string }) =>
-    `${event === 'zoom-in' ? 'Ingrandisci' : event === 'swipe' ? 'Nuota' : event} · ${element}`,
+    `${eventLabels[event] ?? event} · ${element}`,
   'summary.http': ({ method, url }: { method: string; url: string }) => `${method}  ${url}`,
   'summary.configureUrl': 'Configurare una URL',
   'summary.dom': ({
@@ -1484,7 +1484,7 @@ export const italianMessages = {
     incoming: boolean;
     path: string;
   }) =>
-    `${action === 'text' ? 'Modifica del testo' : action === 'replace-image' ? 'Sostituisci immagine' : action} · ${element}${incoming ? ` · Dati in arrivo${path ? `: ${path}` : ''}` : ''}`,
+    `${actionLabels[action] ?? action} · ${element}${incoming ? ` · Dati in arrivo${path ? `: ${path}` : ''}` : ''}`,
   'summary.cookie': ({ name, value, days }: { name: string; value: string; days: number }) =>
     `${name} = ${value} · ${days ? `${days} giorni` : 'Sessione'}`,
   'summary.chooseCookie': 'Scegli un nome di cookie',
@@ -1500,13 +1500,13 @@ export const italianMessages = {
   'summary.chooseSelector': 'Scegli un selettore',
   'summary.device': ({ value }: { value: string }) => `Il dispositivo è ${value}`,
   'summary.language': ({ value }: { value: string }) => `La lingua è ${value}`,
-  'summary.referrer': ({ value }: { value: string }) => `Referrer domain uguale a ${value}`,
+  'summary.referrer': ({ value }: { value: string }) => `Dominio di provenienza uguale a ${value}`,
   'summary.variable': ({ source, name, value }: { source: string; name: string; value: string }) =>
     `${source === 'cookie' ? 'Cookie' : 'Parametro URL'} ${name} = ${value}`,
   'summary.chooseCondition': 'Scegli un tipo di condizione',
   'summary.loop': ({ count }) => `Ripeti ${count} ${count === 1 ? 'volta' : 'volte'}`,
   'summary.popover': ({ contentType, position }: { contentType: string; position: string }) =>
-    `${contentType === 'iframe' ? 'Pagina incorporata' : 'Personalizzato HTML'} · ${position.replaceAll('-', ' ')}`,
+    `${contentType === 'iframe' ? 'Pagina incorporata' : 'HTML personalizzato'} · ${positionLabels[position] ?? position}`,
   'summary.tour': ({ count }) => `${count} ${count === 1 ? 'passaggio' : 'passaggi'}`,
   'summary.writeNote': 'Scrivi una nota...',
   'summary.frame': 'Spostare i nodi raggruppati insieme',
@@ -1542,3 +1542,36 @@ export const italianMessages = {
   'website.exportTargetFailure': ({ reason }: { reason: string }) =>
     `Configura il tuo sito URL prima di esportare. Il sito demo è solo per l'anteprima. ${reason}`,
 } satisfies BuilderMessages;
+
+const directionLabels: Record<string, string> = {
+  left: 'a sinistra',
+  right: 'a destra',
+  up: 'verso l’alto',
+  down: 'verso il basso',
+};
+const eventLabels: Record<string, string> = {
+  'zoom-in': 'Ingrandisci',
+  swipe: 'Scorri',
+  click: 'Clic',
+  hover: 'Passaggio del mouse',
+  submit: 'Invio',
+  change: 'Modifica',
+};
+const actionLabels: Record<string, string> = {
+  'replace-image': 'Sostituisci immagine',
+  text: 'Modifica testo',
+  html: 'Sostituisci HTML',
+  'add-class': 'Aggiungi classe CSS',
+  'remove-class': 'Rimuovi classe CSS',
+  hide: 'Nascondi',
+  show: 'Mostra',
+  attribute: 'Imposta attributo',
+};
+const positionLabels: Record<string, string> = {
+  center: 'Al centro',
+  'top-left': 'In alto a sinistra',
+  'top-right': 'In alto a destra',
+  'bottom-left': 'In basso a sinistra',
+  'bottom-right': 'In basso a destra',
+  anchor: 'Accanto a un elemento',
+};
