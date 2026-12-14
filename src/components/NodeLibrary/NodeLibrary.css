@@ -12,7 +12,7 @@
   padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   background: var(--dxp-surface);
   border: 1px solid var(--dxp-line);
   border-radius: 14px;
@@ -53,7 +53,7 @@
   padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
   border: 1px solid var(--dxp-line);
   border-radius: 14px;
   background: var(--dxp-surface);

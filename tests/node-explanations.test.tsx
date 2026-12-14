@@ -85,7 +85,7 @@ it.each(Object.keys(nodeDescriptions) as NodeKind[])(
 
 it('moves vertically overflowing nodes into a submenu and restores them after resizing', async () => {
   let resize = () => {};
-  let availableHeight = 110;
+  let availableHeight = 114;
   vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => availableHeight);
   vi.stubGlobal(
     'ResizeObserver',

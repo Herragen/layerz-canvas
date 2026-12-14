@@ -24,8 +24,8 @@ export function NodeLibrary({ onAdd }: { onAdd: (kind: NodeKind) => void }) {
     const resize = () => {
       // Wait for layout when the canvas is hidden or has not been measured yet.
       if (!element.clientHeight) return;
-      // Each slot is 28px plus a 4px gap; padding and borders take 18px.
-      const slots = Math.max(1, Math.floor((element.clientHeight - 18 + 4) / 32));
+      // Each slot is 28px plus a 6px gap; padding and borders take 18px.
+      const slots = Math.max(1, Math.floor((element.clientHeight - 18 + 6) / 34));
       setVisibleCount(slots >= catalog.length ? catalog.length : slots - 1);
       setOverflowOpen(false);
       setActiveTooltip(null);
