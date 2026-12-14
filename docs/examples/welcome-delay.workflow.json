@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "name": "Welcome delay",
+  "websiteUrl": "https://example.com/",
+  "nodes": [
+    {
+      "id": "page-load",
+      "type": "workflow",
+      "position": { "x": 0, "y": 0 },
+      "data": {
+        "kind": "trigger",
+        "label": "Page load",
+        "config": { "event": "page-load" }
+      }
+    },
+    {
+      "id": "wait",
+      "type": "workflow",
+      "position": { "x": 280, "y": 0 },
+      "data": {
+        "kind": "delay",
+        "label": "Wait one second",
+        "config": { "duration": 1000 }
+      }
+    }
+  ],
+  "edges": [{ "id": "page-load-to-wait", "source": "page-load", "target": "wait" }]
+}

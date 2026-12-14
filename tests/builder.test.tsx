@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from 'node:fs';
 import { Position } from '@xyflow/react';
 import { act, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -78,6 +79,26 @@ async function click(target: HTMLElement) {
 }
 
 describe('builder and host boundary', () => {
+  it('imports the documented MCP workflow through the canvas file input', async () => {
+    const mcpWorkflowJson = readFileSync('docs/examples/welcome-delay.workflow.json', 'utf8');
+    const onChange = vi.fn();
+    await act(async () =>
+      root.render(<VisualDXPBuilder initialWorkflow={initialWorkflow()} onChange={onChange} />),
+    );
+
+    const input = element<HTMLInputElement>('input[type="file"]');
+    const file = new File([mcpWorkflowJson], 'welcome-delay.workflow.json', {
+      type: 'application/json',
+    });
+    // jsdom does not implement File.text().
+    Object.defineProperty(file, 'text', { value: async () => mcpWorkflowJson });
+    Object.defineProperty(input, 'files', { value: [file] });
+    await act(async () => input.dispatchEvent(new Event('change', { bubbles: true })));
+
+    expect(host.querySelector('[role="status"]')?.textContent).toContain('Workflow imported');
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining(JSON.parse(mcpWorkflowJson)));
+  });
+
   it('commits semantic edits and Dagre moves as one undo entry even with duplicate ready/result delivery', async () => {
     const initial = initialWorkflow();
     const graph = diamond();
