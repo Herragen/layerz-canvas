@@ -45,7 +45,7 @@
     "typecheck": "tsc --noEmit",
     "smoke": "node tests/smoke.mjs",
     "pretest": "pnpm run build:bridge",
-    "mcp": "node --import tsx src/server/mcp/stdio.ts"
+    "mcp": "node --import tsx src/server/mcp/start.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.65",

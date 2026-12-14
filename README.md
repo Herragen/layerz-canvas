@@ -2,7 +2,7 @@
 
 A Next.js App Router application and embeddable React 19 workflow editor powered by React Flow. Build website experiences visually, pick elements inside an iframe, test the journey, and export a standalone JavaScript file.
 
-External AI assistants can use the [local workflow MCP server](docs/workflow-mcp.md) to read the node catalog, inspect a supplied workflow, and validate JSON for manual import.
+External AI assistants can use the [workflow MCP server](docs/workflow-mcp.md) to read the node catalog, inspect a supplied workflow, and validate JSON for manual import.
 
 ## First workflow and interactive tutorial
 

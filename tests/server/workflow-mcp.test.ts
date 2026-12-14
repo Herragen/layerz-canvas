@@ -1,9 +1,12 @@
+import { once } from 'node:events';
 import { readFileSync } from 'node:fs';
+import { request } from 'node:http';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import example from '../../docs/examples/welcome-delay.workflow.json';
 import { workflowLimits } from '../../src/server/ai/workflow/graph';
+import { createWorkflowHttpServer, maxRequestBytes } from '../../src/server/mcp/http';
 
 const workflowJson = readFileSync(
   new URL('../../docs/examples/welcome-delay.workflow.json', import.meta.url),
@@ -12,24 +15,38 @@ const workflowJson = readFileSync(
 
 describe('local workflow MCP server', () => {
   const client = new Client({ name: 'visual-dxp-smoke-test', version: '1.0.0' });
-  const transport = new StdioClientTransport({
-    command: 'pnpm',
-    args: ['--silent', '--dir', process.cwd(), 'run', 'mcp'],
-    stderr: 'pipe',
+  const server = createWorkflowHttpServer({
+    allowedHosts: ['mcp.example.com'],
+    allowedOrigins: ['https://example.com'],
   });
-  let stderr = '';
+  let endpoint: URL;
 
   beforeAll(async () => {
-    transport.stderr?.on('data', (chunk) => {
-      stderr += chunk.toString();
-    });
-    await client.connect(transport);
-  }, 15000);
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    if (!address || typeof address === 'string') throw new Error('Expected a TCP address.');
+    endpoint = new URL(`http://127.0.0.1:${address.port}/mcp`);
+    await client.connect(new StreamableHTTPClientTransport(endpoint));
+  });
 
   afterAll(async () => {
     await client.close();
-    expect(stderr).toBe('');
+    await new Promise<void>((resolve) => server.close(() => resolve()));
   });
+
+  function postRaw(headers: Record<string, string>, body?: string) {
+    return new Promise<{ status?: number; sessionId?: string | string[] }>((resolve, reject) => {
+      const outgoing = request(endpoint, { method: 'POST', headers }, (response) => {
+        response.resume();
+        response.once('end', () =>
+          resolve({ status: response.statusCode, sessionId: response.headers['mcp-session-id'] }),
+        );
+      });
+      outgoing.once('error', reject);
+      outgoing.end(body);
+    });
+  }
 
   function validate(json: string) {
     return client.callTool({ name: 'validate_workflow', arguments: { workflowJson: json } });
@@ -44,6 +61,55 @@ describe('local workflow MCP server', () => {
       'validate_workflow',
     ]);
     expect(tools.every((tool) => tool.annotations?.readOnlyHint && tool.outputSchema)).toBe(true);
+  });
+
+  it('exposes only the MCP route and rejects untrusted HTTP origins and hosts', async () => {
+    expect((await fetch(new URL('/other', endpoint))).status).toBe(404);
+    const get = await fetch(endpoint, { headers: { Accept: 'text/event-stream' } });
+    expect(get.status).toBe(405);
+    expect(get.headers.get('allow')).toBe('POST');
+
+    const headers = {
+      Accept: 'application/json, text/event-stream',
+      'Content-Type': 'application/json',
+    };
+    const body = JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 });
+    for (const [header, value] of [
+      ['Origin', 'https://untrusted.example'],
+      ['Host', 'untrusted.example'],
+    ]) {
+      expect((await postRaw({ ...headers, [header]: value }, body)).status).toBe(403);
+    }
+    const proxied = await postRaw(
+      { ...headers, Host: 'mcp.example.com', Origin: 'https://example.com' },
+      body,
+    );
+    expect(proxied).toEqual({
+      status: 200,
+      sessionId: undefined,
+    });
+  });
+
+  it('rejects malformed JSON and oversized HTTP request bodies', async () => {
+    const headers = {
+      Accept: 'application/json, text/event-stream',
+      'Content-Type': 'application/json',
+    };
+    const send = (body: string) => fetch(endpoint, { method: 'POST', headers, body });
+    const malformed = await send('{');
+    expect(malformed.status).toBe(400);
+    expect(await malformed.json()).toMatchObject({ error: { code: -32700 } });
+    expect(
+      (await postRaw({ ...headers, 'Content-Length': String(maxRequestBytes + 1) })).status,
+    ).toBe(413);
+    expect(
+      (
+        await postRaw(
+          { ...headers, 'Transfer-Encoding': 'chunked' },
+          ' '.repeat(maxRequestBytes + 1),
+        )
+      ).status,
+    ).toBe(413);
   });
 
   it('reads catalog defaults, field modes, and graph outputs', async () => {
