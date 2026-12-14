@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     'Build website workflows visually, test them live, and export standalone JavaScript.',
   icons: {
-    icon: '/visual-dxp-symbol.png',
+    icon: { url: '/layerz-icon.svg', type: 'image/svg+xml' },
   },
 };
 

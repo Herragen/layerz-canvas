@@ -106,9 +106,6 @@
   border-color: var(--dxp-line-strong);
   box-shadow: 0 5px 18px var(--dxp-shadow);
 }
-[data-dxp-theme='dark'] .dxp-brand-image {
-  filter: brightness(0) invert(0.9);
-}
 [data-dxp-theme='dark'] .dxp-node:hover {
   border-color: var(--dxp-primary-border);
 }

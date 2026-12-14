@@ -275,7 +275,11 @@ export function App({
             <div className="dxp-project-summary">
               <div className="dxp-title-row">
                 <h1>
-                  <img className="dxp-brand-image" src="/visual-dxp-logo.png" alt="Visual DXP" />
+                  <img
+                    className="dxp-brand-image"
+                    src={theme === 'dark' ? '/layerz-logo-dark.svg' : '/layerz-logo.svg'}
+                    alt="LayerZ"
+                  />
                 </h1>
               </div>
               <p>{copy.description}</p>

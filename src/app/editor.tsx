@@ -11,10 +11,10 @@ const Editor = dynamic(() => import('./EditorApp'), {
     <div className="editor-loading" role="status" aria-live="polite">
       <Image
         className="editor-loading-logo"
-        src="/visual-dxp-logo.png"
-        alt="Visual DXP"
-        width={320}
-        height={80}
+        src="/layerz-logo.svg"
+        alt="LayerZ"
+        width={158}
+        height={63}
         priority
       />
       <div className="editor-loading-caption">

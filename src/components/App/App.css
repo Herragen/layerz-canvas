@@ -36,7 +36,7 @@
 }
 .dxp-brand-image {
   display: block;
-  width: 190px;
+  width: 126px;
   height: auto;
 }
 .dxp-heading p {
@@ -165,11 +165,6 @@
 @media (max-width: 800px) {
   .dxp-workflow-bar {
     padding-inline: 15px;
-  }
-}
-@container app-header (max-width: 400px) {
-  .dxp-brand-image {
-    width: 140px;
   }
 }
 @media (max-width: 600px) {
