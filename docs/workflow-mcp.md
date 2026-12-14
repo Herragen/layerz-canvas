@@ -32,7 +32,7 @@ For clients that accept an `mcpServers` JSON configuration, replace the checkout
 | `read_workflow` | Takes `workflowJson`, a string containing the complete workflow JSON. Optionally pass `selectedNodeIds` to receive just those nodes and the edges between them. The result preserves their original IDs and reports any IDs it could not find. |
 | `validate_workflow` | Takes `workflowJson` and returns `readyForManualImport` and an `issues` array. Issues report input, structure, or configuration problems and include a node ID where available. |
 
-Read the data in the MCP response's `structuredContent`. Snapshots are limited to 1 MiB of UTF-8 JSON, 500 nodes, and 1,000 edges. Validation checks the import format and workflow rules. Check selectors, website behavior, and any external services in the editor's Preview after import.
+Tool results appear in `structuredContent` and as JSON in a text content block. Snapshots are limited to 1 MiB of UTF-8 JSON, 500 nodes, and 1,000 edges. Selected IDs have a separate 1 MiB UTF-8 limit. Validation checks the import format, workflow rules, and website target syntax. Check selectors, website behavior, and any external services in the editor's Preview after import.
 
 ## Example handoff
 

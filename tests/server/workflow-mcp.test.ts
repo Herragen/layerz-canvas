@@ -67,6 +67,19 @@ describe('local workflow MCP server', () => {
     });
   });
 
+  it.each([
+    { name: 'read_node_catalog', arguments: {} },
+    { name: 'read_workflow', arguments: { workflowJson } },
+    { name: 'validate_workflow', arguments: { workflowJson: '{}' } },
+  ])('includes the full $name result for text-only clients', async (request) => {
+    const result = await client.callTool(request);
+    expect(result.structuredContent).toBeDefined();
+    expect(result.content).toContainEqual({
+      type: 'text',
+      text: JSON.stringify(result.structuredContent),
+    });
+  });
+
   it('inspects only the supplied snapshot and follows each call’s selection', async () => {
     const read = (selectedNodeIds?: string[]) =>
       client.callTool({ name: 'read_workflow', arguments: { workflowJson, selectedNodeIds } });
@@ -81,6 +94,23 @@ describe('local workflow MCP server', () => {
     });
     const missingInput = await client.callTool({ name: 'read_workflow', arguments: {} });
     expect(missingInput.isError).toBe(true);
+  });
+
+  it('selects node IDs longer than the AI editing ID limit', async () => {
+    const trigger = { ...example.nodes[0], id: 'trigger-'.repeat(30) };
+    const snapshot = {
+      ...example,
+      nodes: [trigger, example.nodes[1]],
+      edges: [{ ...example.edges[0], source: trigger.id }],
+    };
+    const result = await client.callTool({
+      name: 'read_workflow',
+      arguments: { workflowJson: JSON.stringify(snapshot), selectedNodeIds: [trigger.id] },
+    });
+    expect(result.structuredContent).toEqual({
+      workflow: { ...snapshot, nodes: [trigger], edges: [] },
+      missingNodeIds: [],
+    });
   });
 
   it('accepts the documented workflow and reports malformed JSON, structure, and configuration', async () => {
@@ -119,6 +149,25 @@ describe('local workflow MCP server', () => {
     });
   });
 
+  it.each(['https://invalid host/', 'ftp://example.com/', 'https://user:pass@example.com/'])(
+    'rejects an unusable website target (%s)',
+    async (websiteUrl) => {
+      const result = await validate(JSON.stringify({ ...example, websiteUrl }));
+      expect(result.structuredContent).toMatchObject({
+        readyForManualImport: false,
+        issues: [{ category: 'configuration', message: expect.stringMatching(/website URL/i) }],
+      });
+    },
+  );
+
+  it.each(['/shop/offers', '../shop/offers', ''])(
+    'accepts an editor-relative or unset website target (%j)',
+    async (websiteUrl) => {
+      const result = await validate(JSON.stringify({ ...example, websiteUrl }));
+      expect(result.structuredContent).toEqual({ readyForManualImport: true, issues: [] });
+    },
+  );
+
   it('rejects UTF-8 payloads and graphs above the existing limits', async () => {
     const oversized = [
       ['é'.repeat(workflowLimits.payloadBytes / 2 + 1), /UTF-8 bytes/],
@@ -139,5 +188,16 @@ describe('local workflow MCP server', () => {
       const read = await client.callTool({ name: 'read_workflow', arguments: { workflowJson } });
       expect(read.isError).toBe(true);
     }
+    const read = await client.callTool({
+      name: 'read_workflow',
+      arguments: {
+        workflowJson,
+        selectedNodeIds: ['é'.repeat(workflowLimits.payloadBytes / 2 + 1)],
+      },
+    });
+    expect(read).toMatchObject({
+      isError: true,
+      content: [{ type: 'text', text: expect.stringMatching(/selected node IDs.*UTF-8 bytes/i) }],
+    });
   });
 });

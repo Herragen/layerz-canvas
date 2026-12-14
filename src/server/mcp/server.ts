@@ -4,6 +4,7 @@ import { aiConfigCapabilities } from '../../lib/aiConfig';
 import { catalog } from '../../lib/catalog';
 import { validateWorkflow } from '../../lib/export';
 import { isWorkflow } from '../../lib/serialization';
+import { resolveWebsiteUrl } from '../../lib/targeting';
 import { popoverSettingKeys } from '../../lib/tour';
 import type { NodeKind, StepConfig } from '../../lib/types';
 import { assertGraph, workflowLimits, workflowOutputHandles } from '../ai/workflow/graph';
@@ -56,7 +57,13 @@ function parseSnapshot(workflowJson: string) {
 }
 
 function response(message: string, structuredContent: Record<string, unknown>) {
-  return { content: [{ type: 'text' as const, text: message }], structuredContent };
+  return {
+    content: [
+      { type: 'text' as const, text: message },
+      { type: 'text' as const, text: JSON.stringify(structuredContent) },
+    ],
+    structuredContent,
+  };
 }
 
 const snapshotSchema = z.looseObject({
@@ -152,7 +159,7 @@ export function createWorkflowServer() {
       annotations,
       inputSchema: z.strictObject({
         workflowJson,
-        selectedNodeIds: z.array(z.string().max(200)).max(workflowLimits.nodes).optional(),
+        selectedNodeIds: z.array(z.string()).max(workflowLimits.nodes).optional(),
       }),
       outputSchema: {
         workflow: snapshotSchema,
@@ -160,6 +167,20 @@ export function createWorkflowServer() {
       },
     },
     ({ workflowJson, selectedNodeIds }) => {
+      const selectionBytes = selectedNodeIds?.reduce(
+        (bytes, id) => bytes + Buffer.byteLength(id),
+        0,
+      );
+      if (selectionBytes !== undefined && selectionBytes > workflowLimits.payloadBytes)
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text' as const,
+              text: `Selected node IDs exceed ${workflowLimits.payloadBytes} UTF-8 bytes.`,
+            },
+          ],
+        };
       const snapshot = parseSnapshot(workflowJson);
       if ('issue' in snapshot)
         return {
@@ -212,6 +233,18 @@ export function createWorkflowServer() {
             category: 'structure',
             message: error instanceof Error ? error.message : 'The workflow graph is invalid.',
           });
+        }
+        const { websiteUrl } = snapshot.workflow;
+        if (websiteUrl.trim()) {
+          try {
+            // The editor resolves relative paths against its origin. Here only the URL syntax matters.
+            resolveWebsiteUrl(websiteUrl, 'https://example.invalid');
+          } catch (error) {
+            issues.push({
+              category: 'configuration',
+              message: error instanceof Error ? error.message : 'Enter a valid website URL.',
+            });
+          }
         }
         issues.push(
           ...validateWorkflow(snapshot.workflow).map((issue) => ({
