@@ -14,7 +14,7 @@ export default function EditorApp() {
       presets={commonDXPPresets}
       activityStore={activityStore}
       persistenceKey="visual-dxp-workflow-v1"
-      ai={{ endpoint: '/api/ai/chat', credentials: 'same-origin' }}
+      ai={{ endpoint: '/api/ai/chat', credentials: 'same-origin', showSettings: false }}
     />
   );
 }
