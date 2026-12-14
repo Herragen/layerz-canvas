@@ -40,7 +40,8 @@ export function createWorkflowHttpServer({
       fail(405, 'Only POST is supported on this stateless endpoint.');
       return;
     }
-    if (request.headers['content-type']?.split(';', 1)[0].trim() !== 'application/json') {
+    const mediaType = request.headers['content-type']?.split(';', 1)[0].trim().toLowerCase();
+    if (mediaType !== 'application/json') {
       fail(415, 'Content-Type must be application/json.');
       return;
     }

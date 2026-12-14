@@ -15,9 +15,10 @@ Keep the process running. The local endpoint is `http://127.0.0.1:3001/mcp`. Use
 
 ## Deploy over HTTPS
 
-Run the same command on a Node host and forward `https://mcp.example.com/mcp` to the server through your HTTPS proxy. Replace the example hostname with your deployed hostname.
+Install runtime dependencies on a Node host and forward `https://mcp.example.com/mcp` to the server through your HTTPS proxy. Replace the example hostname with your deployed hostname.
 
 ```bash
+pnpm install --prod --frozen-lockfile
 MCP_HOST=0.0.0.0 MCP_PORT=3001 MCP_ALLOWED_HOSTS=mcp.example.com pnpm run mcp
 ```
 

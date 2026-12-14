@@ -90,6 +90,23 @@ describe('local workflow MCP server', () => {
     });
   });
 
+  it('accepts mixed-case JSON content types with parameters', async () => {
+    const result = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json, text/event-stream',
+        'Content-Type': 'Application/JSON; charset=utf-8',
+      },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'tools/list', id: 1 }),
+    });
+    expect(result.status).toBe(200);
+    expect(await result.json()).toMatchObject({
+      result: {
+        tools: expect.arrayContaining([expect.objectContaining({ name: 'read_workflow' })]),
+      },
+    });
+  });
+
   it('rejects malformed JSON and oversized HTTP request bodies', async () => {
     const headers = {
       Accept: 'application/json, text/event-stream',
