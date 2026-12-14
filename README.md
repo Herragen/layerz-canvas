@@ -162,6 +162,8 @@ The builder owns the toolbar, canvas, inspector, activity view, footer, element 
 | `ai`                 | Optional `{ endpoint, showSettings?, headers?, credentials? }` for your chat API. A nonempty endpoint enables the assistant and AI Settings; `showSettings: false` hides only the settings tab. Omit the endpoint to hide both. |
 | `className`, `style` | Customize the outer editor container. The parent must provide a height.                                                                                           |
 
+Pass `websitePath` when your host manages the domain. Supply an absolute `origin`, the dialog's `label`, `description`, and `saveLabel`, and a `normalize(path)` function that returns a pathname or throws a validation error. Set the starting page with `initialWorkflow.websiteUrl`. Set `readOnly: true` to let the host manage path changes. Page targeting applies to one page, and importing a workflow keeps the current page.
+
 `VisualDXPBuilder` is both the default and a named package export. Import `visual-dxp/styles.css` once in your application; it includes React Flow and all builder, inspector, dialog, picker, and activity styles. The package exposes the same stylesheet through its `style` field and marks CSS as a side effect so bundlers retain the import.
 
 The stylesheet does not download web fonts. The interface uses DM Sans and Manrope when the page provides them and otherwise falls back to system fonts. To match the demo, add this to your document `<head>` (the demo does so in `src/app/layout.tsx`):
