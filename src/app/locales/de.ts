@@ -831,7 +831,7 @@ export const germanMessages = {
   'builder.addYourFirstTrigger': 'Fügen Sie Ihren ersten Trigger hinzu',
   'builder.step': 'Schritt',
   'builder.createdWithLoveByDanielJLBeltran': 'GESCHAFFEN MIT LIEBE VON DANIEL J.L. BELTRAN',
-  'builder.reactFlowAttribution': 'AUF DER GRUNDLAGE DES REAKTFLUSSES',
+  'builder.reactFlowAttribution': 'BASIERT AUF REACT FLOW',
   'builder.zToUndo': 'Z zu rücken',
   'builder.dismissNotification': 'Ablehnungsmeldung',
   'builder.targetElementSelected': 'Ausgewähltes Zielelement',

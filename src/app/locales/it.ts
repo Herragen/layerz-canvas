@@ -828,7 +828,7 @@ export const italianMessages = {
   'builder.addYourFirstTrigger': 'Aggiungi il primo grilletto',
   'builder.step': 'Passo',
   'builder.createdWithLoveByDanielJLBeltran': "CREATO CON L'AMORE DI DANIEL J.L. BELTRAN",
-  'builder.reactFlowAttribution': 'BASED SUL FLOW REACT',
+  'builder.reactFlowAttribution': 'BASATO SU REACT FLOW',
   'builder.zToUndo': 'Z per annullare',
   'builder.dismissNotification': 'Discorso della notifica',
   'builder.targetElementSelected': 'Elemento di destinazione selezionato',

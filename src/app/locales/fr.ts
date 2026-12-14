@@ -834,7 +834,7 @@ export const frenchMessages = {
   'builder.addYourFirstTrigger': 'Ajouter votre premier déclencheur',
   'builder.step': 'Étape',
   'builder.createdWithLoveByDanielJLBeltran': "CRÉÉ AVEC L'AMOUR DE DANIEL J.L. BELTRAN",
-  'builder.reactFlowAttribution': 'FONDÉ SUR LA FLUX DE RÉACTIVITÉ',
+  'builder.reactFlowAttribution': 'BASÉ SUR REACT FLOW',
   'builder.zToUndo': 'Z à annuler',
   'builder.dismissNotification': 'Notification de rejet',
   'builder.targetElementSelected': 'Élément cible sélectionné',
