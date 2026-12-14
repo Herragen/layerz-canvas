@@ -11,7 +11,7 @@ const Editor = dynamic(() => import('./EditorApp'), {
     <div className="editor-loading" role="status" aria-live="polite">
       <Image
         className="editor-loading-logo"
-        src="/layerz-logo.svg"
+        src="/layerz-logo-dark.svg"
         alt="LayerZ"
         width={158}
         height={63}

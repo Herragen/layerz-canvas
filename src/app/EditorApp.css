@@ -36,9 +36,6 @@ select {
   display: block;
   width: min(126px, 80vw);
   height: auto;
-  padding: 8px 12px;
-  border-radius: 8px;
-  background: white;
 }
 
 .editor-loading-caption {
