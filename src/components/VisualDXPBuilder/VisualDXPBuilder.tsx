@@ -1869,7 +1869,7 @@ function Builder({
           {t('canvas.connectionCount', { count: workflow.edges.length })}
         </span>
         <span>
-          <a
+          {/* <a
             className="dxp-footer-link"
             href="https://github.com/dani-beltran"
             target="_blank"
@@ -1878,7 +1878,7 @@ function Builder({
             <span className="dxp-footer-label">
               {t('builder.createdWithLoveByDanielJLBeltran')}
             </span>
-          </a>
+          </a> */}
           <a
             className="dxp-footer-link"
             href="https://reactflow.dev"
