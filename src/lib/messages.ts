@@ -729,6 +729,13 @@ export const englishMessages = {
   'preview.closePreview': 'Close preview',
   'preview.searchParams': 'Search parameters',
   'preview.reloadWebsite': 'Reload website',
+  'preview.connectingToBridge': 'Connecting to the preview bridge…',
+  'preview.directBridgePending': 'The direct preview bridge hasn’t connected.',
+  'preview.useHostedPreview': 'Use hosted preview',
+  'preview.hostedConnectionTitle': 'Experimental hosted preview.',
+  'preview.hostedConnectionAdvice':
+    'For best results, install the preview {bridgeScript} on your site.',
+  'preview.bridgeScript': 'bridge script',
   'isolatedPreview.reloadLoop':
     'The website kept reloading, so the preview was stopped. Reload the website to try again.',
   'preview.stopWorkflow': 'Stop workflow',

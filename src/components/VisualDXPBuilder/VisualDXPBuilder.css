@@ -91,13 +91,22 @@
   min-width: 0;
 }
 .dxp-current-website {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-width: 0;
+  max-width: 230px;
   font-size: 9px;
   color: var(--dxp-muted);
+}
+.dxp-current-website > svg {
+  flex-shrink: 0;
+}
+.dxp-current-website-label {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 230px;
 }
 .dxp-work-area {
   flex: 1;

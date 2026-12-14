@@ -700,6 +700,13 @@ export const spanishMessages = {
   'preview.closePreview': 'Cerrar vista previa',
   'preview.searchParams': 'Parámetros de búsqueda',
   'preview.reloadWebsite': 'Recargar sitio web',
+  'preview.connectingToBridge': 'Conectando con el puente de vista previa…',
+  'preview.directBridgePending': 'El puente de la vista previa directa aún no se ha conectado.',
+  'preview.useHostedPreview': 'Usar la vista previa alojada',
+  'preview.hostedConnectionTitle': 'Vista previa alojada experimental.',
+  'preview.hostedConnectionAdvice':
+    'Para obtener mejores resultados, instala el {bridgeScript} en tu sitio web.',
+  'preview.bridgeScript': 'script del puente de vista previa',
   'isolatedPreview.reloadLoop':
     'El sitio web se recargaba continuamente y se ha detenido la vista previa. Recarga el sitio web para volver a intentarlo.',
   'preview.stopWorkflow': 'Detener flujo de trabajo',

@@ -5,40 +5,50 @@
   color: var(--dxp-muted);
 }
 .dxp-color-green {
-  background: #e8f3e9;
-  color: #539361;
+  --dxp-node-icon-background: #e8f3e9;
+  --dxp-node-icon-foreground: #539361;
 }
 .dxp-color-blue {
-  background: #eaf2fb;
-  color: #648bc4;
+  --dxp-node-icon-background: #eaf2fb;
+  --dxp-node-icon-foreground: #648bc4;
 }
 .dxp-color-orange {
-  background: #fff0e7;
-  color: #d89765;
+  --dxp-node-icon-background: #fff0e7;
+  --dxp-node-icon-foreground: #d89765;
 }
 .dxp-color-analytics {
-  background: #fff3e0;
-  color: #e37400;
+  --dxp-node-icon-background: #fff3e0;
+  --dxp-node-icon-foreground: #e37400;
 }
 .dxp-color-amber {
-  background: #fbf3de;
-  color: #bb9a42;
+  --dxp-node-icon-background: #fbf3de;
+  --dxp-node-icon-foreground: #bb9a42;
 }
 .dxp-color-brown {
-  background: #f3e5d8;
-  color: #a77a52;
+  --dxp-node-icon-background: #f3e5d8;
+  --dxp-node-icon-foreground: #a77a52;
 }
 .dxp-color-violet {
-  background: #f0ebfb;
-  color: #9d80c5;
+  --dxp-node-icon-background: #f0ebfb;
+  --dxp-node-icon-foreground: #9d80c5;
 }
 .dxp-color-pink {
-  background: #fbeef3;
-  color: #c584a2;
+  --dxp-node-icon-background: #fbeef3;
+  --dxp-node-icon-foreground: #c584a2;
 }
 .dxp-color-teal {
-  background: #e6f4f0;
-  color: #5a9a8e;
+  --dxp-node-icon-background: #e6f4f0;
+  --dxp-node-icon-foreground: #5a9a8e;
+}
+:is(.dxp-node-icon, .dxp-node-library-button):not(:where(.dxp-node-library-more)) {
+  background-color: var(--dxp-node-icon-background);
+  color: var(--dxp-node-icon-foreground);
+}
+@supports (color: light-dark(black, white)) {
+  :is(.dxp-node-icon, .dxp-node-library-button):not(:where(.dxp-node-library-more)) {
+    background-color: light-dark(var(--dxp-node-icon-background), var(--dxp-node-icon-foreground));
+    color: light-dark(var(--dxp-node-icon-foreground), var(--dxp-node-icon-background));
+  }
 }
 .dxp-button {
   border: 1px solid var(--dxp-line);

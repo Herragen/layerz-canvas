@@ -58,13 +58,17 @@ export function WebsiteConnectionCheck({ url, silent = false }: { url: string; s
       timeout = setTimeout(failed, 8000);
       initialize();
     };
-    const failed = () => finish(connected ? 'branding-unavailable' : 'unavailable');
+    const failed = () => {
+      if (connected) finish('branding-unavailable');
+      else if (!preview.tryFallback()) finish('unavailable');
+    };
     const receive = (event: MessageEvent) => {
       if (finished || event.source !== target || event.origin !== 'null') return;
       const data = event.data;
       if (!data || data.channel !== channel) return;
       if (data.protocol === PICKER_PROTOCOL && data.type === 'ready' && !connected) {
         connected = true;
+        preview.connected();
         setReadingBranding(true);
         clearTimeout(timeout);
         timeout = setTimeout(failed, 8000);
@@ -110,7 +114,7 @@ export function WebsiteConnectionCheck({ url, silent = false }: { url: string; s
       frame?.removeEventListener('error', failed);
       window.removeEventListener('message', receive);
     };
-  }, [started, status, url, preview.url, preview.error]);
+  }, [started, status, url, preview.url, preview.error, preview.connected, preview.tryFallback]);
 
   return (
     <div

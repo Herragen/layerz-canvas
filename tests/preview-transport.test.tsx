@@ -305,3 +305,33 @@ it('allows normal proxy navigations spaced beyond the reload-loop window', async
     false,
   );
 });
+
+it('keeps the direct picker open until the user accepts the hosted fallback', async () => {
+  await act(async () =>
+    root.render(
+      <ElementPicker
+        previewTransport={{ resolve, directFirst: true }}
+        url={target}
+        onSelect={() => {}}
+        onClose={() => {}}
+      />,
+    ),
+  );
+
+  const directFrame = host.querySelector('iframe');
+  expect(directFrame?.src).toBe(target);
+  expect(resolve).not.toHaveBeenCalled();
+
+  await act(async () => vi.advanceTimersByTimeAsync(2000));
+  expect(host.querySelector('iframe')).toBe(directFrame);
+  expect(resolve).not.toHaveBeenCalled();
+  const offer = [...host.querySelectorAll('button')].find(
+    (button) => button.textContent === 'Use hosted preview',
+  );
+  expect(offer).toBeDefined();
+
+  await act(async () => offer?.click());
+  expect(resolve).toHaveBeenCalledTimes(1);
+  expect(resolve.mock.calls[0][0]).toBe(target);
+  expect(host.querySelector('iframe')?.src).toBe(proxy);
+});

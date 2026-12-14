@@ -151,17 +151,17 @@ describe('website element selection', () => {
         ),
       );
     await receive('https://preview.test', preview.contentWindow);
-    expect(host.querySelector('.dxp-picker-connecting')).not.toBeNull();
+    expect(host.querySelector('.dxp-preview-connecting')).not.toBeNull();
     await receive('null', window);
-    expect(host.querySelector('.dxp-picker-connecting')).not.toBeNull();
+    expect(host.querySelector('.dxp-preview-connecting')).not.toBeNull();
     await receive('null', preview.contentWindow, 'wrong');
-    expect(host.querySelector('.dxp-picker-connecting')).not.toBeNull();
+    expect(host.querySelector('.dxp-preview-connecting')).not.toBeNull();
     await receive('null', preview.contentWindow);
-    expect(host.querySelector('.dxp-picker-connecting')).toBeNull();
+    expect(host.querySelector('.dxp-preview-connecting')).toBeNull();
     await act(async () => preview.dispatchEvent(new Event('load')));
     expect(post.mock.calls.at(-1)![0].channel).not.toBe(first.channel);
     await receive('null', preview.contentWindow);
-    expect(host.querySelector('.dxp-picker-connecting')).not.toBeNull();
+    expect(host.querySelector('.dxp-preview-connecting')).not.toBeNull();
     await act(async () => vi.advanceTimersByTime(8000));
     expect(host.querySelector('.dxp-picker-help-unavailable')).not.toBeNull();
     await act(async () => root.unmount());
@@ -219,7 +219,7 @@ describe('website element selection', () => {
             }),
           );
         });
-        expect(host.querySelector('.dxp-picker-connecting')).toBeNull();
+        expect(host.querySelector('.dxp-preview-connecting')).toBeNull();
         await act(async () => vi.advanceTimersByTime(8000));
         expect(host.querySelector('iframe')).toBe(retry);
       } finally {

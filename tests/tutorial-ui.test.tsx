@@ -512,6 +512,38 @@ it('requires explicit reset confirmation and can Undo the reset', async () => {
   expect(tutorialFingerprint(latest)).toBe(tutorialFingerprint(w));
 });
 
+it('keeps the managed page target when resetting the tutorial canvas', async () => {
+  const { w } = savedExercise();
+  const origin = window.location.origin;
+  const websiteUrl = `${origin}/managed-page`;
+  await act(async () =>
+    root.render(
+      <VisualDXPBuilder
+        initialWorkflow={{ ...w, websiteUrl }}
+        tutorial={{ websiteUrl: '/demo-site.html' }}
+        websitePath={{
+          origin,
+          readOnly: true,
+          label: 'Page path',
+          description: 'Managed by the host',
+          saveLabel: 'Save path',
+          normalize: (path) => path,
+        }}
+        onChange={(workflow) => {
+          latest = workflow;
+        }}
+      />,
+    ),
+  );
+
+  await click('Canvas help');
+  await click('Start interactive tutorial');
+  await click('Reset canvas and start');
+  expect(latest).toMatchObject({ websiteUrl, includeSubpages: false, nodes: [], edges: [] });
+  await act(async () => el<HTMLButtonElement>('button[title^="Undo"]').click());
+  expect(latest).toMatchObject({ websiteUrl, nodes: w.nodes });
+});
+
 it('supports an optional host practice target without a demo header or demo URL', async () => {
   await act(async () =>
     root.render(

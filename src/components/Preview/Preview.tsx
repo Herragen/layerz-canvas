@@ -18,7 +18,11 @@ import { usePreviewTransport } from '../../lib/previewTransport';
 import type { PreviewExecutionEvent, RunLog, Workflow } from '../../lib/types';
 import { useDialogFocus } from '../../lib/useDialogFocus';
 import { IsolatedPreview } from '../IsolatedPreview/IsolatedPreview';
-import { WebsitePreviewHeader, WebsitePreviewToolbar } from '../WebsiteEditor/WebsiteEditor';
+import {
+  HostedPreviewWarning,
+  WebsitePreviewHeader,
+  WebsitePreviewToolbar,
+} from '../WebsiteEditor/WebsiteEditor';
 import './Preview.css';
 
 function websiteSearch(url: string) {
@@ -55,6 +59,7 @@ export function Preview({
   }, [workflow.websiteUrl]);
   const modalRef = useDialogFocus(true);
   const [ready, setReady] = useState(false);
+  const [hostedConnected, setHostedConnected] = useState(false);
   const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
   const [running, setRunning] = useState(false);
   const [logs, setLogs] = useState<RunLog[]>([]);
@@ -152,6 +157,7 @@ export function Preview({
           </div>
         </WebsitePreviewToolbar>
         {guidance}
+        {ready && hostedConnected && <HostedPreviewWarning />}
         <div className="dxp-preview-body">
           <div
             className={`dxp-preview-viewport${device === 'mobile' ? ' dxp-preview-viewport-mobile' : ''}`}
@@ -164,10 +170,12 @@ export function Preview({
               running={running}
               revision={revision}
               title={t('preview.workflowPreviewWebsite')}
+              showConnectingStatus
               onReady={(value) => {
                 setReady(value);
                 if (!value) setRunning(false);
               }}
+              onHostedConnected={setHostedConnected}
               onExecution={(event) => {
                 if (event.type === 'start') activeRun.current = event.runId;
                 if (event.type === 'stop' && activeRun.current === event.runId)

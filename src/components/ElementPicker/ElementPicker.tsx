@@ -8,6 +8,9 @@ import { normalizeWebsiteUrl, PICKER_PROTOCOL } from '../../lib/picker';
 import { type PreviewTransport, usePreviewUrl } from '../../lib/previewTransport';
 import {
   EditorDiscardDialog,
+  HostedPreviewOffer,
+  HostedPreviewWarning,
+  PreviewConnecting,
   WebsitePreviewHeader,
   WebsitePreviewToolbar,
 } from '../WebsiteEditor/WebsiteEditor';
@@ -99,7 +102,11 @@ export function ElementPicker({
   }, [url]);
   const [demoHtml, setDemoHtml] = useState<string>();
   const [reload, setReload] = useState(0);
-  const preview = usePreviewUrl(frameUrl, previewTransport, reload);
+  const preview = usePreviewUrl(frameUrl, {
+    transport: previewTransport,
+    revision: reload,
+    confirmHosted: true,
+  });
   urlContextRef.current = { baseUrl: frameUrl };
   if (preview.proxied && preview.url) {
     try {
@@ -323,7 +330,7 @@ export function ElementPicker({
       setSelectorHint('');
       retry = window.setInterval(initialize, 1000);
       timeout = window.setTimeout(() => {
-        if (!finished) {
+        if (!finished && !preview.tryFallback()) {
           console.warn(
             '[Visual DXP picker bridge]',
             'Iframe did not connect. Check the bridge installation and host CSP frame-ancestors / X-Frame-Options headers; a timeout alone does not confirm embedding is blocked.',
@@ -348,6 +355,7 @@ export function ElementPicker({
       const data = event.data;
       if (!data || data.protocol !== PICKER_PROTOCOL || data.channel !== channel) return;
       if (data.type === 'ready') {
+        preview.connected();
         finished = true;
         attached = true;
         setStatus('bridge');
@@ -399,6 +407,7 @@ export function ElementPicker({
         );
     };
     const failed = () => {
+      if (preview.tryFallback()) return;
       console.warn(
         '[Visual DXP picker bridge]',
         'Iframe failed to load. Check the network and browser console for CSP frame-ancestors or X-Frame-Options violations.',
@@ -422,6 +431,8 @@ export function ElementPicker({
     frameUrl,
     preview.url,
     preview.error,
+    preview.connected,
+    preview.tryFallback,
     reload,
     unavailable,
     editing,
@@ -583,6 +594,9 @@ export function ElementPicker({
           }
         />
         {guidance}
+        {status === 'bridge' && preview.proxied && preview.url && (
+          <HostedPreviewWarning transport={previewTransport} />
+        )}
         <div className={editing ? 'dxp-website-editor-layout' : 'dxp-picker-standard-layout'}>
           <div
             className={`dxp-editor-viewport dxp-picker-frame-wrap${device === 'mobile' ? ' dxp-picker-frame-wrap-mobile' : ''}`}
@@ -606,12 +620,12 @@ export function ElementPicker({
                 {t('elementPicker.enterAWebsiteUrlToGetStarted')}
               </div>
             )}
-            {status === 'loading' && (
-              <div className="dxp-picker-connecting">
-                <span />
-                {t('elementPicker.connectingElementPicker')}
-              </div>
-            )}
+            {status === 'loading' &&
+              (preview.offerHosted ? (
+                <HostedPreviewOffer onOpen={preview.offerHosted} />
+              ) : (
+                <PreviewConnecting label={t('elementPicker.connectingElementPicker')} />
+              ))}
           </div>
           {editing && (
             <PageEditorPanel

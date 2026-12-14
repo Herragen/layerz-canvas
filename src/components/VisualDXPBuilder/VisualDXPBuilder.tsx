@@ -165,6 +165,17 @@ export interface VisualDXPBuilderApi {
 export interface VisualDXPBuilderProps {
   /** Host-supplied proxy transport for external picker, preview, and connection iframes. */
   previewTransport?: PreviewTransport;
+  /** Host-owned origin and path validation for editors whose domain is managed separately. */
+  websitePath?: {
+    origin: string;
+    /** Hide target editing when the host manages changes to the path. */
+    readOnly?: boolean;
+    label: string;
+    saveLabel: string;
+    description: string;
+    /** Return a normalized pathname or throw a validation error. */
+    normalize: (path: string) => string;
+  };
   /** Host-supplied translations; omitted messages fall back to English. */
   i18n?: BuilderI18n;
   initialWorkflow?: Workflow;
@@ -213,6 +224,7 @@ export function VisualDXPBuilder(props: VisualDXPBuilderProps) {
 }
 function Builder({
   initialWorkflow,
+  websitePath,
   tutorial,
   presets,
   onChange,
@@ -291,9 +303,18 @@ function Builder({
   useEffect(() => {
     if (!showAISettings && view === 'settings') setView('canvas');
   }, [showAISettings, view]);
-  const [workflow, setWorkflow] = useState<Workflow>(() =>
-    restoreWorkflow(initialWorkflow, persistenceKey, t),
-  );
+  const [workflow, setWorkflow] = useState<Workflow>(() => {
+    const restored = restoreWorkflow(initialWorkflow, persistenceKey, t);
+    if (!websitePath) return restored;
+    const origin = new URL(websitePath.origin).origin;
+    const target = (websitePath.readOnly && initialWorkflow?.websiteUrl) || restored.websiteUrl;
+    const path = URL.canParse(target, origin) ? new URL(target, origin).pathname : '/';
+    return {
+      ...restored,
+      websiteUrl: `${origin}${path}`,
+      includeSubpages: false,
+    };
+  });
   const current = useRef(workflow);
   current.current = workflow;
   const history = useRef<{ past: HistoryEntry[]; future: HistoryEntry[] }>({
@@ -398,21 +419,37 @@ function Builder({
   );
   const [websiteError, setWebsiteError] = useState('');
   const websiteOptions = useRef<WebsiteConfigurationOptions>({});
-  const configureWebsite = useCallback((options: WebsiteConfigurationOptions = {}) => {
-    websiteOptions.current = options;
-    setWebsiteDraft(websiteUrlInputValue(options.suggestedUrl ?? current.current.websiteUrl ?? ''));
-    setIncludeSubpagesDraft(current.current.includeSubpages ?? false);
-    setWebsiteError('');
-    setModal('website');
-  }, []);
+  const websiteOrigin = websitePath?.origin;
+  const websiteReadOnly = websitePath?.readOnly ?? false;
+  const configureWebsite = useCallback(
+    (options: WebsiteConfigurationOptions = {}) => {
+      if (websiteReadOnly) return;
+      websiteOptions.current = options;
+      setWebsiteDraft(
+        websiteOrigin !== undefined
+          ? new URL(current.current.websiteUrl || '/', websiteOrigin).pathname
+          : websiteUrlInputValue(options.suggestedUrl ?? current.current.websiteUrl ?? ''),
+      );
+      setIncludeSubpagesDraft(current.current.includeSubpages ?? false);
+      setWebsiteError('');
+      setModal('website');
+    },
+    [websiteOrigin, websiteReadOnly],
+  );
   const closeWebsite = useCallback(() => {
     websiteOptions.current = {};
     setModal(null);
   }, []);
+  function resolveWebsiteDraft() {
+    if (!websitePath) return normalizeWebsiteInput(websiteDraft);
+    const path = websitePath.normalize(websiteDraft);
+    return new URL(`${new URL(websitePath.origin).origin}${path.startsWith('/') ? '' : '/'}${path}`)
+      .href;
+  }
   let websiteScope: URL | undefined;
   let websiteConnectionUrl: string | undefined;
   try {
-    const websiteUrl = normalizeWebsiteInput(websiteDraft);
+    const websiteUrl = resolveWebsiteDraft();
     const target = resolveWebsiteUrl(websiteUrl);
     if (target.href !== resolveWebsiteUrl('/demo-site.html').href) websiteScope = target;
     if (websiteScope) websiteConnectionUrl = normalizeWebsiteUrl(websiteUrl, window.location.href);
@@ -1134,7 +1171,10 @@ function Builder({
       const value: unknown = JSON.parse(await file.text());
       if (!isWorkflow(value)) throw new Error(t('builder.chooseAValidVisualDxpWorkflowJsonFile'));
       commit(
-        () => copyWorkflow(value),
+        (current) =>
+          websitePath
+            ? { ...copyWorkflow(value), websiteUrl: current.websiteUrl, includeSubpages: false }
+            : copyWorkflow(value),
         activityAction('activity.workflowImported', { name: value.name }),
       );
       setSelectedId(null);
@@ -1147,20 +1187,21 @@ function Builder({
     if (upload.current) upload.current.value = '';
   }
   function saveWebsite() {
+    if (websitePath?.readOnly) return;
     try {
-      const websiteUrl = normalizeWebsiteInput(websiteDraft);
+      const websiteUrl = resolveWebsiteDraft();
       resolveWebsiteUrl(websiteUrl);
       const next = {
         ...current.current,
         websiteUrl,
-        includeSubpages: includeSubpagesDraft,
+        includeSubpages: websitePath ? false : includeSubpagesDraft,
       };
       if (websiteOptions.current.requireExportable) validateExportTarget(next);
       commit(
         () => next,
         activityAction('activity.websiteConfigured', {
           url: next.websiteUrl,
-          includeSubpages: includeSubpagesDraft,
+          includeSubpages: next.includeSubpages,
         }),
       );
       const onSave = websiteOptions.current.onSave;
@@ -1255,7 +1296,10 @@ function Builder({
           tutorial.host?.closeExport();
           const next = createEmptyWorkflow(t);
           commit(
-            () => next,
+            (current) =>
+              websitePath
+                ? { ...next, websiteUrl: current.websiteUrl, includeSubpages: false }
+                : next,
             activityAction('activity.presetApplied', { name: t('tutorial.entry') }),
           );
           setSelectedId(null);
@@ -1399,20 +1443,25 @@ function Builder({
         </span>
         <div className="dxp-toolbar-spacer" />
         <span className="dxp-current-website" title={workflow.websiteUrl}>
-          {!workflow.websiteUrl.trim() || workflow.websiteUrl === '/demo-site.html'
-            ? t('builder.demoWebsite')
-            : workflow.websiteUrl.replace(/^https?:\/\//, '')}
+          {websitePath?.readOnly && <Globe2 size={12} aria-hidden="true" />}
+          <span className="dxp-current-website-label">
+            {!workflow.websiteUrl.trim() || workflow.websiteUrl === '/demo-site.html'
+              ? t('builder.demoWebsite')
+              : workflow.websiteUrl.replace(/^https?:\/\//, '')}
+          </span>
         </span>
-        <button
-          type="button"
-          className="dxp-website-button"
-          data-tutorial="website"
-          aria-label={t('builder.changeTargetWebsite')}
-          onClick={() => configureWebsite()}
-        >
-          <Globe2 size={14} />
-          <ChevronDown size={12} />
-        </button>
+        {!websitePath?.readOnly && (
+          <button
+            type="button"
+            className="dxp-website-button"
+            data-tutorial="website"
+            aria-label={t('builder.changeTargetWebsite')}
+            onClick={() => configureWebsite()}
+          >
+            <Globe2 size={14} />
+            <ChevronDown size={12} />
+          </button>
+        )}
         <span className="dxp-toolbar-divider" />
         <button
           type="button"
@@ -1968,13 +2017,13 @@ function Builder({
             className="dxp-modal"
             role="dialog"
             aria-modal="true"
-            aria-label={t('builder.targetWebsite')}
+            aria-label={websitePath?.label ?? t('builder.targetWebsite')}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="dxp-modal-header">
               <div>
                 <span className="dxp-eyebrow">{t('builder.yourDigitalExperience')}</span>
-                <h2>{t('builder.chooseYourWebsite')}</h2>
+                <h2>{websitePath?.label ?? t('builder.chooseYourWebsite')}</h2>
               </div>
               <button
                 type="button"
@@ -1987,19 +2036,22 @@ function Builder({
             </div>
             {tutorialPanel}
             <div className="dxp-website-settings">
-              <p>{t('builder.thisExperienceWillRunOnlyOnThePageAtThisUrl')}</p>
+              <p>
+                {websitePath?.description ??
+                  t('builder.thisExperienceWillRunOnlyOnThePageAtThisUrl')}
+              </p>
               {websiteOptions.current.requireExportable && (
                 <p className="dxp-error" role="alert">
                   {t('website.exportTargetRequired')}
                 </p>
               )}
               <label>
-                {t('builder.websiteUrl')}
+                {websitePath?.label ?? t('builder.websiteUrl')}
                 <input
                   aria-invalid={Boolean(websiteError)}
                   aria-describedby={websiteError ? `${viewId}-website-error` : undefined}
                   value={websiteDraft}
-                  placeholder={t('builder.leaveEmptyToUseTheDemoWebsite')}
+                  placeholder={websitePath ? '/' : t('builder.leaveEmptyToUseTheDemoWebsite')}
                   onChange={(e) => setWebsiteDraft(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') saveWebsite();
@@ -2024,31 +2076,29 @@ function Builder({
                   {websiteError}
                 </p>
               )}
-              <label className="dxp-subpages-option">
-                <input
-                  type="checkbox"
-                  checked={includeSubpagesDraft}
-                  onChange={(event) => setIncludeSubpagesDraft(event.target.checked)}
-                  aria-describedby={`${viewId}-subpages-help`}
-                />
-                {t('builder.includeSubpages')}
-              </label>
-              <p id={`${viewId}-subpages-help`} className="dxp-subpages-help">
-                {t('builder.alsoRunThisExperienceOnPagesBeneathThisUrl')}
-              </p>
+              {!websitePath && (
+                <>
+                  <label className="dxp-subpages-option">
+                    <input
+                      type="checkbox"
+                      checked={includeSubpagesDraft}
+                      onChange={(event) => setIncludeSubpagesDraft(event.target.checked)}
+                      aria-describedby={`${viewId}-subpages-help`}
+                    />
+                    {t('builder.includeSubpages')}
+                  </label>
+                  <p id={`${viewId}-subpages-help`} className="dxp-subpages-help">
+                    {t('builder.alsoRunThisExperienceOnPagesBeneathThisUrl')}
+                  </p>
+                </>
+              )}
               {websiteConnectionUrl && (
                 <WebsiteConnectionCheck key={websiteConnectionUrl} url={websiteConnectionUrl} />
               )}
-              {websiteConnectionUrl && (
-                <>
-                  <button
-                    type="button"
-                    className="dxp-demo-link"
-                    onClick={() => setWebsiteDraft('')}
-                  >
-                    <RotateCcw size={13} /> {t('builder.useTheDemoWebsite')}
-                  </button>
-                </>
+              {!websitePath && websiteConnectionUrl && (
+                <button type="button" className="dxp-demo-link" onClick={() => setWebsiteDraft('')}>
+                  <RotateCcw size={13} /> {t('builder.useTheDemoWebsite')}
+                </button>
               )}
               <div className="dxp-modal-footer">
                 <button type="button" className="dxp-button" onClick={closeWebsite}>
@@ -2060,7 +2110,7 @@ function Builder({
                   onClick={saveWebsite}
                   data-tutorial="website"
                 >
-                  {t('website.save')} <ArrowRight size={14} />
+                  {websitePath?.saveLabel ?? t('website.save')} <ArrowRight size={14} />
                 </button>
               </div>
             </div>
