@@ -248,7 +248,7 @@
 .dxp-preview-connecting {
   position: absolute;
   inset-inline: 12px;
-  inset-block-end: 15px;
+  inset-block-start: 12px;
   width: fit-content;
   max-width: calc(100% - 24px);
   margin-inline: auto;
@@ -279,7 +279,7 @@
 .dxp-hosted-preview-offer {
   position: absolute;
   inset-inline: 12px;
-  inset-block-end: 12px;
+  inset-block-start: 12px;
   z-index: 2;
   width: fit-content;
   max-width: calc(100% - 24px);
