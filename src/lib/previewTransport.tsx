@@ -18,17 +18,53 @@ export interface PreviewTransport {
 }
 
 const PreviewTransportContext = createContext<PreviewTransport | undefined>(undefined);
+const HostedPreviewContext = createContext<{
+  target: string;
+  selected: boolean;
+  select: () => void;
+} | null>(null);
+
+function absolutePreviewUrl(target: string) {
+  try {
+    return new URL(target, window.location.href).href;
+  } catch {
+    return '';
+  }
+}
 
 export function PreviewTransportProvider({
   transport,
+  targetWebsite,
   children,
 }: {
   transport?: PreviewTransport;
+  targetWebsite?: string;
   children: ReactNode;
 }) {
+  const [preference, setPreference] = useState({ targetWebsite, selected: false });
+  if (preference.targetWebsite !== targetWebsite) {
+    setPreference({ targetWebsite, selected: false });
+  }
+  const select = useCallback(() => {
+    setPreference((current) =>
+      current.targetWebsite === targetWebsite ? { targetWebsite, selected: true } : current,
+    );
+  }, [targetWebsite]);
   return (
     <PreviewTransportContext.Provider value={transport}>
-      {children}
+      <HostedPreviewContext.Provider
+        value={
+          targetWebsite
+            ? {
+                target: absolutePreviewUrl(targetWebsite),
+                selected: preference.targetWebsite === targetWebsite && preference.selected,
+                select,
+              }
+            : null
+        }
+      >
+        {children}
+      </HostedPreviewContext.Provider>
     </PreviewTransportContext.Provider>
   );
 }
@@ -118,12 +154,9 @@ export function usePreviewUrl(
 ) {
   const inherited = usePreviewTransport();
   const transport = override ?? inherited;
-  let absolute = '';
-  try {
-    absolute = new URL(target, window.location.href).href;
-  } catch {
-    /* Report below. */
-  }
+  const absolute = absolutePreviewUrl(target);
+  const preference = useContext(HostedPreviewContext);
+  const hostedPreference = confirmHosted && preference?.target === absolute ? preference : null;
   const external = !!absolute && new URL(absolute).origin !== window.location.origin;
   const [fallback, setFallback] = useState<{
     target: string;
@@ -137,7 +170,11 @@ export function usePreviewUrl(
     fallback.transport === transport
       ? fallback.mode
       : undefined;
-  const direct = external && transport?.directFirst === true && fallbackMode !== 'hosted';
+  const direct =
+    external &&
+    transport?.directFirst === true &&
+    !hostedPreference?.selected &&
+    fallbackMode !== 'hosted';
   const proxied = !!transport && external && !direct;
   const deadline = useRef<number | undefined>(undefined);
   const clearDeadline = useCallback(() => window.clearTimeout(deadline.current), []);
@@ -164,7 +201,11 @@ export function usePreviewUrl(
     () => chooseFallback(confirmHosted ? 'offered' : 'hosted'),
     [chooseFallback, confirmHosted],
   );
-  const openHosted = useCallback(() => chooseFallback('hosted'), [chooseFallback]);
+  const selectHosted = hostedPreference?.select;
+  const openHosted = useCallback(() => {
+    if (selectHosted) selectHosted();
+    else chooseFallback('hosted');
+  }, [chooseFallback, selectHosted]);
   useEffect(() => {
     if (!direct) return;
     deadline.current = window.setTimeout(tryFallback, 2000);
