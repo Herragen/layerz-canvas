@@ -923,6 +923,32 @@ describe('builder and host boundary', () => {
     expect(onChange.mock.lastCall?.[0]).toEqual(restored);
   });
 
+  it('tests on the demo website without saving it as the workflow target', async () => {
+    vi.useFakeTimers();
+    const initial = { ...initialWorkflow(), websiteUrl: '' };
+    const onChange = vi.fn<(workflow: Workflow) => void>();
+    mockDemoFetch();
+    await act(async () =>
+      root.render(
+        <App initialWorkflow={initial} onChange={onChange} persistenceKey={persistenceKey} />,
+      ),
+    );
+    await act(async () => vi.advanceTimersByTime(550));
+    const saved = localStorage.getItem(persistenceKey);
+    expect(JSON.parse(saved ?? 'null')).toMatchObject({ websiteUrl: '' });
+    onChange.mockClear();
+
+    await click(button('Test workflow'));
+    await act(async () => vi.advanceTimersByTime(550));
+
+    expect(fetch).toHaveBeenCalledWith('/demo-site.html', expect.anything());
+    expect(element<HTMLIFrameElement>('iframe[title="Workflow preview website"]').srcdoc).toContain(
+      '<body>Demo',
+    );
+    expect(onChange).not.toHaveBeenCalled();
+    expect(localStorage.getItem(persistenceKey)).toBe(saved);
+  });
+
   it('keeps test/export buttons and export JSON in the host while preview stays in the builder', async () => {
     const onChange = vi.fn<(workflow: Workflow) => void>();
     const activityStore = createActivityStore();

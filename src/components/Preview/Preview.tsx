@@ -52,11 +52,12 @@ export function Preview({
 }) {
   const { t } = useBuilderI18n();
   const transport = usePreviewTransport();
+  const previewUrl = workflow.websiteUrl.trim() ? workflow.websiteUrl : '/demo-site.html';
   const searchParamsId = useId();
-  const [searchParams, setSearchParams] = useState(() => websiteSearch(workflow.websiteUrl));
+  const [searchParams, setSearchParams] = useState(() => websiteSearch(previewUrl));
   useEffect(() => {
-    setSearchParams(websiteSearch(workflow.websiteUrl));
-  }, [workflow.websiteUrl]);
+    setSearchParams(websiteSearch(previewUrl));
+  }, [previewUrl]);
   const modalRef = useDialogFocus(true);
   const [ready, setReady] = useState(false);
   const [hostedConnected, setHostedConnected] = useState(false);
@@ -108,7 +109,7 @@ export function Preview({
           onClose={onClose}
         />
         <WebsitePreviewToolbar
-          url={workflow.websiteUrl}
+          url={previewUrl}
           device={device}
           onDeviceChange={setDevice}
           onReload={() => {
@@ -163,8 +164,8 @@ export function Preview({
             className={`dxp-preview-viewport${device === 'mobile' ? ' dxp-preview-viewport-mobile' : ''}`}
           >
             <IsolatedPreview
-              key={`${workflow.websiteUrl}-${key}`}
-              url={workflow.websiteUrl}
+              key={`${previewUrl}-${key}`}
+              url={previewUrl}
               searchParams={searchParams.trim()}
               workflow={workflow}
               running={running}
