@@ -335,3 +335,48 @@ it('keeps the direct picker open until the user accepts the hosted fallback', as
   expect(resolve.mock.calls[0][0]).toBe(target);
   expect(host.querySelector('iframe')?.src).toBe(proxy);
 });
+
+it('remembers explicit hosted selection across preview tools until the target changes', async () => {
+  const directFirstTransport = { resolve, directFirst: true };
+  const render = (url: string, view: 'picker' | 'preview' | 'closed', revision = 0) =>
+    root.render(
+      <PreviewTransportProvider transport={directFirstTransport} targetWebsite={url}>
+        {view === 'picker' && <ElementPicker url={url} onSelect={() => {}} onClose={() => {}} />}
+        {view === 'preview' && (
+          <IsolatedPreview
+            key={revision}
+            url={url}
+            workflow={workflow}
+            running={false}
+            revision={revision}
+            title="Workflow"
+            onReady={() => {}}
+            onError={() => {}}
+            onClose={() => {}}
+          />
+        )}
+      </PreviewTransportProvider>,
+    );
+
+  await act(async () => render(target, 'picker'));
+  await act(async () => vi.advanceTimersByTimeAsync(2000));
+  const offer = [...host.querySelectorAll('button')].find(
+    (button) => button.textContent === 'Use hosted preview',
+  );
+  expect(offer).toBeDefined();
+  await act(async () => offer?.click());
+  expect(host.querySelector('iframe')?.src).toBe(proxy);
+
+  await act(async () => render(target, 'closed'));
+  await act(async () => render(target, 'preview'));
+  expect(host.querySelector('iframe')?.src).toBe(proxy);
+  await act(async () => render(target, 'preview', 1));
+  expect(host.querySelector('iframe')?.src).toBe(proxy);
+
+  const nextTarget = 'https://other.example/';
+  await act(async () => render(nextTarget, 'picker'));
+  expect(host.querySelector('iframe')?.src).toBe(nextTarget);
+  await act(async () => render(target, 'picker'));
+  expect(host.querySelector('iframe')?.src).toBe(target);
+  expect(resolve).toHaveBeenCalledTimes(3);
+});

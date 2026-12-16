@@ -212,13 +212,11 @@ function copyWorkflow(w: Workflow): Workflow {
 export function VisualDXPBuilder(props: VisualDXPBuilderProps) {
   return (
     <BuilderI18nProvider i18n={props.i18n}>
-      <PreviewTransportProvider transport={props.previewTransport}>
-        <ReactFlowProvider>
-          <NoteSelectionProvider>
-            <Builder {...props} />
-          </NoteSelectionProvider>
-        </ReactFlowProvider>
-      </PreviewTransportProvider>
+      <ReactFlowProvider>
+        <NoteSelectionProvider>
+          <Builder {...props} />
+        </NoteSelectionProvider>
+      </ReactFlowProvider>
     </BuilderI18nProvider>
   );
 }
@@ -232,6 +230,7 @@ function Builder({
   className = '',
   style,
   persistenceKey,
+  previewTransport,
   activityStore,
   activityUser = 'You',
   ai,
@@ -1329,7 +1328,7 @@ function Builder({
         }}
       />
     ) : null;
-  return (
+  const content = (
     <div
       ref={tutorialScope}
       lang={locale}
@@ -2118,5 +2117,10 @@ function Builder({
         </div>
       )}
     </div>
+  );
+  return (
+    <PreviewTransportProvider transport={previewTransport} targetWebsite={workflow.websiteUrl}>
+      {content}
+    </PreviewTransportProvider>
   );
 }
