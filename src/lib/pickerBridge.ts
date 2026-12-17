@@ -2,13 +2,13 @@ import { attachPageEditing, type PageEditingSession } from './pageEditing';
 import { getElementSelector, PICKER_PROTOCOL, type PickerSession } from './picker';
 
 /**
- * Visual DXP element-picker bridge. Bundled with the preview bridge for external websites.
+ * LayerZ element-picker bridge. Bundled with the preview bridge for external websites.
  * <script src="https://your-editor.example/bridge.js" data-parent-origin="https://your-editor.example"></script>
  * The exact parent origin is mandatory. The site must separately permit framing.
  * This bridge never executes code received through postMessage.
  */
 export function installPickerBridge(configuredOrigin: string, targetBaseUrl?: string) {
-  const logPrefix = '[Visual DXP picker bridge]';
+  const logPrefix = '[LayerZ picker bridge]';
   console.info(logPrefix, 'Script loaded.');
   if (!configuredOrigin) {
     console.warn(logPrefix, 'Inactive: add data-parent-origin with the exact editor origin.');

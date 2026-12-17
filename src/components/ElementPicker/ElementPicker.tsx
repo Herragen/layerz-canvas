@@ -332,7 +332,7 @@ export function ElementPicker({
       timeout = window.setTimeout(() => {
         if (!finished && !preview.tryFallback()) {
           console.warn(
-            '[Visual DXP picker bridge]',
+            '[LayerZ picker bridge]',
             'Iframe did not connect. Check the bridge installation and host CSP frame-ancestors / X-Frame-Options headers; a timeout alone does not confirm embedding is blocked.',
           );
           setStatus('unavailable');
@@ -409,7 +409,7 @@ export function ElementPicker({
     const failed = () => {
       if (preview.tryFallback()) return;
       console.warn(
-        '[Visual DXP picker bridge]',
+        '[LayerZ picker bridge]',
         'Iframe failed to load. Check the network and browser console for CSP frame-ancestors or X-Frame-Options violations.',
       );
       setStatus('unavailable');

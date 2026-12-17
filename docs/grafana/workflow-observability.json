@@ -1,6 +1,6 @@
 {
   "uid": "visual-dxp-workflows",
-  "title": "Visual DXP \u2014 AI workflows and conversations",
+  "title": "LayerZ \u2014 AI workflows and conversations",
   "description": "OpenTelemetry demo. Grafana Free telemetry retention is 14 days. Content is opt-in and best-effort; sampled-out traces may not exist. See docs/observability.md.",
   "schemaVersion": 39,
   "version": 1,

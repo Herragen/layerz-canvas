@@ -53,7 +53,7 @@ export function createAnalyticsTools() {
     ];
     if (/^(dxp_|query_id|google_|ga_|firebase_)/.test(value) || reserved.includes(value))
       fail(
-        'Choose a custom event name that is not reserved by Google Analytics or Visual DXP.',
+        'Choose a custom event name that is not reserved by Google Analytics or LayerZ.',
         'reservedEventName',
       );
     return value;

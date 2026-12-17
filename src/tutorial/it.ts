@@ -20,7 +20,7 @@ export const tutorialItalian = {
   'tutorial.name.body':
     'Dare al vostro flusso di lavoro un nome utilizzando il campo dei nomi del flusso di lavoro, ad esempio, “Il mio primo flusso di lavoro”. Qualsiasi nome non vuoto diverso dai lavori predefiniti.',
   'tutorial.intro.about':
-    'La piattaforma Digital Experience (DXP) aiuta i team a creare, gestire e personalizzare le esperienze attraverso i canali digitali. Visual DXP si concentra sulle esperienze del sito: si collegano i trigger e le azioni in un flusso di lavoro visivo per decidere cosa vedono i visitatori e quando.',
+    'La piattaforma Digital Experience (DXP) aiuta i team a creare, gestire e personalizzare le esperienze attraverso i canali digitali. LayerZ si concentra sulle esperienze del sito: si collegano i trigger e le azioni in un flusso di lavoro visivo per decidere cosa vedono i visitatori e quando.',
   'tutorial.intro.exercise':
     'Si costruirà un flusso di lavoro che mostra un popover accogliente dopo un breve ritardo, testarlo sul sito demo, e scoprire strumenti per aiutarvi a creare di più.',
   'tutorial.website.title': 'Scegli il sito demo',

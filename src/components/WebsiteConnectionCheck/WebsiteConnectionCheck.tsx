@@ -81,16 +81,12 @@ export function WebsiteConnectionCheck({ url, silent = false }: { url: string; s
             const profile = parseBrandingProfile(data.profile);
             const persisted = saveBrandingProfile(profile, url);
             setStorageUnavailable(!persisted);
-            console.info(
-              '[Visual DXP branding bridge]',
-              'Branding profile received successfully.',
-              {
-                savedToLocalStorage: persisted,
-                typographyRoles: Object.keys(profile.typography),
-                buttonVariants: profile.buttons.length,
-                colorRoles: Object.keys(profile.colors),
-              },
-            );
+            console.info('[LayerZ branding bridge]', 'Branding profile received successfully.', {
+              savedToLocalStorage: persisted,
+              typographyRoles: Object.keys(profile.typography),
+              buttonVariants: profile.buttons.length,
+              colorRoles: Object.keys(profile.colors),
+            });
             finish('connected');
           } catch {
             /* Ignore malformed responses; the bounded timeout reports failure. */

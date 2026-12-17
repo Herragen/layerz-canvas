@@ -133,6 +133,6 @@ it('lets page forms fire submit triggers but never submits them natively', async
   const info = [];
   win.console.info = (...args) => info.push(args.join(' '));
   win.document.querySelector('#newsletter').submit();
-  expect(info).toEqual(['[Visual DXP preview] Form submission is disabled in previews.']);
+  expect(info).toEqual(['[LayerZ preview] Form submission is disabled in previews.']);
   expect(win.location.href).toBe('about:blank');
 });

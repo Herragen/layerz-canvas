@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import './EditorApp.css';
 
 export const metadata: Metadata = {
-  title: 'Visual DXP — Experience Builder',
+  title: 'LayerZ — Experience Builder',
   description:
     'Build website workflows visually, test them live, and export standalone JavaScript.',
   icons: {

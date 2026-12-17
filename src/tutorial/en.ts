@@ -20,7 +20,7 @@ export const tutorialEnglish = {
   'tutorial.name.body':
     'Give your workflow a name using the workflow name field—for example, “My first workflow.”. Any nonempty name different from the default works.',
   'tutorial.intro.about':
-    'A Digital Experience Platform (DXP) helps teams create, manage, and personalize experiences across digital channels. Visual DXP focuses on website experiences: you connect triggers and actions in a visual workflow to decide what visitors see and when.',
+    'A Digital Experience Platform (DXP) helps teams create, manage, and personalize experiences across digital channels. LayerZ focuses on website experiences: you connect triggers and actions in a visual workflow to decide what visitors see and when.',
   'tutorial.intro.exercise':
     'You’ll build a workflow that shows a welcoming popover after a short delay, test it on the demo website, and discover tools to help you create more.',
   'tutorial.website.title': 'Choose the demo website',

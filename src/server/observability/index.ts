@@ -65,7 +65,7 @@ export function operational(event_type: string, fields: ContentMetadata = {}) {
   telemetryDebug('operation', { event_type, ...identifiers() });
   safeTelemetry(() =>
     telemetry()
-      .logs.getLogger('visual-dxp')
+      .logs.getLogger('LayerZ')
       .emit({
         context: context.active(),
         severityNumber: fields.status === 'error' ? SeverityNumber.ERROR : SeverityNumber.INFO,
@@ -105,7 +105,7 @@ export function capture(
     telemetryDebug('content.queued', { event_type, records: records.length, ...identifiers() });
     for (const body of records) {
       telemetry()
-        .logs.getLogger('visual-dxp')
+        .logs.getLogger('LayerZ')
         .emit({ context: context.active(), severityNumber: SeverityNumber.INFO, body });
     }
   });

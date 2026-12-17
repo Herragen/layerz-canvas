@@ -1,4 +1,4 @@
-# Visual DXP
+# LayerZ
 
 A Next.js App Router application and embeddable React 19 workflow editor powered by React Flow. Build website experiences visually, pick elements inside an iframe, test the journey, and export a standalone JavaScript file.
 
@@ -527,7 +527,7 @@ For a direct external connection, include the bridge hosted by your editor:
 
 Use the exact editor origin, including its port when relevant, with no trailing slash. The bridge checks the parent window, exact origin, protocol, and session channel. It only operates while the authorized editor activates a picker session and removes selection listeners/outlines on stop.
 
-To verify installation, open the host website's browser console and filter for `[Visual DXP picker bridge]`. The bridge logs when the script loads, why it is inactive, when it starts listening, and when a picker session is ready or stopped. Selection and selector lookup logs confirm interaction without logging page text or selector values. When visiting the website directly, an inactive message is expected; open it in the editor picker iframe to connect.
+To verify installation, open the host website's browser console and filter for `[LayerZ picker bridge]`. The bridge logs when the script loads, why it is inactive, when it starts listening, and when a picker session is ready or stopped. Selection and selector lookup logs confirm interaction without logging page text or selector values. When visiting the website directly, an inactive message is expected; open it in the editor picker iframe to connect.
 
 On a direct visit with a valid `data-parent-origin`, the bridge also makes a same-origin `HEAD` request to check `X-Frame-Options` and enforced CSP `frame-ancestors` against the editor origin. Blocking policies produce a warning; failed requests and unsupported policy syntax produce an unable-to-verify warning. This is a diagnostic, not a guarantee: navigation responses can differ from `HEAD`, and additional ancestors or browser policies can prevent framing. A blocked iframe cannot execute the bridge, so the editor also logs connection failures with troubleshooting guidance.
 
@@ -552,7 +552,7 @@ Export produces a dependency-free script. Host the downloaded file and load it o
 <script src="/welcome-journey.js" defer></script>
 ```
 
-It registers triggers, executes actions, and exposes `window.visualDXP`. Reinjecting an exported script first disposes of the previous Visual DXP runtime. Stop it with `window.visualDXP.destroy()`.
+It registers triggers, executes actions, and exposes `window.visualDXP`. Reinjecting an exported script first disposes of the previous LayerZ runtime. Stop it with `window.visualDXP.destroy()`.
 
 You can also use the runtime directly:
 
@@ -620,7 +620,7 @@ The target website must already have analytics installed. Choose exactly one del
 - **Google tag** calls existing `window.gtag('event', name, parameters)`. An optional workflow `analytics.measurementId` supplies `send_to`; omission uses the tag’s existing destinations.
 - **Google Tag Manager** pushes `{ event: name, ...parameters }` to existing `window.dataLayer`. The website owner must configure custom event triggers for workflow lifecycle events and your custom milestone names, data layer variables for the parameters, and GA4 event tags to forward them. A data layer push alone does not deliver a GA4 event.
 
-Visual DXP installs no Google tag, requests no API secret, and does not configure consent. Logs distinguish simulated events, events queued to the selected API (delivery unconfirmed), and unavailable analytics. Missing or throwing analytics never stops the workflow. Editor previews always simulate tracking and show the event name and parameters in the execution log.
+LayerZ installs no Google tag, requests no API secret, and does not configure consent. Logs distinguish simulated events, events queued to the selected API (delivery unconfirmed), and unavailable analytics. Missing or throwing analytics never stops the workflow. Editor previews always simulate tracking and show the event name and parameters in the execution log.
 
 Set the shared configuration in `workflow.analytics`:
 
@@ -628,7 +628,7 @@ Set the shared configuration in `workflow.analytics`:
 { "provider": "ga4", "delivery": "gtag", "measurementId": "G-XXXXXXXXXX" }
 ```
 
-The Analytics tab’s unified Guide covers Google tag and GTM setup, event verification, custom dimensions, funnel reporting, and data privacy. It explains event-scoped custom dimensions (`experiment_id`, `variant_id`), automatic parameter values, comparison of assignments using `dxp_workflow_step` and custom milestones in Explorations, and verification in DebugView. See [Google’s experiment integration guide](https://developers.google.com/analytics/devguides/collection/ga4/integration), specifically **In-house and custom experiments**, and [GA4 funnel exploration](https://support.google.com/analytics/answer/9327974?hl=en). Visual DXP executes experiments and GA4 reports results; the integration does not create native GA experiments or calculate statistical significance.
+The Analytics tab’s unified Guide covers Google tag and GTM setup, event verification, custom dimensions, funnel reporting, and data privacy. It explains event-scoped custom dimensions (`experiment_id`, `variant_id`), automatic parameter values, comparison of assignments using `dxp_workflow_step` and custom milestones in Explorations, and verification in DebugView. See [Google’s experiment integration guide](https://developers.google.com/analytics/devguides/collection/ga4/integration), specifically **In-house and custom experiments**, and [GA4 funnel exploration](https://support.google.com/analytics/answer/9327974?hl=en). LayerZ executes experiments and GA4 reports results; the integration does not create native GA experiments or calculate statistical significance.
 
 ### Workflow funnels and custom milestones
 
@@ -644,7 +644,7 @@ All three events include `workflow_id`, `workflow_version`, `trigger_id`, and `r
 
 Add a **Track event** node to mark a milestone on a specific path. Configure a static event name such as `offer_accepted` or `lead_confirmed`. It emits that name with the workflow/run/trigger metadata plus `step_id` and `step_type`, then passes incoming data unchanged. It also receives the normal `dxp_workflow_step` event. Place it after the action or condition that actually confirms the milestone: reaching the end of a workflow, displaying a popover, or clicking a submit button alone does not establish a conversion. In loops, the custom event fires on every execution; it is not deduplicated across runs or iterations.
 
-Event names support 1–40 ASCII letters, numbers, and underscores, starting with a letter. Automatic GA4 web event names and Visual DXP lifecycle/experiment names are reserved; `dxp_`, `query_id`, `google_`, `ga_`, and `firebase_` prefixes are rejected. See [Google’s event naming rules](https://support.google.com/analytics/answer/13316687?hl=en). The optional **Payload (JSON)** field sends explicitly mapped event parameters, e.g. `{ "plan": "{{plan}}", "value": {{price}} }`. It uses incoming-data variables with the same JSON escaping and type preservation as HTTP request bodies. Leave it empty to send only workflow metadata. Missing variables or invalid JSON stop the step; reserved metadata and routing fields cannot be overridden. With GTM, map custom parameters in the GA4 event tag. Do not include personal information or secrets.
+Event names support 1–40 ASCII letters, numbers, and underscores, starting with a letter. Automatic GA4 web event names and LayerZ lifecycle/experiment names are reserved; `dxp_`, `query_id`, `google_`, `ga_`, and `firebase_` prefixes are rejected. See [Google’s event naming rules](https://support.google.com/analytics/answer/13316687?hl=en). The optional **Payload (JSON)** field sends explicitly mapped event parameters, e.g. `{ "plan": "{{plan}}", "value": {{price}} }`. It uses incoming-data variables with the same JSON escaping and type preservation as HTTP request bodies. Leave it empty to send only workflow metadata. Missing variables or invalid JSON stop the step; reserved metadata and routing fields cannot be overridden. With GTM, map custom parameters in the GA4 event tag. Do not include personal information or secrets.
 
 Google tag delivery uses the existing `gtag` function and optional measurement destination. For **GTM**, configure custom event triggers for the three lifecycle names and every custom milestone name, data layer variables for their parameters, and GA4 event tags. No tracking means no workflow or milestone events. Previews simulate all events in the execution log.
 
@@ -653,7 +653,7 @@ Register the low-cardinality identifiers you need as event-scoped custom dimensi
 
 ## License
 
-Visual DXP is source available under the [Elastic License 2.0 (ELv2)](LICENSE).
+LayerZ is source available under the [Elastic License 2.0 (ELv2)](LICENSE).
 Self-hosting for your own use, including internal business use, is allowed.
 You may not offer the software to third parties as a hosted or managed service
 that gives users access to any substantial set of its features or functionality,

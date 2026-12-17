@@ -27,7 +27,7 @@ export function installPreviewBridge(
       configurable: true,
       writable: true,
       value() {
-        window.console.info('[Visual DXP preview]', 'Form submission is disabled in previews.');
+        window.console.info('[LayerZ preview]', 'Form submission is disabled in previews.');
       },
     });
   } catch {

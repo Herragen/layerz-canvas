@@ -20,7 +20,7 @@ export const tutorialSpanish = {
   'tutorial.name.body':
     'Escribe un nombre para tu flujo en el campo de nombre; por ejemplo, «Mi primer flujo». Se acepta cualquier nombre no vacío distinto del predeterminado.',
   'tutorial.intro.about':
-    'Una plataforma de experiencia digital (DXP) ayuda a los equipos a crear, gestionar y personalizar experiencias en canales digitales. Visual DXP se centra en sitios web: conectas disparadores y acciones en un flujo visual para decidir qué ven los visitantes y cuándo.',
+    'Una plataforma de experiencia digital (DXP) ayuda a los equipos a crear, gestionar y personalizar experiencias en canales digitales. LayerZ se centra en sitios web: conectas disparadores y acciones en un flujo visual para decidir qué ven los visitantes y cuándo.',
   'tutorial.intro.exercise':
     'Crearás un flujo que muestra una ventana emergente de bienvenida tras una breve espera, lo probarás en el sitio de demostración y descubrirás herramientas para crear más.',
   'tutorial.website.title': 'Elige el sitio de demostración',

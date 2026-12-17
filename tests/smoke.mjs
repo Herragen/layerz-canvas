@@ -165,7 +165,7 @@ try {
   const { base } = await startNext(`http://127.0.0.1:${providerPort}`);
   const page = await fetch(base);
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Visual DXP/);
+  assert.match(await page.text(), /LayerZ/);
   for (const asset of ['demo-site.html', 'bridge.js', 'visual-dxp-logo.png']) {
     const response = await fetch(`${base}/${asset}`);
     assert.equal(response.status, 200);

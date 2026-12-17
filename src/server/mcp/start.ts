@@ -19,11 +19,11 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
     allowedOrigins: readList(process.env.MCP_ALLOWED_ORIGINS),
   });
   server.on('error', () => {
-    console.error('Visual DXP MCP server could not listen on the configured host and port.');
+    console.error('LayerZ MCP server could not listen on the configured host and port.');
     process.exitCode = 1;
   });
   server.listen(port, host, () => {
     const urlHost = host.includes(':') ? `[${host}]` : host;
-    console.log(`Visual DXP MCP listening at http://${urlHost}:${port}/mcp`);
+    console.log(`LayerZ MCP listening at http://${urlHost}:${port}/mcp`);
   });
 }

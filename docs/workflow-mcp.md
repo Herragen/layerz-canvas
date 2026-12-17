@@ -1,10 +1,10 @@
-# Author workflows with the Visual DXP MCP server
+# Author workflows with the LayerZ MCP server
 
-The Visual DXP MCP server exposes the node catalog, snapshot inspection, and workflow validation over Streamable HTTP. It reads snapshots supplied in tool calls and requires no model-provider API key.
+The LayerZ MCP server exposes the node catalog, snapshot inspection, and workflow validation over Streamable HTTP. It reads snapshots supplied in tool calls and requires no model-provider API key.
 
 ## Start locally
 
-From a Visual DXP checkout with Node.js 22.12 or later and pnpm 10, run:
+From a LayerZ checkout with Node.js 22.12 or later and pnpm 10, run:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -57,6 +57,6 @@ Ask your assistant to create a workflow for `https://example.com/` that waits on
 
 1. The assistant calls `read_node_catalog` with `{}` to look up Trigger and Delay. If you attached a workflow, it calls `read_workflow` with that JSON and uses the returned IDs and settings as a starting point.
 2. The assistant generates [`welcome-delay.workflow.json`](examples/welcome-delay.workflow.json) and calls `validate_workflow` with the file contents as the `workflowJson` string. It resolves any reported issues and validates the final JSON.
-3. The assistant returns the complete JSON to you as a file or a code block with this instruction: “Save the JSON as `welcome-delay.workflow.json`. In the Visual DXP canvas, click **Import**, then choose the JSON file to import it manually.”
+3. The assistant returns the complete JSON to you as a file or a code block with this instruction: “Save the JSON as `welcome-delay.workflow.json`. In the LayerZ canvas, click **Import**, then choose the JSON file to import it manually.”
 
 Run `pnpm exec vitest run tests/server/workflow-mcp.test.ts` to exercise the HTTP endpoint with a real MCP client.

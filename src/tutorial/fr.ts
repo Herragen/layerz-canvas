@@ -20,7 +20,7 @@ export const tutorialFrench = {
   'tutorial.name.body':
     'Donnez à votre workflow un nom en utilisant le champ de nom de workflow – par exemple, mon premier workflow.',
   'tutorial.intro.about':
-    "Une plate-forme d'expérience numérique (DXP) aide les équipes à créer, gérer et personnaliser des expériences à travers les canaux numériques. Visual DXP se concentre sur les expériences du site Web: vous connectez les déclencheurs et les actions dans un flux de travail visuel pour décider ce que les visiteurs voient et quand.",
+    "Une plate-forme d'expérience numérique (DXP) aide les équipes à créer, gérer et personnaliser des expériences à travers les canaux numériques. LayerZ se concentre sur les expériences du site Web: vous connectez les déclencheurs et les actions dans un flux de travail visuel pour décider ce que les visiteurs voient et quand.",
   'tutorial.intro.exercise':
     'Vous allez construire un workflow qui montre un popover accueillant après un court délai, le tester sur le site de démonstration, et découvrir des outils pour vous aider à créer plus.',
   'tutorial.website.title': 'Choisissez le site de démonstration',

@@ -64,7 +64,7 @@ export function createRuntimeContext(workflow: Workflow, options: RuntimeOptions
   }
 
   function reportFailure(error: unknown): void {
-    if (!signal.aborted) console.error('[Visual DXP]', error);
+    if (!signal.aborted) console.error('[LayerZ]', error);
   }
 
   function listen(

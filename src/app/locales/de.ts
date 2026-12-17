@@ -13,15 +13,15 @@ export const germanMessages = {
     'Richten Sie eine Analyseintegration ein, um zu verstehen, wie Besucher durch Ihre Workflows vorankommen, Experimente vergleichen und Meilensteine verfolgen. Wählen Sie Google Analytics oben, um die Integration zu konfigurieren und das Setup-Handbuch anzuzeigen.',
   'analytics.guide.title': 'Führung',
   'analytics.guide.intro':
-    'Verbinden Sie Visual DXP mit Google Analytics 4 (GA4), und verwandeln Sie Workflow-Ereignisse in nützliche Berichte.',
+    'Verbinden Sie LayerZ mit Google Analytics 4 (GA4), und verwandeln Sie Workflow-Ereignisse in nützliche Berichte.',
   'analytics.guide.conceptsTitle': '1. Verstehen, was gemessen wird',
   'analytics.guide.concepts':
-    'Visual DXP führt Ihren Workflow aus und sendet Ereignisse aus. Der Google-Tag der Website oder Google Tag Manager (GTM) liefert sie an GA4. Ein Ereignis zeichnet etwas auf, das passiert ist; Parameter beschreiben es. Eine benutzerdefinierte Dimension stellt einen Textparameter in Berichten zur Verfügung. Das Senden eines Ereignisses und das Konfigurieren eines Berichts sind separate Schritte.',
+    'LayerZ führt Ihren Workflow aus und sendet Ereignisse aus. Der Google-Tag der Website oder Google Tag Manager (GTM) liefert sie an GA4. Ein Ereignis zeichnet etwas auf, das passiert ist; Parameter beschreiben es. Eine benutzerdefinierte Dimension stellt einen Textparameter in Berichten zur Verfügung. Das Senden eines Ereignisses und das Konfigurieren eines Berichts sind separate Schritte.',
   'analytics.guide.identifiers':
     'Die G- Messung ID identifiziert einen GA4-Webstream. Workflow ID identifiziert Ihre Reise; Reporting-Version unterscheidet Revisionen. Experiment ID identifiziert eine A/B-Zuweisung und ist getrennt von der Messung ID. Setzen Sie stabile IDs vor der Veröffentlichung. Wenn es deaktiviert wird, verwendet Workflow ID den Workflownamen, Reporting-Version verwendet 1 und Experiment ID verwendet den Knoten ID.',
   'analytics.guide.setupTitle': '2. Verbinden Sie die Website und wählen Sie eine Liefermethode',
   'analytics.guide.prerequisites':
-    'Verwenden Sie eine GA4-Eigenschaft mit einem Webdatenstrom und einem funktionierenden Google-Tag auf der Zielwebsite. Sie benötigen Zugriff auf die Website oder ihren GTM-Container und GA4-Editorzugriff, um benutzerdefinierte Definitionen zu konfigurieren. Visual DXP installiert kein Tag oder erstellt keine GA4-Eigenschaft.',
+    'Verwenden Sie eine GA4-Eigenschaft mit einem Webdatenstrom und einem funktionierenden Google-Tag auf der Zielwebsite. Sie benötigen Zugriff auf die Website oder ihren GTM-Container und GA4-Editorzugriff, um benutzerdefinierte Definitionen zu konfigurieren. LayerZ installiert kein Tag oder erstellt keine GA4-Eigenschaft.',
   'analytics.guide.configure':
     'Wählen Sie Google Analytics oben, legen Sie Workflow ID und Reporting-Version fest und wählen Sie Google Tag oder Google Tag Manager. Verwenden Sie eine Route für diese Ereignisse, um doppelte Sammlung zu vermeiden. Kein Tracking deaktiviert die gemeinsame Integration.',
   'analytics.guide.milestones':
@@ -29,7 +29,7 @@ export const germanMessages = {
   'analytics.guide.deploy':
     'Exportieren Sie den Workflow und laden Sie das Skript auf die konfigurierte Ziel-Website. Das Skript muss mit dem Ziel URL übereinstimmen. Testen Sie einen echten Trigger auf dieser Seite; die Editor-Vorschau simuliert nur Analysen.',
   'analytics.guide.tagSetup':
-    'Wählen Sie Google-Tag, wenn die Seite window.gtag. Visual DXP aufruft, das bestehende Ereignis API aufruft. Lassen Sie die optionale Messung ID leer, um bestehende Ziele zu verwenden, oder geben Sie den beabsichtigten G-Strom ID ein, um send_to festzulegen. Dieses Feld leitet Ereignisse weiter; es installiert oder initialisiert Google Analytics nicht. Laden Sie das vorhandene Tag, bevor der Workflow ausgelöst werden kann.',
+    'Wählen Sie Google-Tag, wenn die Seite window.gtag. LayerZ aufruft, das bestehende Ereignis API aufruft. Lassen Sie die optionale Messung ID leer, um bestehende Ziele zu verwenden, oder geben Sie den beabsichtigten G-Strom ID ein, um send_to festzulegen. Dieses Feld leitet Ereignisse weiter; es installiert oder initialisiert Google Analytics nicht. Laden Sie das vorhandene Tag, bevor der Workflow ausgelöst werden kann.',
   'analytics.guide.gtmVariables':
     'Erstellen Sie in GTM Datenschichtvariablen für die Parameter, die Sie weiterleiten möchten, unter Verwendung deren genauer Namen, z. B. benennen Sie eine Variable DLV - workflow_id und setzen Sie den Namen der Datenschichtvariablen auf workflow_id.',
   'analytics.guide.gtmTrigger':
@@ -39,7 +39,7 @@ export const germanMessages = {
   'analytics.guide.gtmOptional':
     'Nur die Parameter abbilden, die zu diesem Ereignis gehören. Für reine Experimentalfelder auf dxp_workflow_step verwenden Sie einen separaten Tag/Trigger, der auf step_type = experiment beschränkt ist, und schließen diese Schritte vom allgemeinen Step-Tag aus. Dadurch werden doppelte Ereignisse und veraltete optionale Werte vermieden, die in der Datenschicht beibehalten werden.',
   'analytics.guide.gtmPublish':
-    'Verwenden Sie GTM Preview / Tag Assistant, um das Ereignis und das Abfeuern von Tags zu überprüfen, dann die Containeränderungen einzureichen und zu veröffentlichen. Konfigurieren Sie das GA4-Ziel in GTM; Visual DXPs optionale Messung ID wird nur von der Google-Tag-Lieferung verwendet.',
+    'Verwenden Sie GTM Preview / Tag Assistant, um das Ereignis und das Abfeuern von Tags zu überprüfen, dann die Containeränderungen einzureichen und zu veröffentlichen. Konfigurieren Sie das GA4-Ziel in GTM; LayerZs optionale Messung ID wird nur von der Google-Tag-Lieferung verwendet.',
   'analytics.guide.gtmExample':
     'Beispiel für den exakten Ereignisnamen für einen benutzerdefinierten Ereignis-Trigger: Erstellen Sie passende Trigger für die anderen Lebenszyklus- und Meilenstein-Ereignisse.',
   'analytics.guide.eventsTitle': '3. Kennen Sie die Ereignisse und ihre Parameter',
@@ -61,14 +61,14 @@ export const germanMessages = {
   'analytics.guide.preview':
     'Führen Sie die Editorvorschau aus und überprüfen Sie die simulierten Ereignisnamen und -parameter im Ausführungsprotokoll. Vorschau sendet keine Live-Analyseereignisse.',
   'analytics.guide.liveTest':
-    'Testen Sie das exportierte Skript auf der Zielwebsite mit dem GTM Preview / Tag Assistant oder GA4 Debug-Modus, der über Ihr vorhandenes Tag aktiviert ist. Visual DXP aktiviert debug_mode nicht automatisch. Öffnen Sie GA4 Admin → DebugView und wählen Sie Ihr Testgerät aus.',
+    'Testen Sie das exportierte Skript auf der Zielwebsite mit dem GTM Preview / Tag Assistant oder GA4 Debug-Modus, der über Ihr vorhandenes Tag aktiviert ist. LayerZ aktiviert debug_mode nicht automatisch. Öffnen Sie GA4 Admin → DebugView und wählen Sie Ihr Testgerät aus.',
   'analytics.guide.inspect':
-    'Zünden Sie den Auslöser, folgen Sie dem beabsichtigten Pfad und prüfen Sie die Ereignisreihenfolge, den Workflow ID, die Schritt-IDs und die zugewiesene Variante. Überprüfen Sie die benutzerdefinierten Meilensteine separat. "Queued" in einem Visual DXP-Protokoll bedeutet, dass der Browser API das Ereignis akzeptiert hat, nicht dass GA4 es erhalten hat.',
+    'Zünden Sie den Auslöser, folgen Sie dem beabsichtigten Pfad und prüfen Sie die Ereignisreihenfolge, den Workflow ID, die Schritt-IDs und die zugewiesene Variante. Überprüfen Sie die benutzerdefinierten Meilensteine separat. "Queued" in einem LayerZ-Protokoll bedeutet, dass der Browser API das Ereignis akzeptiert hat, nicht dass GA4 es erhalten hat.',
   'analytics.guide.troubleshoot':
     'Wenn Ereignisse fehlen, überprüfen Sie das Ziel URL, die ausgewählte Bereitstellungsmethode, die Verfügbarkeit von Tags, das Ziel ID, veröffentlichte GTM-Trigger und Parameterzuordnungen. Einwilligungseinstellungen, Blocker und Netzwerkfehler können die Erfassung verhindern. Fehlende Analysen stoppen niemals Workflow-Aktionen; Deaktivieren Sie nicht die Zustimmungskontrollen der Website zum Testen.',
   'analytics.guide.dimensionsTitle': '5. Parameter in GA4-Berichten verfügbar machen',
   'analytics.guide.dimensionsSetup':
-    'In GA4 Admin → Benutzerdefinierte Definitionen → Erstellen Sie benutzerdefinierte Dimension, geben Sie der Dimension einen lesbaren Namen, wählen Sie Ereignisumfang und geben Sie den genauen Ereignisparameternamen ein. Beginnen Sie mit den Feldern, die für Ihren Bericht benötigt werden; Erstellen einer Dimension führt nicht dazu, dass Visual DXP neue Daten sendet.',
+    'In GA4 Admin → Benutzerdefinierte Definitionen → Erstellen Sie benutzerdefinierte Dimension, geben Sie der Dimension einen lesbaren Namen, wählen Sie Ereignisumfang und geben Sie den genauen Ereignisparameternamen ein. Beginnen Sie mit den Feldern, die für Ihren Bericht benötigt werden; Erstellen einer Dimension führt nicht dazu, dass LayerZ neue Daten sendet.',
   'analytics.guide.workflowDimensions':
     'Filtern Sie die Ergebnisse zu einem Workflow und einer Revision des Berichts.',
   'analytics.guide.stepDimensions':
@@ -89,10 +89,10 @@ export const germanMessages = {
   'analytics.guide.experiments':
     'Ein Experiment-Schritt sendet experiment_id und variant_id automatisch. Erstellen Sie Vergleichssegmente von seinem Zuweisungsereignis, vergleichen Sie dann nachgelagerte Meilensteine für A und B. Benutzerdefinierte Meilenstein-Ereignisse erben variant_id nicht; gehen Sie nicht davon aus, dass eine einfache Variantenaufteilung für diese Ereignisse funktioniert. Halten Sie das Experiment ID während eines Tests stabil; Ändern startet neue Browserzuweisungen.',
   'analytics.guide.scope':
-    'Visual DXP führt das Experiment aus und GA4 meldet die Beobachtungen. Dadurch wird kein natives GA-Experiment erstellt oder automatisch die statistische Signifikanz ermittelt. Googles Experiment-Integrationshandbuch behandelt „In-House- und benutzerdefinierte Experimente. Ein Meilenstein sollte ein echtes Ergebnis bestätigen; Workflow-Abschluss allein ist keine Konvertierung.',
+    'LayerZ führt das Experiment aus und GA4 meldet die Beobachtungen. Dadurch wird kein natives GA-Experiment erstellt oder automatisch die statistische Signifikanz ermittelt. Googles Experiment-Integrationshandbuch behandelt „In-House- und benutzerdefinierte Experimente. Ein Meilenstein sollte ein echtes Ergebnis bestätigen; Workflow-Abschluss allein ist keine Konvertierung.',
   'analytics.guide.privacyTitle': '7. Daten und Privatsphäre',
   'analytics.guide.privacy':
-    'Visual DXP sendet eingebaute Metadaten und benutzerdefinierte Werte, die explizit in Payload abgebildet sind. Niemals persönliche Informationen oder Geheimnisse abbilden. Es verwendet die Analyse- und Zustimmungskonfiguration der Website wieder. Verwenden Sie deskriptive Berichts-IDs und Meilensteinnamen, ohne persönliche Informationen.',
+    'LayerZ sendet eingebaute Metadaten und benutzerdefinierte Werte, die explizit in Payload abgebildet sind. Niemals persönliche Informationen oder Geheimnisse abbilden. Es verwendet die Analyse- und Zustimmungskonfiguration der Website wieder. Verwenden Sie deskriptive Berichts-IDs und Meilensteinnamen, ohne persönliche Informationen.',
   'analytics.guide.tagLink': 'Google Guide: GA4-Ereignisse senden',
   'analytics.guide.gtmLink': 'Google Guide: Konfigurieren von GA4 Event Tags',
   'analytics.guide.dimensionsLink': 'Google Guide: Event-scoped benutzerdefinierte Dimensionen',
@@ -111,7 +111,7 @@ export const germanMessages = {
   'analytics.invalidEventName':
     'Verwenden Sie einen Ereignisnamen von 1 bis 40 Buchstaben, Zahlen oder Unterstrichen, beginnend mit einem Buchstaben.',
   'analytics.reservedEventName':
-    'Wählen Sie einen benutzerdefinierten Ereignisnamen, der nicht von Google Analytics oder Visual DXP reserviert ist.',
+    'Wählen Sie einen benutzerdefinierten Ereignisnamen, der nicht von Google Analytics oder LayerZ reserviert ist.',
   'analytics.invalidIdentity': 'Workflow ID und Berichtsversion müssen 1–100 Zeichen enthalten.',
   'analytics.outputHint':
     'Fahren Sie mit dem nächsten Schritt fort, auch wenn Analytics nicht verfügbar ist.',
@@ -161,7 +161,7 @@ export const germanMessages = {
   'experiment.measurementIdHint':
     'Wenn die Website mehrere Ziele hat, geben Sie eine ID ein, um einen bestimmten GA4-Stream anzuvisieren.',
   'experiment.privacyHint':
-    'Verwendet nur die gewählte Liefermethode. Visual DXP installiert kein anderes Tag oder ändert die Zustimmung der Website. Queued Events werden nicht bestätigt; blockierte oder fehlende Analysen werden den Workflow nicht stoppen. Editor-Vorschau simuliert Ereignisse im Ausführungsprotokoll.',
+    'Verwendet nur die gewählte Liefermethode. LayerZ installiert kein anderes Tag oder ändert die Zustimmung der Website. Queued Events werden nicht bestätigt; blockierte oder fehlende Analysen werden den Workflow nicht stoppen. Editor-Vorschau simuliert Ereignisse im Ausführungsprotokoll.',
   'experiment.invalidPlatform': 'Wählen Sie eine unterstützte Analyseplattform.',
   'experiment.requiredId': 'Geben Sie ein Experiment ID für Analytik ein.',
   'experiment.requiredSelector': 'Wählen Sie ein CTA-Element für Analytics.',
@@ -349,7 +349,7 @@ export const germanMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     'Der AI-Chat ist bereit für die Einrichtung. Bitten Sie Ihren Workspace-Administrator, den Assistentendienst zu verbinden, um ihn zu aktivieren.',
   'canvasChat.you': 'Sie',
-  'canvasChat.visualDxpAi': 'Visual DXP KI',
+  'canvasChat.visualDxpAi': 'LayerZ KI',
   'canvasChat.workingOnYourWorkflow': 'Arbeiten an Ihrem Workflow...',
   'canvasChat.reasoningSummary': 'Zusammenfassung der Gründe',
   'canvasChat.messageTheWorkflowAssistant': 'Nachricht an den Workflow-Assistenten',
@@ -797,7 +797,7 @@ export const germanMessages = {
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
     `Angewandte "${name}". Verwenden Sie „Rückgängig“, um Ihren vorherigen Workflow wiederherzustellen.`,
   'builder.chooseAValidVisualDxpWorkflowJsonFile':
-    'Wählen Sie eine gültige Visual DXP-Workflow-JSON-Datei.',
+    'Wählen Sie eine gültige LayerZ-Workflow-JSON-Datei.',
   'builder.workflowImported': 'Importierter Workflow',
   'builder.couldNotImportThisFile': 'Diese Datei konnte nicht importiert werden',
   'builder.targetWebsiteUpdated': 'Ziel-Website aktualisiert',

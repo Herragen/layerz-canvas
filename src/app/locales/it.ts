@@ -13,15 +13,15 @@ export const italianMessages = {
     "Impostare un'integrazione di analisi per capire come i visitatori procedono attraverso i flussi di lavoro, confrontare gli esperimenti e tracciare le milestones. Selezionare Google Analytics sopra per configurare l'integrazione e visualizzare la guida di configurazione.",
   'analytics.guide.title': 'Guida',
   'analytics.guide.intro':
-    'Collegare Visual DXP a Google Analytics 4 (GA4), quindi trasformare gli eventi del flusso di lavoro in report utili.',
+    'Collegare LayerZ a Google Analytics 4 (GA4), quindi trasformare gli eventi del flusso di lavoro in report utili.',
   'analytics.guide.conceptsTitle': '1. Capire che cosa viene misurato',
   'analytics.guide.concepts':
-    'Visual DXP gestisce il flusso di lavoro ed emette eventi. Il tag Google del sito o Google Tag Manager (GTM) li consegna a GA4. Un evento registra qualcosa che è accaduto; i parametri lo descrivono. Una dimensione personalizzata rende disponibile un parametro di testo nelle relazioni.',
+    'LayerZ gestisce il flusso di lavoro ed emette eventi. Il tag Google del sito o Google Tag Manager (GTM) li consegna a GA4. Un evento registra qualcosa che è accaduto; i parametri lo descrivono. Una dimensione personalizzata rende disponibile un parametro di testo nelle relazioni.',
   'analytics.guide.identifiers':
     'La misura G- ID identifica un GA4 web stream. Flusso di lavoro ID identifica il tuo viaggio; la versione di report distingue le revisioni. Sperimentazione ID identifica un A/B assegnazione ed è separato dalla misura ID. Impostare ID stabili prima di pubblicare. Se non impostato, flusso di lavoro ID utilizza il nome del flusso di lavoro, la versione di report utilizza 1, e Experiment ID utilizza il nodo ID.',
   'analytics.guide.setupTitle': '2. Collegare il sito e scegliere un metodo di consegna',
   'analytics.guide.prerequisites':
-    "Utilizzare un GA4 proprietà con un flusso di dati web e un tag Google funzionante sul sito web di destinazione. È necessario accedere al sito web o al suo GTM contenitore, e GA4 Accesso dell'editore per configurare le definizioni personalizzate. Visual DXP non installa un tag o crea un GA4 proprietà.",
+    "Utilizzare un GA4 proprietà con un flusso di dati web e un tag Google funzionante sul sito web di destinazione. È necessario accedere al sito web o al suo GTM contenitore, e GA4 Accesso dell'editore per configurare le definizioni personalizzate. LayerZ non installa un tag o crea un GA4 proprietà.",
   'analytics.guide.configure':
     'Selezionare Google Analytics sopra, impostare Workflow ID e Reporting versione, e scegliere Google tag o Google Tag Manager. Utilizzare un percorso per questi eventi per evitare la raccolta duplicata.',
   'analytics.guide.milestones':
@@ -29,7 +29,7 @@ export const italianMessages = {
   'analytics.guide.deploy':
     "Esportare il flusso di lavoro e caricare il suo script sul sito web di destinazione configurato. Lo script deve corrispondere al suo obiettivo URL. Testare un vero trigger su quella pagina; l'anteprima dell'editor simula solo l'analisi.",
   'analytics.guide.tagSetup':
-    "Scegliere Google tag quando la pagina espone window.gtag. Visual DXP chiama l'evento esistente API. Lasciare la misura opzionale ID vuoto per utilizzare le destinazioni esistenti, o inserire il G- stream previsto ID per impostare send_to. Questo campo percorsi eventi; non installa o inizializza Google Analytics. Caricare il tag esistente prima che il flusso di lavoro possa sparare.",
+    "Scegliere Google tag quando la pagina espone window.gtag. LayerZ chiama l'evento esistente API. Lasciare la misura opzionale ID vuoto per utilizzare le destinazioni esistenti, o inserire il G- stream previsto ID per impostare send_to. Questo campo percorsi eventi; non installa o inizializza Google Analytics. Caricare il tag esistente prima che il flusso di lavoro possa sparare.",
   'analytics.guide.gtmVariables':
     'In GTM, creare variabili di livello dati per i parametri che invieremo, utilizzando i loro nomi esatti qui sotto. Ad esempio, nominare una variabile DLV - workflow_id e impostare il suo nome variabile di livello di dati a workflow_id.',
   'analytics.guide.gtmTrigger':
@@ -39,7 +39,7 @@ export const italianMessages = {
   'analytics.guide.gtmOptional':
     'Per i campi di prova solo su dxp_workflow_step, utilizzare un tag/trigger separato limitato a step_type = experiment ed escludere questi passaggi dal tag passo generale, evitando così eventi duplicati e valori opzionali stanti conservati nello strato di dati.',
   'analytics.guide.gtmPublish':
-    "Utilizzare GTM Preview / Tag Assistant per verificare l'evento e il tag di registrazione, quindi inviare e pubblicare le modifiche del contenitore. Configurare la destinazione GA4 in GTM; Visual DXP di misura opzionale ID è utilizzato solo dalla consegna del tag di Google.",
+    "Utilizzare GTM Preview / Tag Assistant per verificare l'evento e il tag di registrazione, quindi inviare e pubblicare le modifiche del contenitore. Configurare la destinazione GA4 in GTM; LayerZ di misura opzionale ID è utilizzato solo dalla consegna del tag di Google.",
   'analytics.guide.gtmExample':
     "Esempio esatto nome dell'evento per un trigger personalizzato dell'evento. Creare trigger di corrispondenza per gli altri eventi del ciclo di vita e pietre miliari.",
   'analytics.guide.eventsTitle': '3. Conoscere gli eventi e i loro parametri',
@@ -62,14 +62,14 @@ export const italianMessages = {
   'analytics.guide.preview':
     "Eseguire l'anteprima dell'editor e controllare i nomi e i parametri degli eventi simulati nel suo registro di esecuzione.",
   'analytics.guide.liveTest':
-    'Testare lo script esportato sul sito web di destinazione con la modalità GTM Preview / Tag Assistant o GA4 debug abilitato tramite il tag esistente. Visual DXP non abilita automaticamente debug_mode. Aprire GA4 Admin → DebugView e selezionare il dispositivo di prova.',
+    'Testare lo script esportato sul sito web di destinazione con la modalità GTM Preview / Tag Assistant o GA4 debug abilitato tramite il tag esistente. LayerZ non abilita automaticamente debug_mode. Aprire GA4 Admin → DebugView e selezionare il dispositivo di prova.',
   'analytics.guide.inspect':
-    "Accendere il trigger, seguire il percorso previsto, e ispezionare l'ordine evento, workflow ID, step ID e la variante assegnata. Verificare le pietre miliari personalizzate separatamente. “Queued” in un registro Visual DXP significa che il browser API ha accettato l'evento, non che GA4 l'ha ricevuto.",
+    "Accendere il trigger, seguire il percorso previsto, e ispezionare l'ordine evento, workflow ID, step ID e la variante assegnata. Verificare le pietre miliari personalizzate separatamente. “Queued” in un registro LayerZ significa che il browser API ha accettato l'evento, non che GA4 l'ha ricevuto.",
   'analytics.guide.troubleshoot':
     'Se mancano gli eventi, controlla il target URL, il metodo di consegna selezionato, la disponibilità dei tag, la destinazione ID, i trigger GTM pubblicati e le mappature dei parametri. Le impostazioni del consenso, i bloccanti e i guasti della rete possono impedire la raccolta.',
   'analytics.guide.dimensionsTitle': '5. Rendere i parametri disponibili nei rapporti GA4',
   'analytics.guide.dimensionsSetup':
-    "In GA4 Admin → Definizioni personalizzate → Creare dimensione personalizzata, dare alla dimensione un nome leggibile, scegliere Campo eventi, e inserire il nome esatto dei parametri dell'evento. Inizia con i campi necessari per il rapporto; la creazione di una dimensione non fa Visual DXP inviare nuovi dati.",
+    "In GA4 Admin → Definizioni personalizzate → Creare dimensione personalizzata, dare alla dimensione un nome leggibile, scegliere Campo eventi, e inserire il nome esatto dei parametri dell'evento. Inizia con i campi necessari per il rapporto; la creazione di una dimensione non fa LayerZ inviare nuovi dati.",
   'analytics.guide.workflowDimensions':
     'Filtra i risultati a un flusso di lavoro e una revisione di reportistica.',
   'analytics.guide.stepDimensions':
@@ -90,10 +90,10 @@ export const italianMessages = {
   'analytics.guide.experiments':
     'Un passo di esperimento invia experiment_id e variant_id Costruire segmenti di confronto dal suo evento di assegnazione, quindi confrontare le pietre miliari a valle per A e B. variant_id; non assumere una semplice ripartizione variante su quegli eventi funzionerà. ID stabile durante un test; cambiandolo inizia nuove assegnazioni del browser.',
   'analytics.guide.scope':
-    "Visual DXP esegue l'esperimento e GA4 segnala le osservazioni. Questo non crea un esperimento GA nativo o determina automaticamente il significato statistico. La guida di integrazione di Google copre “In-house e esperimenti personalizzati”. Una pietra miliare dovrebbe confermare un risultato reale; il completamento del flusso di lavoro da solo non è una conversione.",
+    "LayerZ esegue l'esperimento e GA4 segnala le osservazioni. Questo non crea un esperimento GA nativo o determina automaticamente il significato statistico. La guida di integrazione di Google copre “In-house e esperimenti personalizzati”. Una pietra miliare dovrebbe confermare un risultato reale; il completamento del flusso di lavoro da solo non è una conversione.",
   'analytics.guide.privacyTitle': '7. Dati e privacy',
   'analytics.guide.privacy':
-    'Visual DXP invia metadati incorporati e valori personalizzati mappati esplicitamente in Payload. Non mappare mai informazioni personali o segreti. Riutilizza la configurazione di analisi e consenso del sito. Utilizzare i nomi di report descrittivi e pietre miliari, senza informazioni personali.',
+    'LayerZ invia metadati incorporati e valori personalizzati mappati esplicitamente in Payload. Non mappare mai informazioni personali o segreti. Riutilizza la configurazione di analisi e consenso del sito. Utilizzare i nomi di report descrittivi e pietre miliari, senza informazioni personali.',
   'analytics.guide.tagLink': 'Guida di Google: inviare eventi GA4',
   'analytics.guide.gtmLink': 'Guida di Google: configurare tag eventi GA4',
   'analytics.guide.dimensionsLink': 'Guida di Google: dimensioni personalizzate per eventi',
@@ -112,7 +112,7 @@ export const italianMessages = {
   'analytics.invalidEventName':
     'Utilizzare un nome di evento di 1–40 lettere, numeri, o underscores, a partire da una lettera.',
   'analytics.reservedEventName':
-    'Scegli un nome di evento personalizzato che non è riservato da Google Analytics o Visual DXP.',
+    'Scegli un nome di evento personalizzato che non è riservato da Google Analytics o LayerZ.',
   'analytics.invalidIdentity':
     'Il flusso di lavoro ID e la versione di reporting devono contenere 1–100 caratteri.',
   'analytics.outputHint': "Continua al passo successivo, anche se l'analisi non è disponibile.",
@@ -162,7 +162,7 @@ export const italianMessages = {
   'experiment.measurementIdHint':
     'Quando il sito ha più destinazioni, immettere un ID per indirizzare un particolare flusso GA4.',
   'experiment.privacyHint':
-    "Visual DXP non installa un altro tag o modifica il consenso del sito web. Gli eventi queued non sono confermati la consegna; l'analisi bloccata o mancante non fermerà il flusso di lavoro.",
+    "LayerZ non installa un altro tag o modifica il consenso del sito web. Gli eventi queued non sono confermati la consegna; l'analisi bloccata o mancante non fermerà il flusso di lavoro.",
   'experiment.invalidPlatform': 'Scegli una piattaforma di analisi supportata.',
   'experiment.requiredId': "Inserisci un Experiment ID per l'analisi.",
   'experiment.requiredSelector': "Scegli un elemento CTA per l'analisi.",
@@ -350,7 +350,7 @@ export const italianMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     "La chat AI è pronta per la configurazione. Chiedi all'amministratore dello spazio di lavoro di collegare il servizio di assistente per abilitarlo.",
   'canvasChat.you': 'Tu sei',
-  'canvasChat.visualDxpAi': 'IA di Visual DXP',
+  'canvasChat.visualDxpAi': 'IA di LayerZ',
   'canvasChat.workingOnYourWorkflow': 'Lavorare sul flusso di lavoro...',
   'canvasChat.reasoningSummary': 'Riepilogo ragionamento',
   'canvasChat.messageTheWorkflowAssistant': "Messaggio l'assistente del flusso di lavoro",
@@ -794,7 +794,7 @@ export const italianMessages = {
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
     `Applicato “${name}”. Usare «Annulla» per ripristinare il flusso di lavoro precedente.`,
   'builder.chooseAValidVisualDxpWorkflowJsonFile':
-    'Scegli una valida Visual DXP flusso di lavoro JSON file.',
+    'Scegli una valida LayerZ flusso di lavoro JSON file.',
   'builder.workflowImported': 'Flusso di lavoro importato',
   'builder.couldNotImportThisFile': 'Non potrebbe importare questo file',
   'builder.targetWebsiteUpdated': 'Sito web di destinazione aggiornato',

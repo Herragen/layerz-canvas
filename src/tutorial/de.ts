@@ -20,7 +20,7 @@ export const tutorialGerman = {
   'tutorial.name.body':
     'Geben Sie Ihrem Workflow einen Namen mit dem Feld Workflowname, z. B. „Mein erster Workflow. Jeder nicht leere Name, der sich vom Standard unterscheidet, funktioniert.',
   'tutorial.intro.about':
-    'Eine Digital Experience Platform (DXP) hilft Teams, Erlebnisse über digitale Kanäle hinweg zu erstellen, zu verwalten und zu personalisieren. Visual DXP konzentriert sich auf Website-Erfahrungen: Sie verbinden Trigger und Aktionen in einem visuellen Workflow, um zu entscheiden, was Besucher sehen und wann.',
+    'Eine Digital Experience Platform (DXP) hilft Teams, Erlebnisse über digitale Kanäle hinweg zu erstellen, zu verwalten und zu personalisieren. LayerZ konzentriert sich auf Website-Erfahrungen: Sie verbinden Trigger und Aktionen in einem visuellen Workflow, um zu entscheiden, was Besucher sehen und wann.',
   'tutorial.intro.exercise':
     'Sie erstellen einen Workflow, der nach kurzer Verzögerung ein einladendes Popover zeigt, testen es auf der Demo-Website und entdecken Tools, mit denen Sie mehr erstellen können.',
   'tutorial.website.title': 'Wählen Sie die Demo-Website',

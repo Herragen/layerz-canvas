@@ -14,15 +14,15 @@ export const englishMessages = {
     'Set up an analytics integration to understand how visitors progress through your workflows, compare experiments, and track milestones. Select Google Analytics above to configure the integration and view the setup guide.',
   'analytics.guide.title': 'Guide',
   'analytics.guide.intro':
-    'Connect Visual DXP to Google Analytics 4 (GA4), then turn workflow events into useful reports.',
+    'Connect LayerZ to Google Analytics 4 (GA4), then turn workflow events into useful reports.',
   'analytics.guide.conceptsTitle': '1. Understand what is being measured',
   'analytics.guide.concepts':
-    'Visual DXP runs your workflow and emits events. The website’s Google tag or Google Tag Manager (GTM) delivers them to GA4. An event records something that happened; parameters describe it. A custom dimension makes a text parameter available in reports. Sending an event and configuring a report are separate steps.',
+    'LayerZ runs your workflow and emits events. The website’s Google tag or Google Tag Manager (GTM) delivers them to GA4. An event records something that happened; parameters describe it. A custom dimension makes a text parameter available in reports. Sending an event and configuring a report are separate steps.',
   'analytics.guide.identifiers':
     'The G- measurement ID identifies a GA4 web stream. Workflow ID identifies your journey; reporting version distinguishes revisions. Experiment ID identifies an A/B assignment and is separate from the measurement ID. Set stable IDs before publishing. If unset, workflow ID uses the workflow name, reporting version uses 1, and Experiment ID uses the node ID.',
   'analytics.guide.setupTitle': '2. Connect the website and choose one delivery method',
   'analytics.guide.prerequisites':
-    'Use a GA4 property with a web data stream and a working Google tag on the target website. You need access to the website or its GTM container, and GA4 Editor access to configure custom definitions. Visual DXP does not install a tag or create a GA4 property.',
+    'Use a GA4 property with a web data stream and a working Google tag on the target website. You need access to the website or its GTM container, and GA4 Editor access to configure custom definitions. LayerZ does not install a tag or create a GA4 property.',
   'analytics.guide.configure':
     'Select Google Analytics above, set Workflow ID and Reporting version, and choose Google tag or Google Tag Manager. Use one route for these events to avoid duplicate collection. No tracking disables the shared integration.',
   'analytics.guide.milestones':
@@ -30,7 +30,7 @@ export const englishMessages = {
   'analytics.guide.deploy':
     'Export the workflow and load its script on the configured target website. The script must match its target URL. Test a real trigger on that page; the editor preview only simulates analytics.',
   'analytics.guide.tagSetup':
-    'Choose Google tag when the page exposes window.gtag. Visual DXP calls the existing event API. Leave the optional measurement ID empty to use existing destinations, or enter the intended G- stream ID to set send_to. This field routes events; it does not install or initialize Google Analytics. Load the existing tag before the workflow can fire.',
+    'Choose Google tag when the page exposes window.gtag. LayerZ calls the existing event API. Leave the optional measurement ID empty to use existing destinations, or enter the intended G- stream ID to set send_to. This field routes events; it does not install or initialize Google Analytics. Load the existing tag before the workflow can fire.',
   'analytics.guide.gtmVariables':
     'In GTM, create Data Layer Variables for the parameters you will forward, using their exact names below. For example, name a variable DLV - workflow_id and set its Data Layer Variable Name to workflow_id.',
   'analytics.guide.gtmTrigger':
@@ -40,7 +40,7 @@ export const englishMessages = {
   'analytics.guide.gtmOptional':
     'Only map parameters that belong to that event. For experiment-only fields on dxp_workflow_step, use a separate tag/trigger restricted to step_type = experiment and exclude those steps from the general step tag. This avoids duplicate events and stale optional values retained in the data layer.',
   'analytics.guide.gtmPublish':
-    'Use GTM Preview / Tag Assistant to verify the event and tag firing, then submit and publish the container changes. Configure the GA4 destination in GTM; Visual DXP’s optional measurement ID is only used by Google tag delivery.',
+    'Use GTM Preview / Tag Assistant to verify the event and tag firing, then submit and publish the container changes. Configure the GA4 destination in GTM; LayerZ’s optional measurement ID is only used by Google tag delivery.',
   'analytics.guide.gtmExample':
     'Example exact event name for a Custom Event trigger. Create matching triggers for the other lifecycle and milestone events.',
   'analytics.guide.eventsTitle': '3. Know the events and their parameters',
@@ -62,14 +62,14 @@ export const englishMessages = {
   'analytics.guide.preview':
     'Run the editor preview and check the simulated event names and parameters in its execution log. Preview sends no live analytics events.',
   'analytics.guide.liveTest':
-    'Test the exported script on the target website with GTM Preview / Tag Assistant or GA4 debug mode enabled through your existing tag. Visual DXP does not enable debug_mode automatically. Open GA4 Admin → DebugView and select your test device.',
+    'Test the exported script on the target website with GTM Preview / Tag Assistant or GA4 debug mode enabled through your existing tag. LayerZ does not enable debug_mode automatically. Open GA4 Admin → DebugView and select your test device.',
   'analytics.guide.inspect':
-    'Fire the trigger, follow the intended path, and inspect the event order, workflow ID, step IDs and assigned variant. Verify custom milestones separately. “Queued” in a Visual DXP log means the browser API accepted the event, not that GA4 received it.',
+    'Fire the trigger, follow the intended path, and inspect the event order, workflow ID, step IDs and assigned variant. Verify custom milestones separately. “Queued” in a LayerZ log means the browser API accepted the event, not that GA4 received it.',
   'analytics.guide.troubleshoot':
     'If events are missing, check the target URL, selected delivery method, tag availability, destination ID, published GTM triggers and parameter mappings. Consent settings, blockers and network failures can prevent collection. Missing analytics never stops workflow actions; do not disable the website’s consent controls to test.',
   'analytics.guide.dimensionsTitle': '5. Make parameters available in GA4 reports',
   'analytics.guide.dimensionsSetup':
-    'In GA4 Admin → Custom definitions → Create custom dimension, give the dimension a readable name, choose Event scope, and enter the exact event parameter name. Start with the fields needed for your report; creating a dimension does not make Visual DXP send new data.',
+    'In GA4 Admin → Custom definitions → Create custom dimension, give the dimension a readable name, choose Event scope, and enter the exact event parameter name. Start with the fields needed for your report; creating a dimension does not make LayerZ send new data.',
   'analytics.guide.workflowDimensions':
     'Filter results to one workflow and one reporting revision.',
   'analytics.guide.stepDimensions':
@@ -90,10 +90,10 @@ export const englishMessages = {
   'analytics.guide.experiments':
     'An Experiment step sends experiment_id and variant_id automatically. Build comparison segments from its assignment event, then compare downstream milestones for A and B. Custom milestone events do not inherit variant_id; do not assume a simple variant breakdown on those events will work. Keep the Experiment ID stable during a test; changing it starts fresh browser assignments.',
   'analytics.guide.scope':
-    'Visual DXP executes the experiment and GA4 reports the observations. This does not create a native GA experiment or automatically determine statistical significance. Google’s experiment integration guide covers “In-house and custom experiments”. A milestone should confirm a real outcome; workflow completion alone is not a conversion.',
+    'LayerZ executes the experiment and GA4 reports the observations. This does not create a native GA experiment or automatically determine statistical significance. Google’s experiment integration guide covers “In-house and custom experiments”. A milestone should confirm a real outcome; workflow completion alone is not a conversion.',
   'analytics.guide.privacyTitle': '7. Data and privacy',
   'analytics.guide.privacy':
-    'Visual DXP sends built-in metadata and custom values explicitly mapped in Payload. Never map personal information or secrets. It reuses the website’s analytics and consent configuration. Use descriptive reporting IDs and milestone names, without personal information.',
+    'LayerZ sends built-in metadata and custom values explicitly mapped in Payload. Never map personal information or secrets. It reuses the website’s analytics and consent configuration. Use descriptive reporting IDs and milestone names, without personal information.',
   'analytics.guide.tagLink': 'Google guide: send GA4 events',
   'analytics.guide.gtmLink': 'Google guide: configure GA4 event tags',
   'analytics.guide.dimensionsLink': 'Google guide: event-scoped custom dimensions',
@@ -112,7 +112,7 @@ export const englishMessages = {
   'analytics.invalidEventName':
     'Use an event name of 1–40 letters, numbers, or underscores, starting with a letter.',
   'analytics.reservedEventName':
-    'Choose a custom event name that is not reserved by Google Analytics or Visual DXP.',
+    'Choose a custom event name that is not reserved by Google Analytics or LayerZ.',
   'analytics.invalidIdentity': 'Workflow ID and reporting version must contain 1–100 characters.',
   'analytics.outputHint': 'Continues to the next step, even if analytics is unavailable.',
   'analytics.milestoneHint':
@@ -158,7 +158,7 @@ export const englishMessages = {
   'experiment.measurementIdHint':
     'When the website has multiple destinations, enter an ID to target a particular GA4 stream.',
   'experiment.privacyHint':
-    'Uses only the selected delivery method. Visual DXP does not install another tag or change website consent. Queued events are not confirmed delivery; blocked or missing analytics will not stop the workflow. Editor previews simulate events in the execution log.',
+    'Uses only the selected delivery method. LayerZ does not install another tag or change website consent. Queued events are not confirmed delivery; blocked or missing analytics will not stop the workflow. Editor previews simulate events in the execution log.',
   'experiment.invalidPlatform': 'Choose a supported analytics platform.',
   'experiment.requiredId': 'Enter an Experiment ID for analytics.',
   'experiment.requiredSelector': 'Choose a CTA element for analytics.',
@@ -337,7 +337,7 @@ export const englishMessages = {
   'canvasChat.aiChatIsReadyForSetupAskYourWorkspaceAdministratorToConnect':
     'AI chat is ready for setup. Ask your workspace administrator to connect the assistant service to enable it.',
   'canvasChat.you': 'You',
-  'canvasChat.visualDxpAi': 'Visual DXP AI',
+  'canvasChat.visualDxpAi': 'LayerZ AI',
   'canvasChat.workingOnYourWorkflow': 'Working on your workflow…',
   'canvasChat.reasoningSummary': 'Reasoning summary',
   'canvasChat.messageTheWorkflowAssistant': 'Message the workflow assistant',
@@ -770,7 +770,7 @@ export const englishMessages = {
     `Could not apply “${name}”. ${value}`,
   'builder.appliedNameUseUndoToRestoreYourPreviousWorkflow': ({ name }: { name: string }) =>
     `Applied “${name}”. Use Undo to restore your previous workflow.`,
-  'builder.chooseAValidVisualDxpWorkflowJsonFile': 'Choose a valid Visual DXP workflow JSON file.',
+  'builder.chooseAValidVisualDxpWorkflowJsonFile': 'Choose a valid LayerZ workflow JSON file.',
   'builder.workflowImported': 'Workflow imported',
   'builder.couldNotImportThisFile': 'Could not import this file',
   'builder.targetWebsiteUpdated': 'Target website updated',
